@@ -2,6 +2,24 @@
 title: "Publications"
 ---
 
+## Journal Articles
+
+::: {.pub-item}
+[On importance sampling and independent Metropolis--Hastings with an unbounded weight function](https://arxiv.org/abs/2411.09514){.pub-title}
+
+[George Deligiannidis, Pierre E. Jacob, El Mahdi Khribch, Guanyang Wang]{.pub-authors}
+
+[*To appear, [The Annals of Statistics](https://imstat.org/journals-and-publications/annals-of-statistics/)*]{.pub-venue}
+
+[[arXiv](https://arxiv.org/abs/2411.09514)]{.pub-link} | [[BibTeX](files/bib/deligiannidis2024importance.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22On+importance+sampling+and+independent+Metropolis-Hastings+with+an+unbounded+weight+function%22)]{.pub-link}
+
+We study importance sampling (IS) and the particle independent Metropolis--Hastings (PIMH) algorithm when the weight function is unbounded but has finite moments of order $p$. For PIMH with $N$ particles, we establish the convergence rate
+$$\left|\bar{q}P^t - \bar{\pi}\right|_{\mathrm{TV}} \leq \frac{C}{\sqrt{N}}\,\frac{1}{(1+t)^{p-1}}.$$
+For the single-chain IMH, we prove that the common random numbers (CRN) coupling is maximal, yielding the exact identity
+$$\left|P^t(x,\cdot) - P^t(y,\cdot)\right|_{\mathrm{TV}} = P_{x,y}(\tau > t).$$
+This allows a formal comparison of the finite-time biases of IS and IMH, showing IMH to have strictly smaller bias.
+:::
+
 ::: {.pub-item}
 [Age-range dependence and prediction compression in blood-based chronological-age models](https://link.springer.com/article/10.1186/s12911-026-03898-z){.pub-title}
 
@@ -11,6 +29,8 @@ title: "Publications"
 
 [[Paper](https://link.springer.com/article/10.1186/s12911-026-03898-z)]{.pub-link} | [[BibTeX](files/bib/hanbashi2026age.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22Age-range+dependence+and+prediction+compression+in+blood-based+chronological-age+models%22)]{.pub-link}
 :::
+
+## Preprints
 
 ::: {.pub-item}
 [Convex Order Comparisons for Sub-Gamma Random Variables](https://arxiv.org/abs/2609.02398){.pub-title}
@@ -31,7 +51,7 @@ where the moment generating function is controlled only over a finite range of f
 
 [El Mahdi Khribch, Pierre Alquier]{.pub-authors}
 
-[*Submitted*]{.pub-venue}
+[*Under review, Bernoulli*]{.pub-venue}
 
 [[arXiv](https://arxiv.org/abs/2601.07325)]{.pub-link} | [[BibTeX](files/bib/khribch2026variational.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22Robust+Bayesian+Inference+via+Variational+Approximations+of+Generalized+Rho-Posteriors%22)]{.pub-link}
 
@@ -39,33 +59,53 @@ We introduce the $\tilde{\rho}$-posterior, a modified version of the $\rho$-post
 :::
 
 ::: {.pub-item}
-[On importance sampling and independent Metropolis--Hastings with an unbounded weight function](https://arxiv.org/abs/2411.09514){.pub-title}
-
-[George Deligiannidis, Pierre E. Jacob, El Mahdi Khribch, Guanyang Wang]{.pub-authors}
-
-[*Accepted, [The Annals of Statistics](https://imstat.org/journals-and-publications/annals-of-statistics/)*]{.pub-venue}
-
-[[arXiv](https://arxiv.org/abs/2411.09514)]{.pub-link} | [[BibTeX](files/bib/deligiannidis2024importance.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22On+importance+sampling+and+independent+Metropolis-Hastings+with+an+unbounded+weight+function%22)]{.pub-link}
-
-We study importance sampling (IS) and the particle independent Metropolis--Hastings (PIMH) algorithm when the weight function is unbounded but has finite moments of order $p$. For PIMH with $N$ particles, we establish the convergence rate
-$$\left|\bar{q}P^t - \bar{\pi}\right|_{\mathrm{TV}} \leq \frac{C}{\sqrt{N}}\,\frac{1}{(1+t)^{p-1}}.$$
-For the single-chain IMH, we prove that the common random numbers (CRN) coupling is maximal, yielding the exact identity
-$$\left|P^t(x,\cdot) - P^t(y,\cdot)\right|_{\mathrm{TV}} = P_{x,y}(\tau > t).$$
-This allows a formal comparison of the finite-time biases of IS and IMH, showing IMH to have strictly smaller bias.
-:::
-
-::: {.pub-item}
 [Convergence of Statistical Estimators via Mutual Information Bounds](https://arxiv.org/abs/2412.18539){.pub-title}
 
 [El Mahdi Khribch, Pierre Alquier]{.pub-authors}
 
-[*Submitted*]{.pub-venue}
+[*Revised and resubmitted, Journal of Machine Learning Research*]{.pub-venue}
 
 [[arXiv](https://arxiv.org/abs/2412.18539)]{.pub-link} | [[BibTeX](files/bib/khribch2024convergence.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22Convergence+of+Statistical+Estimators+via+Mutual+Information+Bounds%22)]{.pub-link}
 
 We introduce a unified mutual information bound for general statistical models, bridging PAC-Bayesian theory, Bayesian nonparametrics, and classical estimation. The bound yields sharper contraction rates for fractional posteriors and applies to a wide family of estimators including variational inference and MLE. The central inequality is
 $$\mathbb{E}_{\theta\sim\hat{\rho}}\!\left[D_\alpha(P_\theta\|P_{\theta_0})\right] - \frac{\alpha}{n(1-\alpha)}\,\mathbb{E}_{\theta\sim\hat{\rho}}\!\left[r_n(\theta,\theta_0)\right] \leq \frac{\mathcal{I}(\theta,\mathcal{S})}{n(1-\alpha)},$$
 where $D_\alpha$ is the Rényi divergence of order $\alpha$, $r_n$ is the log-likelihood ratio evaluated on the sample $\mathcal{S}$, and $\mathcal{I}(\theta,\mathcal{S})$ is the mutual information between the estimator and the data.
+:::
+
+::: {.pub-item}
+[On Mixing Times of the Metropolized Algorithm with Optimization Step (MAO): A New Framework](https://arxiv.org/abs/2112.00565){.pub-title}
+
+[El Mahdi Khribch, George Deligiannidis, Daniel Paulin]{.pub-authors}
+
+[*Preprint, 2021*]{.pub-venue}
+
+[[arXiv](https://arxiv.org/abs/2112.00565)]{.pub-link} | [[BibTeX](files/bib/khribch2021mixing.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22On+Mixing+Times+of+the+Metropolized+Algorithm+with+Optimization+Step%22)]{.pub-link}
+:::
+
+## Working Papers
+
+::: {.pub-item}
+[Adaptive Self-Normalized Importance Sampling via Markov Chain Monte Carlo]{.pub-title}
+
+[Nicola Branchini, El Mahdi Khribch, Víctor Elvira, Gareth O. Roberts]{.pub-authors}
+
+[*In preparation*]{.pub-venue}
+:::
+
+::: {.pub-item}
+[Heavy-Tailed Posterior Modes and Nonparametric Adaptation]{.pub-title}
+
+[El Mahdi Khribch, Ismaël Castillo]{.pub-authors}
+
+[*In preparation*]{.pub-venue}
+:::
+
+::: {.pub-item}
+[A PAC-Bayes Theory for $f$-Divergences: Insights from Convex Ordering]{.pub-title}
+
+[El Mahdi Khribch, Badr-Eddine Chérief-Abdellatif]{.pub-authors}
+
+[*In preparation*]{.pub-venue}
 :::
 
 ```{=html}
