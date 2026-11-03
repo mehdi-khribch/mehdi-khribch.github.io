@@ -1,5 +1,7 @@
 ---
 title: "Talks & Presentations"
+resources:
+  - files/thesis/Mehdi-Khribch-PhD-Defense-Slides.pdf
 ---
 
 ::: {.talk-item}
@@ -10,6 +12,12 @@ October 2026, Grenoble
 ::: {.talk-item}
 [**Internal Statistics Seminar, Laboratoire de Mathématiques d'Orsay**](https://www.imo.universite-paris-saclay.fr/) --- Seminar\
 October 2026, Orsay
+:::
+
+::: {.talk-item}
+[**PhD Thesis Defense, ESSEC Business School**](https://www.essec.edu/)\
+21 September 2026, Paris La Défense\
+[[Slides (PDF)](files/thesis/Mehdi-Khribch-PhD-Defense-Slides.pdf){download="Mehdi-Khribch-PhD-Defense-Slides.pdf"}]{.pub-link}
 :::
 
 ::: {.talk-item}
