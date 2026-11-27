@@ -17,7 +17,7 @@ October 2026, Orsay
 ::: {.talk-item}
 [**PhD Thesis Defense, ESSEC Business School**](https://www.essec.edu/)\
 21 September 2026, Paris La Défense\
-[[Slides (PDF)](files/thesis/Mehdi-Khribch-PhD-Defense-Slides.pdf){download="Mehdi-Khribch-PhD-Defense-Slides.pdf"}]{.pub-link}
+[[Slides (PDF)](files/thesis/Mehdi-Khribch-PhD-Defense-Slides.pdf){download="Mehdi-Khribch-PhD-Defense-Slides.pdf"}]{.pub-link} [[Thesis](https://theses.fr/2026ESEC0003)]{.pub-link}
 :::
 
 ::: {.talk-item}
