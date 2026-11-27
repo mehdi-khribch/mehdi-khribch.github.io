@@ -4,7 +4,9 @@ title: "Education"
 
 ::: {.edu-entry}
 ### Ph.D. in Statistics and Machine Learning
-**ESSEC Business School**, 2022 -- present
+**ESSEC Business School**, 2022 -- 2026
+
+[[Manuscript (theses.fr)](https://theses.fr/2026ESEC0003)]{.pub-link}
 
 [Paris, France]{.location}
 :::
