@@ -33,17 +33,17 @@ This allows a formal comparison of the finite-time biases of IS and IMH, showing
 ## Preprints
 
 ::: {.pub-item}
-[Convex Order Comparisons for Sub-Gamma Random Variables](https://arxiv.org/abs/2609.02398){.pub-title}
+[Convex-Order Comparison under Bernstein Moment Bounds: Sharp Constants and Dimensional Obstructions](https://arxiv.org/abs/2609.02398){.pub-title}
 
 [El Mahdi Khribch, Badr-Eddine Chérief-Abdellatif]{.pub-authors}
 
 [*Submitted*]{.pub-venue}
 
-[[arXiv](https://arxiv.org/abs/2609.02398)]{.pub-link} | [[BibTeX](files/bib/khribch2026convex.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22Convex+Order+Comparisons+for+Sub-Gamma+Random+Variables%22)]{.pub-link}
+[[arXiv](https://arxiv.org/abs/2609.02398)]{.pub-link} | [[BibTeX](files/bib/khribch2026convex.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22Convex-Order+Comparison+under+Bernstein+Moment+Bounds%3A+Sharp+Constants+and+Dimensional+Obstructions%22)]{.pub-link}
 
-Recent work shows that a sub-Gaussian variable is dominated in convex order by a sharp multiple of a Gaussian. We ask the same question for the sub-Gamma class underlying Bernstein's inequality, with the Laplace law as majorant,
-$$X \preceq_{\mathrm{cx}} c\,L, \qquad L \sim \mathrm{Laplace},$$
-where the moment generating function is controlled only over a finite range of frequencies. We give a variational formula for the optimal multiple $c$, show that it is strictly larger than the natural scale $\sigma \vee \alpha$, and prove sharpness: the value is attained by an asymmetric two-point distribution. The sub-exponential class behaves differently. There the optimal multiple is exactly $\sigma \vee \alpha$, but it is attained only when $\alpha \leq \sigma$; for $\alpha > \sigma$ the constant stays sharp while equality fails for every non-affine convex function. Both results rest on a sharp finite-range variant of the Kearns-Saul inequality, of independent interest.
+Recent work compares sub-Gaussian vectors with a Gaussian in convex order. We ask the same question under Bernstein-type bounds on the moment generating function, with a multiple of the Laplace law as majorant,
+$$X \preceq_{\mathrm{cx}} c\,\mathcal{L}, \qquad \mathcal{L} \sim \mathrm{Laplace}.$$
+In dimension one we identify the smallest multiple $c$ for two classes with variance factor $\sigma^2$ and scale $\alpha$. In the sub-exponential class it is $\sigma \vee \alpha$, with equality attained exactly when $\alpha \leq \sigma$. In the sub-Gamma class it is strictly larger, given by a variational formula over two-point laws, with an asymmetric extremal law. The proofs rest on a reduction to two-point laws via Strassen's theorem, martingale couplings and the Kearns--Saul inequality. In dimension $d$, the optimal multiple against the rotation-invariant Laplace vector is finite but grows at least like $d^{1/4}$ for both classes, so no dimension-free benchmark yields a comparison in all dimensions.
 :::
 
 ::: {.pub-item}
@@ -51,7 +51,7 @@ where the moment generating function is controlled only over a finite range of f
 
 [El Mahdi Khribch, Pierre Alquier]{.pub-authors}
 
-[*Under review, Bernoulli*]{.pub-venue}
+[*Submitted*]{.pub-venue}
 
 [[arXiv](https://arxiv.org/abs/2601.07325)]{.pub-link} | [[BibTeX](files/bib/khribch2026variational.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22Robust+Bayesian+Inference+via+Variational+Approximations+of+Generalized+Rho-Posteriors%22)]{.pub-link}
 
