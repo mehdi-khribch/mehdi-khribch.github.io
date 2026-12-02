@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-02">
+<meta name="description" content="A simpler proof of the t^{-(p-1)} rate of independent Metropolis–Hastings with an unbounded weight function, with explicit constants. It couples the starting points as well as the chains, and needs no Paley–Zygmund inequality for particle IMH.">
+
+<title>A simpler proof of the polynomial rate of independent Metropolis–Hastings – Mehdi Khribch</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/favicon.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-fcb6a8c94da09e985642db40ce5fe868.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9a45a396520fe3448cb0b6b87b93ecc2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/fonts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Aref+Ruqaa:wght@400;700&amp;display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../latex.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo.png" alt="MK" class="navbar-logo light-content">
+    <img src="../../images/logo.png" alt="MK" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Mehdi Khribch</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../publications.html"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../teaching.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../talks.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../blog.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=bdvW1McAAAAJ"> <i class="bi bi-mortarboard-fill" role="img" aria-label="Google Scholar">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/mehdi-khribch"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/el-mahdi-khribch/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:el-mahdi.khribch@universite-paris-saclay.fr"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#setting" id="toc-setting" class="nav-link active" data-scroll-target="#setting">Setting</a></li>
+  <li><a href="#the-proof-in-the-paper" id="toc-the-proof-in-the-paper" class="nav-link" data-scroll-target="#the-proof-in-the-paper">The proof in the paper</a></li>
+  <li><a href="#a-simpler-proof" id="toc-a-simpler-proof" class="nav-link" data-scroll-target="#a-simpler-proof">A simpler proof</a></li>
+  <li><a href="#particle-imh" id="toc-particle-imh" class="nav-link" data-scroll-target="#particle-imh">Particle IMH</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">A simpler proof of the polynomial rate of independent Metropolis–Hastings</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Monte Carlo</div>
+    <div class="quarto-category">independent Metropolis--Hastings</div>
+    <div class="quarto-category">couplings</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    A simpler proof of the <span class="math inline">\(t^{-(p-1)}\)</span> rate of independent Metropolis–Hastings with an unbounded weight function, with explicit constants. It couples the starting points as well as the chains, and needs no Paley–Zygmund inequality for particle IMH.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 2, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>In our paper <span class="citation" data-cites="djkw">(<a href="#ref-djkw" role="doc-biblioref">Deligiannidis et al. 2026</a>)</span>, we show that independent Metropolis–Hastings (IMH), started from its proposal, converges to its target at the rate <span class="math inline">\(t^{-(p-1)}\)</span> in total variation when the weight function has a finite moment of order <span class="math inline">\(p &gt; 1\)</span>, and so does particle IMH (PIMH). There is a simpler proof, with explicit constants, which also shows where the exponent <span class="math inline">\(p - 1\)</span> comes from.</em></p>
+<div class="hidden">
+<p><span class="math display">\[
+\newcommand{\mathds}[1]{\unicode{x1D7D9}}
+\]</span></p>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../images/caillebotte-paris-street.jpg" class="img-fluid figure-img" style="width:85.0%"></p>
+<figcaption>Gustave Caillebotte, <em>Paris Street; Rainy Day</em>, 1877. Art Institute of Chicago.</figcaption>
+</figure>
+</div>
+<section id="setting" class="level2">
+<h2 class="anchored" data-anchor-id="setting">Setting</h2>
+<p>We follow the notation of our paper <span class="citation" data-cites="djkw">(<a href="#ref-djkw" role="doc-biblioref">Deligiannidis et al. 2026</a>)</span>.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Notation and assumptions
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>The target <span class="math inline">\(\pi\)</span> and the proposal <span class="math inline">\(q\)</span> are probability measures with <span class="math inline">\(\pi \ll q\)</span>, and the weight function <span class="math inline">\(\omega = d\pi/dq\)</span> is positive <span class="math inline">\(q\)</span>-almost surely.</li>
+<li>We write <span class="math inline">\(q(h) := \mathbb{E}_q[h(X)]\)</span>, so that <span class="math inline">\(q(\omega) = 1\)</span>, and <span class="math inline">\(f\, q\)</span> for the measure with density <span class="math inline">\(f\)</span> with respect to <span class="math inline">\(q\)</span>, so that <span class="math inline">\(\pi = \omega\, q\)</span>.</li>
+<li>Distances are in total variation, <span class="math inline">\(|\mu - \nu|_{\mathrm{TV}} := \sup_A |\mu(A) - \nu(A)|\)</span>.</li>
+<li>Throughout, <span class="math inline">\(p &gt; 1\)</span> and <span class="math inline">\(q(\omega^p) &lt; \infty\)</span>.</li>
+</ol>
+</div>
+</div>
+<div id="algorithm-imh" class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Algorithm 1 (Independent Metropolis–Hastings)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Input.</strong> Proposal <span class="math inline">\(q\)</span>, weight function <span class="math inline">\(\omega\)</span>, known up to a constant, starting point <span class="math inline">\(X_0\)</span>.</p>
+<p>For <span class="math inline">\(s = 1, 2, \ldots\)</span></p>
+<ol type="1">
+<li>Draw <span class="math inline">\(Z_s \sim q\)</span> and <span class="math inline">\(U_s \sim \mathrm{Uniform}(0,1)\)</span>, independently of the past.</li>
+<li>If <span class="math inline">\(U_s &lt; \omega(Z_s)/\omega(X_{s-1})\)</span>, set <span class="math inline">\(X_s = Z_s\)</span>; otherwise set <span class="math inline">\(X_s = X_{s-1}\)</span>.</li>
+</ol>
+</div>
+</div>
+<div id="algorithm-coupling" class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Algorithm 2 (Common draws coupling)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Input.</strong> Starting points <span class="math inline">\(X_0\)</span> and <span class="math inline">\(Y_0\)</span>.</p>
+<p>For <span class="math inline">\(s = 1, 2, \ldots\)</span></p>
+<ol type="1">
+<li>Draw <span class="math inline">\(Z_s \sim q\)</span> and <span class="math inline">\(U_s \sim \mathrm{Uniform}(0,1)\)</span>, independently of the past.</li>
+<li>Update <span class="math inline">\(X_{s-1}\)</span> and <span class="math inline">\(Y_{s-1}\)</span> by step 2 of <a href="#algorithm-imh">Algorithm 1</a>, both with the same <span class="math inline">\((Z_s, U_s)\)</span>.</li>
+</ol>
+<p>The meeting time is <span class="math inline">\(\tau := \inf\{s \geq 0 : X_s = Y_s\}\)</span>; from then on, the two chains coincide.</p>
+</div>
+</div>
+<p>We write <span class="math inline">\(P\)</span> for the transition kernel of <a href="#algorithm-imh">Algorithm 1</a>, and <span class="math display">\[
+a(x) := q\big(\min(1, \omega/\omega(x))\big), \qquad r(x) := 1 - a(x)
+\]</span> for its acceptance and rejection probabilities at <span class="math inline">\(x\)</span>. Both depend on <span class="math inline">\(x\)</span> only through <span class="math inline">\(\omega(x)\)</span>, and <span class="math inline">\(r\)</span> is nondecreasing in <span class="math inline">\(\omega(x)\)</span>.</p>
+<p>Consider <a href="#algorithm-coupling">Algorithm 2</a> started from <span class="math inline">\(X_0 = x\)</span> and <span class="math inline">\(Y_0 = y\)</span>. If <span class="math inline">\(\omega(x) \geq \omega(y)\)</span>, then for every <span class="math inline">\(z\)</span>, <span class="math display">\[
+\min\left(1, \frac{\omega(z)}{\omega(x)}\right) \leq \min\left(1, \frac{\omega(z)}{\omega(y)}\right),
+\]</span> so the chain started at <span class="math inline">\(x\)</span> accepts only proposals that the chain started at <span class="math inline">\(y\)</span> accepts as well. When the chain started at <span class="math inline">\(x\)</span> rejects <span class="math inline">\(Z_s\)</span>, we have <span class="math inline">\(\omega(Z_s) \leq U_s\, \omega(x) &lt; \omega(x)\)</span>, so the other chain can only move to a point of lower weight than <span class="math inline">\(x\)</span>, and the ordering persists. The two chains therefore meet at the first acceptance of the chain started at <span class="math inline">\(x\)</span>, which stays at <span class="math inline">\(x\)</span> until then. For <span class="math inline">\(x \neq y\)</span>, the meeting time <span class="math inline">\(\tau\)</span> is geometric with success probability <span class="math inline">\(a(x)\)</span>, so that <span class="math inline">\(\mathbb{P}(\tau &gt; t) = r(x)^t\)</span>. Since the chains coincide after <span class="math inline">\(\tau\)</span>, the coupling inequality <span class="math inline">\(|\mu - \nu|_{\mathrm{TV}} \leq \mathbb{P}(X \neq Y)\)</span> for <span class="math inline">\(X \sim \mu\)</span> and <span class="math inline">\(Y \sim \nu\)</span> <span class="citation" data-cites="lindvall2002lectures">(<a href="#ref-lindvall2002lectures" role="doc-biblioref">Lindvall 2002</a>)</span> gives <span class="math display">\[
+|P^t(x,\cdot) - P^t(y,\cdot)|_{\mathrm{TV}} \leq \mathbb{P}(X_t \neq Y_t) = \mathbb{P}(\tau &gt; t).
+\]</span> This inequality is an equality, that is, the coupling is maximal at all times in the sense of <span class="citation" data-cites="pitman1976coupling djkw">Pitman (<a href="#ref-pitman1976coupling" role="doc-biblioref">1976</a>; <a href="#ref-djkw" role="doc-biblioref">Deligiannidis et al. 2026</a>)</span>: on <span class="math inline">\(\{\tau &gt; t\}\)</span> we have <span class="math inline">\(X_t = x \neq Y_t\)</span>, and the chains coincide after <span class="math inline">\(\tau\)</span>, so <span class="math inline">\(P^t(x, \{x\}) - P^t(y, \{x\}) = \mathbb{P}(\tau &gt; t)\)</span>. Hence <span class="math display">\[
+|P^t(x,\cdot) - P^t(y,\cdot)|_{\mathrm{TV}} = \max\big(r(x), r(y)\big)^t, \qquad x \neq y.
+\]</span> For fixed starting points the rate is geometric in <span class="math inline">\(t\)</span>, but <span class="math inline">\(r(x) \to 1\)</span> as <span class="math inline">\(\omega(x) \to \infty\)</span>; the polynomial rate arises when the starting points are integrated out.</p>
+</section>
+<section id="the-proof-in-the-paper" class="level2">
+<h2 class="anchored" data-anchor-id="the-proof-in-the-paper">The proof in the paper</h2>
+<p>Our paper, written during my PhD, starts both chains from <span class="math inline">\(q\)</span> and integrates out the starting points with lagged chains, one running one step ahead of the other, as in <span class="citation" data-cites="middleton2019unbiased">Middleton et al. (<a href="#ref-middleton2019unbiased" role="doc-biblioref">2019</a>)</span> and <span class="citation" data-cites="joa2020">Jacob, O’Leary, and Atchadé (<a href="#ref-joa2020" role="doc-biblioref">2020</a>)</span>. With <span class="math inline">\(X_0 \sim q\)</span> and <span class="math inline">\(Y_0 := Z_1\)</span>, the first proposal of the chain <span class="math inline">\(X\)</span>, the lagged meeting time <span class="math inline">\(\tau_{\mathrm{lag}} := \inf\{s \geq 1 : X_s = Y_{s-1}\}\)</span> satisfies <span class="math inline">\(\mathbb{P}(\tau_{\mathrm{lag}} &gt; s) = q(r^s)\)</span>, and <span class="citation" data-cites="djkw">(<a href="#ref-djkw" role="doc-biblioref">Deligiannidis et al. 2026</a>)</span> <span class="math display">\[
+|qP^t - \pi|_{\mathrm{TV}} \leq \mathbb{E}\big[(\tau_{\mathrm{lag}} - 1 - t)_+\big] = \sum_{s &gt; t} q(r^s).
+\]</span></p>
+<p>PIMH is IMH run on batches. The state is a batch <span class="math inline">\(\mathbf{x} = (x_1, \ldots, x_N)\)</span>, a new batch <span class="math inline">\(\mathbf{z}\)</span> is proposed from <span class="math inline">\(\bar q := q^{\otimes N}\)</span>, and it is accepted with probability <span class="math inline">\(\min(1, \widehat Z_N(\mathbf{z})/\widehat Z_N(\mathbf{x}))\)</span>, where <span class="math display">\[
+\widehat Z_N(\mathbf{x}) := \frac{1}{N} \sum_{n=1}^N \omega(x_n)
+\]</span> is the average weight of the batch. The proof needs a lower bound on the acceptance probability, uniform in <span class="math inline">\(N\)</span>, while the only control on a new batch is the moment bound <span class="math inline">\(\bar q(\widehat Z_N^p) \leq q(\omega^p)\)</span>, which follows from Jensen’s inequality. The <span class="math inline">\(L^p\)</span> version of the Paley–Zygmund inequality <span class="citation" data-cites="petrov2007lower">(<a href="#ref-petrov2007lower" role="doc-biblioref">Petrov 2007</a>)</span> turns this moment bound into a lower bound on the probability that the average weight of a new batch is not small, <span class="math display">\[
+\mathbb{P}_{\bar q}\big(\widehat Z_N &gt; \theta\big) \geq c_p(\theta) := \frac{(1-\theta)^{p/(p-1)}}{q(\omega^p)^{1/(p-1)}}, \qquad \theta \in [0,1],
+\]</span> hence <span class="math inline">\(a(\mathbf{x}) \geq c_p(\theta) \min(1, \theta/\widehat Z_N(\mathbf{x}))\)</span> at every batch <span class="math inline">\(\mathbf{x}\)</span>. The proof then splits the range of the weight of the starting batch into three parts: this bound on <span class="math inline">\(\{\widehat Z_N \leq 2\}\)</span>, a peeling of <span class="math inline">\((2, 1+t)\)</span> into intervals, on each of which it is combined with Markov’s inequality, and Markov’s inequality on <span class="math inline">\([1+t, \infty)\)</span>. This gives the rates in <span class="math inline">\(t\)</span> and <span class="math inline">\(N\)</span>, but we did not trace how the constants depend on <span class="math inline">\(p\)</span> and <span class="math inline">\(q(\omega^p)\)</span>, and the exponent <span class="math inline">\(p - 1\)</span> comes out of the peeling.</p>
+</section>
+<section id="a-simpler-proof" class="level2">
+<h2 class="anchored" data-anchor-id="a-simpler-proof">A simpler proof</h2>
+<p>The starting points can be coupled as well. One chain starts from <span class="math inline">\(q\)</span>, the other from <span class="math inline">\(\pi\)</span>, and the two starting points are coupled so that, whenever they differ, the point drawn from <span class="math inline">\(\pi\)</span> has the higher weight. Let <span class="math display">\[
+d := |q - \pi|_{\mathrm{TV}} = q\big((\omega - 1)_+\big), \qquad \kappa := 1 - d = q\big(\min(1, \omega)\big),
+\]</span> where the supremum defining <span class="math inline">\(d\)</span> is attained at <span class="math inline">\(\{\omega &gt; 1\}\)</span>, and both identities use <span class="math inline">\(\pi = \omega\, q\)</span> and <span class="math inline">\(q(\omega) = 1\)</span>. We call <span class="math inline">\(\kappa\)</span> the overlap between <span class="math inline">\(q\)</span> and <span class="math inline">\(\pi\)</span>. Decompose <span class="math display">\[
+\begin{aligned}
+q &amp;= \lambda + q_-, &amp; \lambda &amp;:= \min(1,\omega)\, q, &amp; q_- &amp;:= (1-\omega)_+\, q,\\
+\pi &amp;= \lambda + \pi_+, &amp; &amp; &amp; \pi_+ &amp;:= (\omega - 1)_+\, q,
+\end{aligned}
+\]</span> so that <span class="math inline">\(\lambda\)</span> has mass <span class="math inline">\(\kappa\)</span>, while <span class="math inline">\(q_-\)</span> and <span class="math inline">\(\pi_+\)</span> have mass <span class="math inline">\(d\)</span> and are carried by <span class="math inline">\(\{\omega &lt; 1\}\)</span> and <span class="math inline">\(\{\omega &gt; 1\}\)</span> respectively. If <span class="math inline">\(d = 0\)</span>, then <span class="math inline">\(q = \pi\)</span> and there is nothing to prove. Otherwise, draw <span class="math display">\[
+(X_0, Y_0) =
+\begin{cases}
+(V, V), \quad V \sim \lambda/\kappa, &amp; \text{with probability } \kappa,\\[2pt]
+(V, V'), \quad V \sim q_-/d,\ V' \sim \pi_+/d, &amp; \text{with probability } d,
+\end{cases}
+\]</span> with <span class="math inline">\(V\)</span> and <span class="math inline">\(V'\)</span> independent in the second case. Then <span class="math inline">\(X_0 \sim q\)</span>, <span class="math inline">\(Y_0 \sim \pi\)</span> and <span class="math inline">\(\mathbb{P}(X_0 \neq Y_0) = d\)</span>, so this is a maximal coupling of <span class="math inline">\(q\)</span> and <span class="math inline">\(\pi\)</span>, and on <span class="math inline">\(\{X_0 \neq Y_0\}\)</span>, <span class="math display">\[
+\omega(X_0) &lt; 1 &lt; \omega(Y_0).
+\]</span> Run the common draws coupling (<a href="#algorithm-coupling">Algorithm 2</a>) from <span class="math inline">\((X_0, Y_0)\)</span>. The meeting time <span class="math inline">\(\tau_\star\)</span> is <span class="math inline">\(0\)</span> on <span class="math inline">\(\{X_0 = Y_0\}\)</span>; on <span class="math inline">\(\{X_0 \neq Y_0\}\)</span>, the chain started from <span class="math inline">\(Y_0\)</span> stays at <span class="math inline">\(Y_0\)</span> until its first acceptance, and given <span class="math inline">\((X_0, Y_0)\)</span>, <span class="math inline">\(\tau_\star\)</span> is geometric with success probability <span class="math inline">\(a(Y_0)\)</span>, by the argument above with <span class="math inline">\((x, y) = (Y_0, X_0)\)</span>. The coupling draws from <span class="math inline">\(\pi\)</span>: it is a device for the proof, not an algorithm.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="coupling.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Weights <span class="math inline">\(\omega(X_t)\)</span> (blue) and <span class="math inline">\(\omega(Y_t)\)</span> (red) of two chains under the common draws coupling, on the event <span class="math inline">\(\{X_0 \neq Y_0\}\)</span>, where <span class="math inline">\(\omega(X_0) &lt; 1 &lt; \omega(Y_0)\)</span>. The chain started from <span class="math inline">\(\pi\)</span> stays at <span class="math inline">\(Y_0\)</span> and rejects every proposal (grey dots: weights of the proposals) until its first acceptance at time <span class="math inline">\(\tau_\star\)</span>. The chain started from <span class="math inline">\(q\)</span> moves in the meantime, always below the red one, and accepts the same proposal at <span class="math inline">\(\tau_\star\)</span> (dark dot); from then on the two chains coincide.</figcaption>
+</figure>
+</div>
+<p>Since <span class="math inline">\(\pi\)</span> is invariant, <span class="math inline">\(Y_t \sim \pi\)</span> for every <span class="math inline">\(t \geq 0\)</span>, and the coupling inequality gives <span class="math display">\[
+\begin{aligned}
+|qP^t - \pi|_{\mathrm{TV}} &amp;\leq \mathbb{P}(X_t \neq Y_t) = \mathbb{P}(\tau_\star &gt; t)\\
+&amp;= d\, \mathbb{E}\big[r(Y_0)^t \mid X_0 \neq Y_0\big] = q\big((\omega - 1)_+\, r^t\big),
+\end{aligned}
+\tag{1}
+\]</span> where the last equality holds because, given <span class="math inline">\(X_0 \neq Y_0\)</span>, the point <span class="math inline">\(Y_0\)</span> has law <span class="math inline">\(\pi_+/d = (\omega - 1)_+\, q/d\)</span>. The exponent can already be read off (1). Since <span class="math inline">\(1/\omega \geq a \geq \kappa/\omega\)</span> on <span class="math inline">\(\{\omega &gt; 1\}\)</span>, by (2) below, <span class="math display">\[
+q\Big((\omega - 1)_+ \big(1 - 1/\omega\big)^t\Big) \leq \mathbb{P}(\tau_\star &gt; t) \leq q\Big((\omega - 1)_+\, e^{-\kappa t/\omega}\Big),
+\]</span> so the rate is driven by the mass of <span class="math inline">\(\pi_+\)</span> where <span class="math inline">\(\omega\)</span> is at least of order <span class="math inline">\(t\)</span>, which is at most <span class="math inline">\(q(\omega\, \mathds{1}_{\omega &gt; t}) \leq q(\omega^p)/t^{p-1}\)</span>.</p>
+<p>To bound <span class="math inline">\(r\)</span>, fix a state <span class="math inline">\(y\)</span> of weight <span class="math inline">\(w := \omega(y)\)</span>. Since <span class="math inline">\(\min(w, \omega) = \omega - (\omega - w)_+\)</span> and <span class="math inline">\(q(\omega) = 1\)</span>, <span class="math display">\[
+a(y) = \frac{q\big(\min(w, \omega)\big)}{w} = \frac{1 - q\big((\omega - w)_+\big)}{w}. \tag{2}
+\]</span> In particular <span class="math inline">\(a(y) \leq 1/w\)</span>. If <span class="math inline">\(w \geq 1\)</span>, then <span class="math inline">\(\min(w, \omega) \geq \min(1, \omega)\)</span>, so the numerator in (2) is at least <span class="math inline">\(\kappa\)</span>. This step replaces Paley–Zygmund: on <span class="math inline">\(\{\omega &gt; 1\}\)</span>, <span class="math display">\[
+a \geq \frac{\kappa}{\omega}, \qquad r^t \leq \left(1 - \frac{\kappa}{\omega}\right)^t \leq \exp\left(-\frac{\kappa t}{\omega}\right).
+\]</span> Inserting this in (1) gives, for <span class="math inline">\(t &gt; 0\)</span>, <span class="math display">\[
+\begin{aligned}
+|qP^t - \pi|_{\mathrm{TV}} &amp;\leq q\Big((\omega - 1)_+\, \omega^{p-1} \cdot \omega^{-(p-1)} e^{-\kappa t/\omega}\Big)\\
+&amp;\leq q\big((\omega - 1)_+\, \omega^{p-1}\big) \sup_{w &gt; 0}\, w^{-(p-1)} e^{-\kappa t/w}\\
+&amp;= \frac{q\big((\omega - 1)_+\, \omega^{p-1}\big)}{\kappa^{p-1}} \left(\frac{p-1}{e\, t}\right)^{p-1},
+\end{aligned}
+\tag{3}
+\]</span> where the last line uses, with <span class="math inline">\(v = \kappa t/w\)</span>, <span class="math display">\[
+\sup_{v &gt; 0}\, v^{p-1} e^{-v} = \left(\frac{p-1}{e}\right)^{p-1}.
+\]</span> It remains to bound <span class="math inline">\(\kappa\)</span> from below in terms of <span class="math inline">\(q(\omega^p)\)</span>. With <span class="math inline">\(m := \min(1, \omega)\)</span>, Hölder’s inequality for the exponents <span class="math inline">\(p/(p-1)\)</span> and <span class="math inline">\(p\)</span> gives <span class="math display">\[
+\begin{aligned}
+1 = q(\omega) &amp;= q\big(m^{(p-1)/p} \cdot \omega\, m^{-(p-1)/p}\big)\\
+&amp;\leq q(m)^{(p-1)/p}\, q\big(\omega^p\, m^{1-p}\big)^{1/p}\\
+&amp;= \kappa^{(p-1)/p} \big(q(\omega\, \mathds{1}_{\omega \leq 1}) + q(\omega^p\, \mathds{1}_{\omega &gt; 1})\big)^{1/p}\\
+&amp;\leq \kappa^{(p-1)/p} \big(1 + q(\omega^p)\big)^{1/p},
+\end{aligned}
+\tag{4}
+\]</span> so that <span class="math inline">\(\kappa^{-(p-1)} \leq 1 + q(\omega^p)\)</span>. Since <span class="math inline">\((\omega - 1)_+\, \omega^{p-1} \leq \omega^p\)</span>, the bound (3) becomes, for all <span class="math inline">\(t &gt; 0\)</span>, <span class="math display">\[
+|qP^t - \pi|_{\mathrm{TV}} \leq q(\omega^p)\big(1 + q(\omega^p)\big) \left(\frac{p-1}{e\, t}\right)^{p-1}. \tag{5}
+\]</span></p>
+<p>Compared with the proof in the paper, the coupling of the starting points replaces the lagged chains, the overlap <span class="math inline">\(\kappa\)</span> replaces the Paley–Zygmund inequality, and one scalar maximisation replaces the peeling. The bound (1) is never worse than the lagged bound: since <span class="math inline">\(a(y) \leq 1/\omega(y)\)</span>, we have <span class="math inline">\(\omega(y) - 1 \leq 1/a(y) - 1 = r(y)/a(y)\)</span>, and since <span class="math inline">\(a = 1 - r\)</span>, <span class="math display">\[
+q\big((\omega - 1)_+\, r^t\big) \leq q\left(\frac{r^{t+1}}{1 - r}\right) = \sum_{s &gt; t} q(r^s).
+\]</span></p>
+<p>The ordering and the scalar maximisation also shorten the lagged route of the paper. There too, the chain with the higher weight stays put until the meeting: the first chain starts at <span class="math inline">\(X_0 \sim q\)</span>, and if it rejects its first proposal <span class="math inline">\(Y_0\)</span>, then <span class="math inline">\(\omega(Y_0) &lt; \omega(X_0)\)</span> and the first chain stays at <span class="math inline">\(X_0\)</span> until its next acceptance, which is why <span class="math inline">\(\mathbb{P}(\tau_{\mathrm{lag}} &gt; s) = q(r^s)\)</span>. If <span class="math inline">\(\omega(y) \leq 1\)</span>, then <span class="math inline">\(\min(1, \omega/\omega(y)) \geq \min(1, \omega)\)</span>, so that everywhere, not only on <span class="math inline">\(\{\omega &gt; 1\}\)</span>, <span class="math display">\[
+a \geq \frac{\kappa}{\max(1, \omega)}, \qquad r^{t+1} \leq \exp\left(-\frac{\kappa (t+1)}{\max(1, \omega)}\right).
+\]</span> The same maximisation then gives, for all <span class="math inline">\(t \geq 0\)</span>, <span class="math display">\[
+\begin{aligned}
+\sum_{s &gt; t} q(r^s) = q\left(\frac{r^{t+1}}{a}\right) &amp;\leq \frac{1}{\kappa}\, q\Big(\max(1, \omega)\, e^{-\kappa (t+1)/\max(1, \omega)}\Big)\\
+&amp;\leq \frac{q\big(\max(1, \omega)^p\big)}{\kappa^{p}} \left(\frac{p-1}{e\,(t+1)}\right)^{p-1}\\
+&amp;\leq \big(1 + q(\omega^p)\big)^{(2p-1)/(p-1)} \left(\frac{p-1}{e\,(t+1)}\right)^{p-1},
+\end{aligned}
+\]</span> using <span class="math inline">\(\max(1, \omega)^p \leq 1 + \omega^p\)</span> and (4). This already removes Paley–Zygmund and the peeling from the proof of the paper, and applies verbatim to PIMH, uniformly in <span class="math inline">\(N\)</span>. The coupling of the starting points improves the integrand, from <span class="math inline">\(\max(1, \omega)^p/\kappa\)</span> to <span class="math inline">\((\omega - 1)_+ \omega^{p-1}\)</span>. For PIMH it also isolates the deviation of <span class="math inline">\(\widehat Z_N\)</span> from <span class="math inline">\(1\)</span>, which carries the dependence on <span class="math inline">\(N\)</span>, whereas <span class="math inline">\(\bar q(\max(1, \widehat Z_N)^p)\)</span> does not decrease with <span class="math inline">\(N\)</span>.</p>
+</section>
+<section id="particle-imh" class="level2">
+<h2 class="anchored" data-anchor-id="particle-imh">Particle IMH</h2>
+<p>PIMH has proposal <span class="math inline">\(\bar q\)</span>, target <span class="math inline">\(\bar \pi := \widehat Z_N\, \bar q\)</span> and weight <span class="math inline">\(\widehat Z_N &gt; 0\)</span>; we write <span class="math inline">\(\bar P\)</span> for its kernel. It is IMH on the space of batches, so (1), (2), (3) and (4) hold with <span class="math inline">\((q, \pi, \omega, P, \kappa)\)</span> replaced by <span class="math inline">\((\bar q, \bar \pi, \widehat Z_N, \bar P, \bar\kappa)\)</span>, where <span class="math inline">\(\bar\kappa := \bar q(\min(1, \widehat Z_N))\)</span> is the overlap of <span class="math inline">\(\bar q\)</span> and <span class="math inline">\(\bar \pi\)</span>. Nothing else is needed to bound the acceptance probability uniformly in <span class="math inline">\(N\)</span>: by (4) and Jensen’s inequality, <span class="math display">\[
+\bar\kappa^{-(p-1)} \leq 1 + \bar q\big(\widehat Z_N^p\big) \leq 1 + q(\omega^p).
+\]</span> The dependence on <span class="math inline">\(N\)</span> lies entirely in the numerator <span class="math inline">\(\bar q((\widehat Z_N - 1)_+ \widehat Z_N^{p-1})\)</span> of (3), that is, in the deviation of <span class="math inline">\(\widehat Z_N\)</span> from its mean <span class="math inline">\(1\)</span>. Since <span class="math inline">\(\widehat Z_N - 1\)</span> is centred, <span class="math inline">\(\bar q((\widehat Z_N - 1)_+) = \bar q(|\widehat Z_N - 1|)/2\)</span>.</p>
+<p><em>The case <span class="math inline">\(p = 2\)</span>.</em> Let <span class="math inline">\(\sigma^2 := q(\omega^2) - 1\)</span>, so that <span class="math inline">\(\widehat Z_N\)</span> has variance <span class="math inline">\(\sigma^2/N\)</span> under <span class="math inline">\(\bar q\)</span> and <span class="math inline">\(\bar\kappa^{-1} \leq 1 + \bar q(\widehat Z_N^2) = 2 + \sigma^2/N\)</span>. Writing <span class="math inline">\((w-1)_+ w = (w-1)_+ + (w-1)_+^2\)</span>, and using the Cauchy–Schwarz inequality for the first term, <span class="math display">\[
+\begin{aligned}
+\bar q\big((\widehat Z_N - 1)_+\, \widehat Z_N\big) &amp;= \bar q\big((\widehat Z_N - 1)_+\big) + \bar q\big((\widehat Z_N - 1)_+^2\big)\\
+&amp;\leq \frac{1}{2}\sqrt{\frac{\sigma^2}{N}} + \frac{\sigma^2}{N},
+\end{aligned}
+\]</span> and (3) gives, for all <span class="math inline">\(N \geq 1\)</span> and <span class="math inline">\(t &gt; 0\)</span>, <span class="math display">\[
+|\bar q \bar P^t - \bar \pi|_{\mathrm{TV}} \leq \frac{1}{e\, t}\left(2 + \frac{\sigma^2}{N}\right)\left(\frac{1}{2}\sqrt{\frac{\sigma^2}{N}} + \frac{\sigma^2}{N}\right).
+\]</span></p>
+<p><em>The case <span class="math inline">\(1 &lt; p &lt; 2\)</span>.</em> Let <span class="math inline">\(s_p := q(|\omega - 1|^p)\)</span>. For independent centred <span class="math inline">\(\xi_1, \ldots, \xi_N\)</span> and <span class="math inline">\(1 \leq p \leq 2\)</span>, the inequality of <span class="citation" data-cites="vonbahr1965">von Bahr and Esseen (<a href="#ref-vonbahr1965" role="doc-biblioref">1965</a>)</span> reads <span class="math display">\[
+\mathbb{E}\left|\sum_{n=1}^N \xi_n\right|^p \leq 2 \sum_{n=1}^N \mathbb{E}|\xi_n|^p,
+\]</span> which gives <span class="math inline">\(\bar q(|\widehat Z_N - 1|^p) \leq 2 s_p N^{1-p}\)</span>. Since <span class="math inline">\((1+x)^{p-1} \leq 1 + x^{p-1}\)</span> for <span class="math inline">\(x \geq 0\)</span>, applied with <span class="math inline">\(x = \widehat Z_N - 1\)</span> on <span class="math inline">\(\{\widehat Z_N &gt; 1\}\)</span>, and <span class="math inline">\(\bar q(|\widehat Z_N - 1|) \leq \bar q(|\widehat Z_N - 1|^p)^{1/p}\)</span>, <span class="math display">\[
+\begin{aligned}
+\bar q\big((\widehat Z_N - 1)_+\, \widehat Z_N^{p-1}\big) &amp;\leq \bar q\big((\widehat Z_N - 1)_+\big) + \bar q\big(|\widehat Z_N - 1|^p\big)\\
+&amp;\leq \frac{1}{2}\big(2 s_p N^{1-p}\big)^{1/p} + 2 s_p N^{1-p},
+\end{aligned}
+\]</span> and (3) gives, for all <span class="math inline">\(N \geq 1\)</span> and <span class="math inline">\(t &gt; 0\)</span>, <span class="math display">\[
+|\bar q \bar P^t - \bar \pi|_{\mathrm{TV}} \leq \big(1 + q(\omega^p)\big)\left(\frac{(2 s_p)^{1/p}}{2 N^{(p-1)/p}} + \frac{2 s_p}{N^{p-1}}\right)\left(\frac{p-1}{e\, t}\right)^{p-1}.
+\]</span></p>
+<p><em>The case <span class="math inline">\(p \geq 2\)</span>.</em> For independent centred <span class="math inline">\(\xi_1, \ldots, \xi_N\)</span> and <span class="math inline">\(p \geq 2\)</span>, the inequality of <span class="citation" data-cites="rio2009moment">Rio (<a href="#ref-rio2009moment" role="doc-biblioref">2009</a>)</span> reads <span class="math display">\[
+\left\| \sum_{n=1}^N \xi_n \right\|_p^2 \leq (p-1) \sum_{n=1}^N \|\xi_n\|_p^2,
+\]</span> which gives <span class="math inline">\(\bar q(|\widehat Z_N - 1|^p)^{1/p} \leq \sqrt{(p-1)/N}\, s_p^{1/p}\)</span>. With Hölder’s inequality for the exponents <span class="math inline">\(p\)</span> and <span class="math inline">\(p/(p-1)\)</span>, and Jensen’s inequality, <span class="math display">\[
+\begin{aligned}
+\bar q\big((\widehat Z_N - 1)_+\, \widehat Z_N^{p-1}\big) &amp;\leq \bar q\big(|\widehat Z_N - 1|^p\big)^{1/p}\, \bar q\big(\widehat Z_N^p\big)^{(p-1)/p}\\
+&amp;\leq \sqrt{\frac{p-1}{N}}\, s_p^{1/p}\, q(\omega^p)^{(p-1)/p},
+\end{aligned}
+\]</span> and (3) gives, for all <span class="math inline">\(N \geq 1\)</span> and <span class="math inline">\(t &gt; 0\)</span>, <span class="math display">\[
+|\bar q \bar P^t - \bar \pi|_{\mathrm{TV}} \leq \big(1 + q(\omega^p)\big)\, q(\omega^p)^{(p-1)/p}\, s_p^{1/p} \sqrt{\frac{p-1}{N}} \left(\frac{p-1}{e\, t}\right)^{p-1}.
+\]</span> No Paley–Zygmund bound is needed here either: the overlap bound (4) controls the acceptance probability, and a moment inequality for <span class="math inline">\(\widehat Z_N - 1\)</span> gives the factor in <span class="math inline">\(N\)</span>.</p>
+<p>In each case, (3) recovers the rates in <span class="math inline">\(N\)</span> and <span class="math inline">\(t\)</span> of the paper, <span class="math inline">\(N^{-1/2} t^{-(p-1)}\)</span> for <span class="math inline">\(p \geq 2\)</span> and <span class="math inline">\(N^{-(p-1)/p} t^{-(p-1)}\)</span> for <span class="math inline">\(1 &lt; p &lt; 2\)</span>, with explicit constants for every <span class="math inline">\(p &gt; 1\)</span>.</p>
+<hr>
+<p><em>This post is based on my talk at the statistics seminar of the Laboratoire de Mathématiques d’Orsay on 22 October 2026.</em></p>
+<p><em>Image: Gustave Caillebotte, <a href="https://www.artic.edu/artworks/20684/paris-street-rainy-day">Paris Street; Rainy Day</a>, 1877 (Art Institute of Chicago).</em></p>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-djkw" class="csl-entry" role="listitem">
+Deligiannidis, George, Pierre E. Jacob, El Mahdi Khribch, and Guanyang Wang. 2026. <span>“On Importance Sampling and Independent <span>M</span>etropolis–<span>H</span>astings with an Unbounded Weight Function.”</span> <em>The Annals of Statistics</em>. <a href="https://arxiv.org/abs/2411.09514">https://arxiv.org/abs/2411.09514</a>.
+</div>
+<div id="ref-joa2020" class="csl-entry" role="listitem">
+Jacob, Pierre E., John O’Leary, and Yves F. Atchadé. 2020. <span>“Unbiased <span>M</span>arkov Chain <span>M</span>onte <span>C</span>arlo Methods with Couplings.”</span> <em>Journal of the Royal Statistical Society Series B</em> 82 (3): 543–600.
+</div>
+<div id="ref-lindvall2002lectures" class="csl-entry" role="listitem">
+Lindvall, Torgny. 2002. <em>Lectures on the Coupling Method</em>. Dover.
+</div>
+<div id="ref-middleton2019unbiased" class="csl-entry" role="listitem">
+Middleton, Lawrence, George Deligiannidis, Arnaud Doucet, and Pierre E. Jacob. 2019. <span>“Unbiased Smoothing Using Particle Independent <span>M</span>etropolis–<span>H</span>astings.”</span> In <em>Proceedings of the 22nd International Conference on Artificial Intelligence and Statistics</em>, 89:2378–87. Proceedings of Machine Learning Research. PMLR.
+</div>
+<div id="ref-petrov2007lower" class="csl-entry" role="listitem">
+Petrov, Valentin V. 2007. <span>“On Lower Bounds for Tail Probabilities.”</span> <em>Journal of Statistical Planning and Inference</em> 137 (8): 2703–5.
+</div>
+<div id="ref-pitman1976coupling" class="csl-entry" role="listitem">
+Pitman, J. 1976. <span>“On Coupling of <span>M</span>arkov Chains.”</span> <em>Zeitschrift f<span>ü</span>r Wahrscheinlichkeitstheorie Und Verwandte Gebiete</em> 35 (4): 315–22.
+</div>
+<div id="ref-rio2009moment" class="csl-entry" role="listitem">
+Rio, Emmanuel. 2009. <span>“Moment Inequalities for Sums of Dependent Random Variables Under Projective Conditions.”</span> <em>Journal of Theoretical Probability</em> 22 (1): 146–63.
+</div>
+<div id="ref-vonbahr1965" class="csl-entry" role="listitem">
+von Bahr, Bengt, and Carl-Gustav Esseen. 1965. <span>“Inequalities for the <span class="nocase"><span class="math inline">\(r\)</span>th</span> Absolute Moment of a Sum of Random Variables, <span><span class="math inline">\(1 \leq r \leq 2\)</span></span>.”</span> <em>The Annals of Mathematical Statistics</em> 36 (1): 299–303.
+</div>
+</div></section></div></main> <!-- /main -->
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-init { opacity: 0; transform: translateY(14px); }
+    .reveal-in   { opacity: 1; transform: none;
+                   transition: opacity 0.6s ease, transform 0.6s ease; }
+  }
+</style>
+<script>
+  (function () {
+    var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq && mq.matches) return;                 // respect reduced-motion
+    if (!('IntersectionObserver' in window)) return;
+
+    var sel = [
+      '#quarto-document-content > *',
+      '.about-main h2', '.about-main p',
+      '.photo-frame', '.about-links', '.hero-name',
+      '.pub-item', '.talk-item', '.edu-entry',
+      '.painting-section',
+      '.quarto-listing .g-col-1', '.quarto-listing .card'
+    ].join(',');
+
+    var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+    if (!els.length) return;
+
+    // Only hide via JS, so content stays visible if scripts are disabled.
+    els.forEach(function (el) { el.classList.add('reveal-init'); });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('reveal-in');
+          e.target.classList.remove('reveal-init');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  // Per-page mellowed, colorless painting background (uses this page's own art).
+  (function () {
+    var art = document.querySelector('.featured-painting, .painting-section img');
+    if (!art) return;
+    var src = art.currentSrc || art.getAttribute('src');
+    if (!src) return;
+    var bg = document.createElement('div');
+    bg.className = 'page-bg';
+    bg.style.backgroundImage = 'url("' + src + '")';
+    document.body.insertBefore(bg, document.body.firstChild);
+  })();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mehdi-khribch\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<input type="hidden" id="giscus-base-theme" value="light">
+<input type="hidden" id="giscus-alt-theme" value="light">
+<script>
+  function loadGiscus() {
+    // Function to get the theme based on body class
+    const getTheme = () => {
+      let baseTheme = document.getElementById('giscus-base-theme').value;
+      let altTheme = document.getElementById('giscus-alt-theme').value;
+      return document.body.classList.contains('quarto-dark') ? altTheme : baseTheme;
+    };
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.dataset.repo = "mehdi-khribch/mehdi-khribch.github.io";
+    script.dataset.repoId = "R_kgDOI6ZiGA";
+    script.dataset.category = "Comments";
+    script.dataset.categoryId = "DIC_kwDOI6ZiGM4C4uew";
+    script.dataset.mapping = "pathname";
+    script.dataset.reactionsEnabled = "1";
+    script.dataset.emitMetadata = "0";
+    script.dataset.inputPosition = "top";
+    script.dataset.theme = getTheme();
+    script.dataset.lang = "en";
+    script.crossOrigin = "anonymous";
+    // Append the script to the desired div instead of at the end of the body
+    document.getElementById("quarto-content").appendChild(script);
+  }
+  loadGiscus();
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Mehdi Khribch</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
