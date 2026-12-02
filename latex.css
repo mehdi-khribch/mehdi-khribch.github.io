@@ -16,6 +16,10 @@ body { color: #17212b; background: #ffffff; }
 }
 #quarto-document-content img { max-width: 100%; height: auto; }
 
+/* Centred figures stay centred despite the justified paragraphs */
+#quarto-document-content .quarto-figure-center > figure > p { text-align: center; }
+#quarto-document-content .quarto-figure-center > figure > figcaption { text-align: center; }
+
 /* Justified, hyphenated body text (LaTeX feel) */
 #quarto-document-content p {
   text-align: justify;

@@ -1,0 +1,258 @@
+---
+title: "A simpler proof of the polynomial rate of independent Metropolis--Hastings"
+description: "A simpler proof of the $t^{-(p-1)}$ rate of independent Metropolis--Hastings with an unbounded weight function, with explicit constants. It couples the starting points as well as the chains, and needs no Paley--Zygmund inequality for particle IMH."
+date: "2026-12-02"
+image: ../../images/caillebotte-paris-street.jpg
+categories: [Monte Carlo, independent Metropolis--Hastings, couplings]
+toc: true
+toc-depth: 2
+bibliography: references.bib
+comments:
+  giscus:
+    repo: mehdi-khribch/mehdi-khribch.github.io
+    category: "Comments"
+    mapping: pathname
+    reactions-enabled: true
+    theme: light
+---
+
+*In our paper [@djkw], we show that independent Metropolis--Hastings (IMH), started from its proposal, converges to its target at the rate $t^{-(p-1)}$ in total variation when the weight function has a finite moment of order $p > 1$, and so does particle IMH (PIMH). There is a simpler proof, with explicit constants, which also shows where the exponent $p - 1$ comes from.*
+
+::: {.hidden}
+$$
+\newcommand{\mathds}[1]{\unicode{x1D7D9}}
+$$
+:::
+
+![Gustave Caillebotte, *Paris Street; Rainy Day*, 1877. Art Institute of Chicago.](../../images/caillebotte-paris-street.jpg){fig-align="center" width="85%"}
+
+## Setting
+
+We follow the notation of our paper [@djkw].
+
+::: {.callout-note appearance="simple" icon=false}
+## Notation and assumptions
+1. The target $\pi$ and the proposal $q$ are probability measures with $\pi \ll q$, and the weight function $\omega = d\pi/dq$ is positive $q$-almost surely.
+2. We write $q(h) := \mathbb{E}_q[h(X)]$, so that $q(\omega) = 1$, and $f\, q$ for the measure with density $f$ with respect to $q$, so that $\pi = \omega\, q$.
+3. Distances are in total variation, $|\mu - \nu|_{\mathrm{TV}} := \sup_A |\mu(A) - \nu(A)|$.
+4. Throughout, $p > 1$ and $q(\omega^p) < \infty$.
+:::
+
+::: {#algorithm-imh .callout-note appearance="simple" icon=false}
+## Algorithm 1 (Independent Metropolis--Hastings)
+**Input.** Proposal $q$, weight function $\omega$, known up to a constant, starting point $X_0$.
+
+For $s = 1, 2, \ldots$
+
+1. Draw $Z_s \sim q$ and $U_s \sim \mathrm{Uniform}(0,1)$, independently of the past.
+2. If $U_s < \omega(Z_s)/\omega(X_{s-1})$, set $X_s = Z_s$; otherwise set $X_s = X_{s-1}$.
+:::
+
+::: {#algorithm-coupling .callout-note appearance="simple" icon=false}
+## Algorithm 2 (Common draws coupling)
+**Input.** Starting points $X_0$ and $Y_0$.
+
+For $s = 1, 2, \ldots$
+
+1. Draw $Z_s \sim q$ and $U_s \sim \mathrm{Uniform}(0,1)$, independently of the past.
+2. Update $X_{s-1}$ and $Y_{s-1}$ by step 2 of [Algorithm 1](#algorithm-imh), both with the same $(Z_s, U_s)$.
+
+The meeting time is $\tau := \inf\{s \geq 0 : X_s = Y_s\}$; from then on, the two chains coincide.
+:::
+
+We write $P$ for the transition kernel of [Algorithm 1](#algorithm-imh), and
+$$
+a(x) := q\big(\min(1, \omega/\omega(x))\big), \qquad r(x) := 1 - a(x)
+$$
+for its acceptance and rejection probabilities at $x$. Both depend on $x$ only through $\omega(x)$, and $r$ is nondecreasing in $\omega(x)$.
+
+Consider [Algorithm 2](#algorithm-coupling) started from $X_0 = x$ and $Y_0 = y$. If $\omega(x) \geq \omega(y)$, then for every $z$,
+$$
+\min\left(1, \frac{\omega(z)}{\omega(x)}\right) \leq \min\left(1, \frac{\omega(z)}{\omega(y)}\right),
+$$
+so the chain started at $x$ accepts only proposals that the chain started at $y$ accepts as well. When the chain started at $x$ rejects $Z_s$, we have $\omega(Z_s) \leq U_s\, \omega(x) < \omega(x)$, so the other chain can only move to a point of lower weight than $x$, and the ordering persists. The two chains therefore meet at the first acceptance of the chain started at $x$, which stays at $x$ until then. For $x \neq y$, the meeting time $\tau$ is geometric with success probability $a(x)$, so that $\mathbb{P}(\tau > t) = r(x)^t$. Since the chains coincide after $\tau$, the coupling inequality $|\mu - \nu|_{\mathrm{TV}} \leq \mathbb{P}(X \neq Y)$ for $X \sim \mu$ and $Y \sim \nu$ [@lindvall2002lectures] gives
+$$
+|P^t(x,\cdot) - P^t(y,\cdot)|_{\mathrm{TV}} \leq \mathbb{P}(X_t \neq Y_t) = \mathbb{P}(\tau > t).
+$$
+This inequality is an equality, that is, the coupling is maximal at all times in the sense of @pitman1976coupling [@djkw]: on $\{\tau > t\}$ we have $X_t = x \neq Y_t$, and the chains coincide after $\tau$, so $P^t(x, \{x\}) - P^t(y, \{x\}) = \mathbb{P}(\tau > t)$. Hence
+$$
+|P^t(x,\cdot) - P^t(y,\cdot)|_{\mathrm{TV}} = \max\big(r(x), r(y)\big)^t, \qquad x \neq y.
+$$
+For fixed starting points the rate is geometric in $t$, but $r(x) \to 1$ as $\omega(x) \to \infty$; the polynomial rate arises when the starting points are integrated out.
+
+## The proof in the paper
+
+Our paper, written during my PhD, starts both chains from $q$ and integrates out the starting points with lagged chains, one running one step ahead of the other, as in @middleton2019unbiased and @joa2020. With $X_0 \sim q$ and $Y_0 := Z_1$, the first proposal of the chain $X$, the lagged meeting time $\tau_{\mathrm{lag}} := \inf\{s \geq 1 : X_s = Y_{s-1}\}$ satisfies $\mathbb{P}(\tau_{\mathrm{lag}} > s) = q(r^s)$, and [@djkw]
+$$
+|qP^t - \pi|_{\mathrm{TV}} \leq \mathbb{E}\big[(\tau_{\mathrm{lag}} - 1 - t)_+\big] = \sum_{s > t} q(r^s).
+$$
+
+PIMH is IMH run on batches. The state is a batch $\mathbf{x} = (x_1, \ldots, x_N)$, a new batch $\mathbf{z}$ is proposed from $\bar q := q^{\otimes N}$, and it is accepted with probability $\min(1, \widehat Z_N(\mathbf{z})/\widehat Z_N(\mathbf{x}))$, where
+$$
+\widehat Z_N(\mathbf{x}) := \frac{1}{N} \sum_{n=1}^N \omega(x_n)
+$$
+is the average weight of the batch. The proof needs a lower bound on the acceptance probability, uniform in $N$, while the only control on a new batch is the moment bound $\bar q(\widehat Z_N^p) \leq q(\omega^p)$, which follows from Jensen's inequality. The $L^p$ version of the Paley--Zygmund inequality [@petrov2007lower] turns this moment bound into a lower bound on the probability that the average weight of a new batch is not small,
+$$
+\mathbb{P}_{\bar q}\big(\widehat Z_N > \theta\big) \geq c_p(\theta) := \frac{(1-\theta)^{p/(p-1)}}{q(\omega^p)^{1/(p-1)}}, \qquad \theta \in [0,1],
+$$
+hence $a(\mathbf{x}) \geq c_p(\theta) \min(1, \theta/\widehat Z_N(\mathbf{x}))$ at every batch $\mathbf{x}$. The proof then splits the range of the weight of the starting batch into three parts: this bound on $\{\widehat Z_N \leq 2\}$, a peeling of $(2, 1+t)$ into intervals, on each of which it is combined with Markov's inequality, and Markov's inequality on $[1+t, \infty)$. This gives the rates in $t$ and $N$, but we did not trace how the constants depend on $p$ and $q(\omega^p)$, and the exponent $p - 1$ comes out of the peeling.
+
+## A simpler proof
+
+The starting points can be coupled as well. One chain starts from $q$, the other from $\pi$, and the two starting points are coupled so that, whenever they differ, the point drawn from $\pi$ has the higher weight. Let
+$$
+d := |q - \pi|_{\mathrm{TV}} = q\big((\omega - 1)_+\big), \qquad \kappa := 1 - d = q\big(\min(1, \omega)\big),
+$$
+where the supremum defining $d$ is attained at $\{\omega > 1\}$, and both identities use $\pi = \omega\, q$ and $q(\omega) = 1$. We call $\kappa$ the overlap between $q$ and $\pi$. Decompose
+$$
+\begin{aligned}
+q &= \lambda + q_-, & \lambda &:= \min(1,\omega)\, q, & q_- &:= (1-\omega)_+\, q,\\
+\pi &= \lambda + \pi_+, & & & \pi_+ &:= (\omega - 1)_+\, q,
+\end{aligned}
+$$
+so that $\lambda$ has mass $\kappa$, while $q_-$ and $\pi_+$ have mass $d$ and are carried by $\{\omega < 1\}$ and $\{\omega > 1\}$ respectively. If $d = 0$, then $q = \pi$ and there is nothing to prove. Otherwise, draw
+$$
+(X_0, Y_0) =
+\begin{cases}
+(V, V), \quad V \sim \lambda/\kappa, & \text{with probability } \kappa,\\[2pt]
+(V, V'), \quad V \sim q_-/d,\ V' \sim \pi_+/d, & \text{with probability } d,
+\end{cases}
+$$
+with $V$ and $V'$ independent in the second case. Then $X_0 \sim q$, $Y_0 \sim \pi$ and $\mathbb{P}(X_0 \neq Y_0) = d$, so this is a maximal coupling of $q$ and $\pi$, and on $\{X_0 \neq Y_0\}$,
+$$
+\omega(X_0) < 1 < \omega(Y_0).
+$$
+Run the common draws coupling ([Algorithm 2](#algorithm-coupling)) from $(X_0, Y_0)$. The meeting time $\tau_\star$ is $0$ on $\{X_0 = Y_0\}$; on $\{X_0 \neq Y_0\}$, the chain started from $Y_0$ stays at $Y_0$ until its first acceptance, and given $(X_0, Y_0)$, $\tau_\star$ is geometric with success probability $a(Y_0)$, by the argument above with $(x, y) = (Y_0, X_0)$. The coupling draws from $\pi$: it is a device for the proof, not an algorithm.
+
+![Weights $\omega(X_t)$ (blue) and $\omega(Y_t)$ (red) of two chains under the common draws coupling, on the event $\{X_0 \neq Y_0\}$, where $\omega(X_0) < 1 < \omega(Y_0)$. The chain started from $\pi$ stays at $Y_0$ and rejects every proposal (grey dots: weights of the proposals) until its first acceptance at time $\tau_\star$. The chain started from $q$ moves in the meantime, always below the red one, and accepts the same proposal at $\tau_\star$ (dark dot); from then on the two chains coincide.](coupling.png){fig-align="center" width="80%"}
+
+Since $\pi$ is invariant, $Y_t \sim \pi$ for every $t \geq 0$, and the coupling inequality gives
+$$
+\begin{aligned}
+|qP^t - \pi|_{\mathrm{TV}} &\leq \mathbb{P}(X_t \neq Y_t) = \mathbb{P}(\tau_\star > t)\\
+&= d\, \mathbb{E}\big[r(Y_0)^t \mid X_0 \neq Y_0\big] = q\big((\omega - 1)_+\, r^t\big),
+\end{aligned}
+\tag{1}
+$$
+where the last equality holds because, given $X_0 \neq Y_0$, the point $Y_0$ has law $\pi_+/d = (\omega - 1)_+\, q/d$.
+The exponent can already be read off (1). Since $1/\omega \geq a \geq \kappa/\omega$ on $\{\omega > 1\}$, by (2) below,
+$$
+q\Big((\omega - 1)_+ \big(1 - 1/\omega\big)^t\Big) \leq \mathbb{P}(\tau_\star > t) \leq q\Big((\omega - 1)_+\, e^{-\kappa t/\omega}\Big),
+$$
+so the rate is driven by the mass of $\pi_+$ where $\omega$ is at least of order $t$, which is at most $q(\omega\, \mathds{1}_{\omega > t}) \leq q(\omega^p)/t^{p-1}$.
+
+To bound $r$, fix a state $y$ of weight $w := \omega(y)$. Since $\min(w, \omega) = \omega - (\omega - w)_+$ and $q(\omega) = 1$,
+$$
+a(y) = \frac{q\big(\min(w, \omega)\big)}{w} = \frac{1 - q\big((\omega - w)_+\big)}{w}. \tag{2}
+$$
+In particular $a(y) \leq 1/w$. If $w \geq 1$, then $\min(w, \omega) \geq \min(1, \omega)$, so the numerator in (2) is at least $\kappa$. This step replaces Paley--Zygmund: on $\{\omega > 1\}$,
+$$
+a \geq \frac{\kappa}{\omega}, \qquad r^t \leq \left(1 - \frac{\kappa}{\omega}\right)^t \leq \exp\left(-\frac{\kappa t}{\omega}\right).
+$$
+Inserting this in (1) gives, for $t > 0$,
+$$
+\begin{aligned}
+|qP^t - \pi|_{\mathrm{TV}} &\leq q\Big((\omega - 1)_+\, \omega^{p-1} \cdot \omega^{-(p-1)} e^{-\kappa t/\omega}\Big)\\
+&\leq q\big((\omega - 1)_+\, \omega^{p-1}\big) \sup_{w > 0}\, w^{-(p-1)} e^{-\kappa t/w}\\
+&= \frac{q\big((\omega - 1)_+\, \omega^{p-1}\big)}{\kappa^{p-1}} \left(\frac{p-1}{e\, t}\right)^{p-1},
+\end{aligned}
+\tag{3}
+$$
+where the last line uses, with $v = \kappa t/w$,
+$$
+\sup_{v > 0}\, v^{p-1} e^{-v} = \left(\frac{p-1}{e}\right)^{p-1}.
+$$
+It remains to bound $\kappa$ from below in terms of $q(\omega^p)$. With $m := \min(1, \omega)$, Hölder's inequality for the exponents $p/(p-1)$ and $p$ gives
+$$
+\begin{aligned}
+1 = q(\omega) &= q\big(m^{(p-1)/p} \cdot \omega\, m^{-(p-1)/p}\big)\\
+&\leq q(m)^{(p-1)/p}\, q\big(\omega^p\, m^{1-p}\big)^{1/p}\\
+&= \kappa^{(p-1)/p} \big(q(\omega\, \mathds{1}_{\omega \leq 1}) + q(\omega^p\, \mathds{1}_{\omega > 1})\big)^{1/p}\\
+&\leq \kappa^{(p-1)/p} \big(1 + q(\omega^p)\big)^{1/p},
+\end{aligned}
+\tag{4}
+$$
+so that $\kappa^{-(p-1)} \leq 1 + q(\omega^p)$. Since $(\omega - 1)_+\, \omega^{p-1} \leq \omega^p$, the bound (3) becomes, for all $t > 0$,
+$$
+|qP^t - \pi|_{\mathrm{TV}} \leq q(\omega^p)\big(1 + q(\omega^p)\big) \left(\frac{p-1}{e\, t}\right)^{p-1}. \tag{5}
+$$
+
+Compared with the proof in the paper, the coupling of the starting points replaces the lagged chains, the overlap $\kappa$ replaces the Paley--Zygmund inequality, and one scalar maximisation replaces the peeling. The bound (1) is never worse than the lagged bound: since $a(y) \leq 1/\omega(y)$, we have $\omega(y) - 1 \leq 1/a(y) - 1 = r(y)/a(y)$, and since $a = 1 - r$,
+$$
+q\big((\omega - 1)_+\, r^t\big) \leq q\left(\frac{r^{t+1}}{1 - r}\right) = \sum_{s > t} q(r^s).
+$$
+
+The ordering and the scalar maximisation also shorten the lagged route of the paper. There too, the chain with the higher weight stays put until the meeting: the first chain starts at $X_0 \sim q$, and if it rejects its first proposal $Y_0$, then $\omega(Y_0) < \omega(X_0)$ and the first chain stays at $X_0$ until its next acceptance, which is why $\mathbb{P}(\tau_{\mathrm{lag}} > s) = q(r^s)$. If $\omega(y) \leq 1$, then $\min(1, \omega/\omega(y)) \geq \min(1, \omega)$, so that everywhere, not only on $\{\omega > 1\}$,
+$$
+a \geq \frac{\kappa}{\max(1, \omega)}, \qquad r^{t+1} \leq \exp\left(-\frac{\kappa (t+1)}{\max(1, \omega)}\right).
+$$
+The same maximisation then gives, for all $t \geq 0$,
+$$
+\begin{aligned}
+\sum_{s > t} q(r^s) = q\left(\frac{r^{t+1}}{a}\right) &\leq \frac{1}{\kappa}\, q\Big(\max(1, \omega)\, e^{-\kappa (t+1)/\max(1, \omega)}\Big)\\
+&\leq \frac{q\big(\max(1, \omega)^p\big)}{\kappa^{p}} \left(\frac{p-1}{e\,(t+1)}\right)^{p-1}\\
+&\leq \big(1 + q(\omega^p)\big)^{(2p-1)/(p-1)} \left(\frac{p-1}{e\,(t+1)}\right)^{p-1},
+\end{aligned}
+$$
+using $\max(1, \omega)^p \leq 1 + \omega^p$ and (4). This already removes Paley--Zygmund and the peeling from the proof of the paper, and applies verbatim to PIMH, uniformly in $N$. The coupling of the starting points improves the integrand, from $\max(1, \omega)^p/\kappa$ to $(\omega - 1)_+ \omega^{p-1}$. For PIMH it also isolates the deviation of $\widehat Z_N$ from $1$, which carries the dependence on $N$, whereas $\bar q(\max(1, \widehat Z_N)^p)$ does not decrease with $N$.
+
+## Particle IMH
+
+PIMH has proposal $\bar q$, target $\bar \pi := \widehat Z_N\, \bar q$ and weight $\widehat Z_N > 0$; we write $\bar P$ for its kernel. It is IMH on the space of batches, so (1), (2), (3) and (4) hold with $(q, \pi, \omega, P, \kappa)$ replaced by $(\bar q, \bar \pi, \widehat Z_N, \bar P, \bar\kappa)$, where $\bar\kappa := \bar q(\min(1, \widehat Z_N))$ is the overlap of $\bar q$ and $\bar \pi$. Nothing else is needed to bound the acceptance probability uniformly in $N$: by (4) and Jensen's inequality,
+$$
+\bar\kappa^{-(p-1)} \leq 1 + \bar q\big(\widehat Z_N^p\big) \leq 1 + q(\omega^p).
+$$
+The dependence on $N$ lies entirely in the numerator $\bar q((\widehat Z_N - 1)_+ \widehat Z_N^{p-1})$ of (3), that is, in the deviation of $\widehat Z_N$ from its mean $1$. Since $\widehat Z_N - 1$ is centred, $\bar q((\widehat Z_N - 1)_+) = \bar q(|\widehat Z_N - 1|)/2$.
+
+*The case $p = 2$.* Let $\sigma^2 := q(\omega^2) - 1$, so that $\widehat Z_N$ has variance $\sigma^2/N$ under $\bar q$ and $\bar\kappa^{-1} \leq 1 + \bar q(\widehat Z_N^2) = 2 + \sigma^2/N$. Writing $(w-1)_+ w = (w-1)_+ + (w-1)_+^2$, and using the Cauchy--Schwarz inequality for the first term,
+$$
+\begin{aligned}
+\bar q\big((\widehat Z_N - 1)_+\, \widehat Z_N\big) &= \bar q\big((\widehat Z_N - 1)_+\big) + \bar q\big((\widehat Z_N - 1)_+^2\big)\\
+&\leq \frac{1}{2}\sqrt{\frac{\sigma^2}{N}} + \frac{\sigma^2}{N},
+\end{aligned}
+$$
+and (3) gives, for all $N \geq 1$ and $t > 0$,
+$$
+|\bar q \bar P^t - \bar \pi|_{\mathrm{TV}} \leq \frac{1}{e\, t}\left(2 + \frac{\sigma^2}{N}\right)\left(\frac{1}{2}\sqrt{\frac{\sigma^2}{N}} + \frac{\sigma^2}{N}\right).
+$$
+
+*The case $1 < p < 2$.* Let $s_p := q(|\omega - 1|^p)$. For independent centred $\xi_1, \ldots, \xi_N$ and $1 \leq p \leq 2$, the inequality of @vonbahr1965 reads
+$$
+\mathbb{E}\left|\sum_{n=1}^N \xi_n\right|^p \leq 2 \sum_{n=1}^N \mathbb{E}|\xi_n|^p,
+$$
+which gives $\bar q(|\widehat Z_N - 1|^p) \leq 2 s_p N^{1-p}$. Since $(1+x)^{p-1} \leq 1 + x^{p-1}$ for $x \geq 0$, applied with $x = \widehat Z_N - 1$ on $\{\widehat Z_N > 1\}$, and $\bar q(|\widehat Z_N - 1|) \leq \bar q(|\widehat Z_N - 1|^p)^{1/p}$,
+$$
+\begin{aligned}
+\bar q\big((\widehat Z_N - 1)_+\, \widehat Z_N^{p-1}\big) &\leq \bar q\big((\widehat Z_N - 1)_+\big) + \bar q\big(|\widehat Z_N - 1|^p\big)\\
+&\leq \frac{1}{2}\big(2 s_p N^{1-p}\big)^{1/p} + 2 s_p N^{1-p},
+\end{aligned}
+$$
+and (3) gives, for all $N \geq 1$ and $t > 0$,
+$$
+|\bar q \bar P^t - \bar \pi|_{\mathrm{TV}} \leq \big(1 + q(\omega^p)\big)\left(\frac{(2 s_p)^{1/p}}{2 N^{(p-1)/p}} + \frac{2 s_p}{N^{p-1}}\right)\left(\frac{p-1}{e\, t}\right)^{p-1}.
+$$
+
+*The case $p \geq 2$.* For independent centred $\xi_1, \ldots, \xi_N$ and $p \geq 2$, the inequality of @rio2009moment reads
+$$
+\left\| \sum_{n=1}^N \xi_n \right\|_p^2 \leq (p-1) \sum_{n=1}^N \|\xi_n\|_p^2,
+$$
+which gives $\bar q(|\widehat Z_N - 1|^p)^{1/p} \leq \sqrt{(p-1)/N}\, s_p^{1/p}$. With Hölder's inequality for the exponents $p$ and $p/(p-1)$, and Jensen's inequality,
+$$
+\begin{aligned}
+\bar q\big((\widehat Z_N - 1)_+\, \widehat Z_N^{p-1}\big) &\leq \bar q\big(|\widehat Z_N - 1|^p\big)^{1/p}\, \bar q\big(\widehat Z_N^p\big)^{(p-1)/p}\\
+&\leq \sqrt{\frac{p-1}{N}}\, s_p^{1/p}\, q(\omega^p)^{(p-1)/p},
+\end{aligned}
+$$
+and (3) gives, for all $N \geq 1$ and $t > 0$,
+$$
+|\bar q \bar P^t - \bar \pi|_{\mathrm{TV}} \leq \big(1 + q(\omega^p)\big)\, q(\omega^p)^{(p-1)/p}\, s_p^{1/p} \sqrt{\frac{p-1}{N}} \left(\frac{p-1}{e\, t}\right)^{p-1}.
+$$
+No Paley--Zygmund bound is needed here either: the overlap bound (4) controls the acceptance probability, and a moment inequality for $\widehat Z_N - 1$ gives the factor in $N$.
+
+In each case, (3) recovers the rates in $N$ and $t$ of the paper, $N^{-1/2} t^{-(p-1)}$ for $p \geq 2$ and $N^{-(p-1)/p} t^{-(p-1)}$ for $1 < p < 2$, with explicit constants for every $p > 1$.
+
+---
+
+*This post is based on my talk at the statistics seminar of the Laboratoire de Mathématiques d'Orsay on 22 October 2026.*
+
+*Image: Gustave Caillebotte, [Paris Street; Rainy Day](https://www.artic.edu/artworks/20684/paris-street-rainy-day), 1877 (Art Institute of Chicago).*

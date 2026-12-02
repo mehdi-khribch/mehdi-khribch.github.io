@@ -1,0 +1,31 @@
+\documentclass[border=3pt]{standalone}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{navy}{RGB}{15,50,100}
+\definecolor{frame}{HTML}{1F6FA2}
+\definecolor{brick}{HTML}{B0563F}
+\begin{document}
+\begin{tikzpicture}
+\draw[gray!70, line width=0.4pt, -{Latex[length=1.6mm]}] (0,0) -- (6.386,0) node[right, black] {$t$};
+\draw[gray!70, line width=0.4pt, -{Latex[length=1.6mm]}] (0,0) -- (0,3.312) node[above, black] {$\omega$};
+\draw[gray!60, line width=0.5pt, dash pattern=on 2.5pt off 2pt] (0,0.720) -- (5.952,0.720) node[right, gray!80!black] {$1$};
+\fill[gray!55] (0.620,0.194) circle[radius=1.1pt];
+\fill[gray!55] (1.240,0.281) circle[radius=1.1pt];
+\fill[gray!55] (1.860,0.252) circle[radius=1.1pt];
+\fill[gray!55] (2.480,0.274) circle[radius=1.1pt];
+\fill[gray!55] (3.100,0.900) circle[radius=1.1pt];
+\fill[gray!55] (3.720,2.110) circle[radius=1.1pt];
+\fill[gray!55] (4.340,0.648) circle[radius=1.1pt];
+\fill[gray!55] (4.960,0.252) circle[radius=1.1pt];
+\fill[gray!55] (5.580,2.520) circle[radius=1.1pt];
+\draw[brick, line width=1.2pt, line join=round] (0.000,2.880) -- (0.620,2.880) -- (0.620,2.880) -- (1.240,2.880) -- (1.240,2.880) -- (1.860,2.880) -- (1.860,2.880) -- (2.480,2.880) -- (2.480,2.880) -- (3.100,2.880) -- (3.100,2.880) -- (3.720,2.880) -- (3.720,2.880) -- (4.340,2.880) -- (4.340,2.880) -- (4.960,2.880) -- (4.960,2.880) -- (5.580,2.880) -- (5.580,2.520);
+\draw[frame, line width=1.2pt, line join=round] (0.000,0.432) -- (0.620,0.432) -- (0.620,0.432) -- (1.240,0.432) -- (1.240,0.281) -- (1.860,0.281) -- (1.860,0.252) -- (2.480,0.252) -- (2.480,0.274) -- (3.100,0.274) -- (3.100,0.900) -- (3.720,0.900) -- (3.720,2.110) -- (4.340,2.110) -- (4.340,2.110) -- (4.960,2.110) -- (4.960,2.110) -- (5.580,2.110) -- (5.580,2.520);
+\fill[frame] (0,0.432) circle[radius=1.6pt] node[left, frame] {$\omega(X_0)$};
+\fill[brick] (0,2.880) circle[radius=1.6pt] node[left, brick] {$\omega(Y_0)$};
+\node[brick, above, font=\small] at (2.790,2.880) {$Y_t = Y_0$ for $t < \tau_\star$};
+\fill[navy] (5.580,2.520) circle[radius=1.9pt];
+\draw[gray!70, line width=0.4pt] (5.580,0) -- (5.580,-0.07) node[below, black] {$\tau_\star$};
+\end{tikzpicture}
+\end{document}
