@@ -5,13 +5,13 @@ title: "Publications"
 ## Journal Articles
 
 ::: {.pub-item}
-[On importance sampling and independent Metropolis--Hastings with an unbounded weight function](https://arxiv.org/abs/2411.09514){.pub-title}
+[On importance sampling and independent Metropolis--Hastings with an unbounded weight function](https://projecteuclid.org/journals/annals-of-statistics/volume-54/issue-6/On-importance-sampling-and-independent-MetropolisHastings-with-an-unbounded-weight/10.1214/26-AOS2658.short){.pub-title}
 
 [George Deligiannidis, Pierre E. Jacob, El Mahdi Khribch, Guanyang Wang]{.pub-authors}
 
-[*To appear, [The Annals of Statistics](https://imstat.org/journals-and-publications/annals-of-statistics/)*]{.pub-venue}
+[*Published, [The Annals of Statistics](https://imstat.org/journals-and-publications/annals-of-statistics/), 54(6), 2745--2770, 2026*]{.pub-venue}
 
-[[arXiv](https://arxiv.org/abs/2411.09514)]{.pub-link} | [[BibTeX](files/bib/deligiannidis2024importance.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22On+importance+sampling+and+independent+Metropolis-Hastings+with+an+unbounded+weight+function%22)]{.pub-link}
+[[Paper](https://projecteuclid.org/journals/annals-of-statistics/volume-54/issue-6/On-importance-sampling-and-independent-MetropolisHastings-with-an-unbounded-weight/10.1214/26-AOS2658.short)]{.pub-link} | [[arXiv](https://arxiv.org/abs/2411.09514)]{.pub-link} | [[BibTeX](files/bib/deligiannidis2024importance.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22On+importance+sampling+and+independent+Metropolis-Hastings+with+an+unbounded+weight+function%22)]{.pub-link}
 
 We study importance sampling (IS) and the particle independent Metropolis--Hastings (PIMH) algorithm when the weight function is unbounded but has finite moments of order $p$. For PIMH with $N$ particles, we establish the convergence rate
 $$\left|\bar{q}P^t - \bar{\pi}\right|_{\mathrm{TV}} \leq \frac{C}{\sqrt{N}}\,\frac{1}{(1+t)^{p-1}}.$$
@@ -31,6 +31,20 @@ This allows a formal comparison of the finite-time biases of IS and IMH, showing
 :::
 
 ## Preprints
+
+::: {.pub-item}
+[Convex order under a tail envelope](https://arxiv.org/abs/2612.04017){.pub-title}
+
+[El Mahdi Khribch, Badr-Eddine Chérief-Abdellatif]{.pub-authors}
+
+[*Preprint, December 2026*]{.pub-venue}
+
+[[arXiv](https://arxiv.org/abs/2612.04017)]{.pub-link} | [[BibTeX](files/bib/khribch2026envelope.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22Convex+order+under+a+tail+envelope%22)]{.pub-link}
+
+A tail bound is often all that is known about a centered random variable, and sub-Gaussian and sub-Gamma assumptions are of this kind. We consider an arbitrary integrable envelope $\eta$ and the class of centered $X$ with $\mathbb{P}(|X|>t)\leq\eta(t)$ for every $t\geq 0$. This class has a least upper bound in the convex order, the symmetric law $M$ with
+$$\mathbb{P}(|M|>t) = 2\,\big(\eta(t)\wedge\rho\big),$$
+where the split level $\rho$ is such that $\eta\wedge\rho$ has half the integral of $\eta$. The largest expectation of a convex loss over the class is the minimum of a convex function of one variable. Over convex 1-Lipschitz losses, the largest error of replacing the class by $M$ is the area of the envelope above $2\rho$, which is also the Wasserstein distance from $M$ to the class. An explicit element of the class maximizes $\mathbb{E}[e^{\beta X}]$ for all $\beta>0$, which gives the sharp Chernoff exponent for sums of independent elements, and the least upper bound yields a contraction principle for sums with vector coefficients.
+:::
 
 ::: {.pub-item}
 [Convex-Order Comparison under Bernstein Moment Bounds: Sharp Constants and Dimensional Obstructions](https://arxiv.org/abs/2609.02398){.pub-title}
@@ -80,32 +94,6 @@ where $D_\alpha$ is the Rényi divergence of order $\alpha$, $r_n$ is the log-li
 [*Preprint, 2021*]{.pub-venue}
 
 [[arXiv](https://arxiv.org/abs/2112.00565)]{.pub-link} | [[BibTeX](files/bib/khribch2021mixing.bib)]{.pub-link} | [[Google Scholar](https://scholar.google.com/scholar?q=%22On+Mixing+Times+of+the+Metropolized+Algorithm+with+Optimization+Step%22)]{.pub-link}
-:::
-
-## Working Papers
-
-::: {.pub-item}
-[Adaptive Self-Normalized Importance Sampling via Markov Chain Monte Carlo]{.pub-title}
-
-[Nicola Branchini, El Mahdi Khribch, Víctor Elvira, Gareth O. Roberts]{.pub-authors}
-
-[*In preparation*]{.pub-venue}
-:::
-
-::: {.pub-item}
-[Heavy-Tailed Posterior Modes and Nonparametric Adaptation]{.pub-title}
-
-[El Mahdi Khribch, Ismaël Castillo]{.pub-authors}
-
-[*In preparation*]{.pub-venue}
-:::
-
-::: {.pub-item}
-[A PAC-Bayes Theory for $f$-Divergences: Insights from Convex Ordering]{.pub-title}
-
-[El Mahdi Khribch, Badr-Eddine Chérief-Abdellatif]{.pub-authors}
-
-[*In preparation*]{.pub-venue}
 :::
 
 ```{=html}
