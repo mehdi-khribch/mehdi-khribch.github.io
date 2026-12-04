@@ -1,0 +1,67 @@
+/* Mathematics-heavy post: symmetric measure, roomy centred displays, theorem boxes, working index. */
+main#quarto-document-content:not(:has(.quarto-listing)) { max-width: 1260px; }
+#title-block-header.quarto-title-block.default { max-width: 740px; }
+
+@media (min-width: 992px) {
+  main#quarto-document-content.page-columns,
+  main#quarto-document-content .page-columns {
+    grid-template-columns:
+      [screen-start] 1.5em [screen-start-inset] 1fr
+      [page-start page-start-inset] 60px [body-start-outset] 0px
+      [body-start] 1.5em [body-content-start] minmax(500px, 740px)
+      [body-content-end] 1.5em [body-end] 0px
+      [body-end-outset] 60px [page-end-inset page-end] 1fr
+      [screen-end-inset] 1.5em [screen-end];
+  }
+}
+
+/* Display mathematics: centred, roomy. */
+.math.display,
+mjx-container[display="true"] {
+  margin: 1.9rem 0 !important;
+  text-align: center !important;
+}
+mjx-container[display="true"] { font-size: 106% !important; }
+
+/* Theorem and lemma boxes. */
+.callout.callout-style-simple {
+  border: none !important;
+  border-left: 4px solid #1F6FA2 !important;
+  background: #F3F8FC !important;
+  border-radius: 0 4px 4px 0;
+  margin: 1.8rem 0;
+  padding: 0.55rem 0.3rem 0.35rem;
+}
+.callout.callout-style-simple .callout-title-container,
+.callout.callout-style-simple .callout-title {
+  font-size: 1.04rem !important; font-weight: 700 !important; color: #0F3264 !important;
+}
+.callout.callout-style-simple .callout-body-container { font-size: 1.04rem; }
+.callout.callout-style-simple .callout-body-container > p:last-child { margin-bottom: 0.2rem; }
+.callout.callout-style-simple .callout-icon-container { display: none; }
+
+/* A portrait next to a theorem: fill its cell and centre it on the box. */
+.quarto-layout-cell .figure-img, .quarto-layout-cell figure img { width: 100% !important; height: auto !important; }
+.quarto-layout-row { align-items: center; }
+.quarto-layout-row figure.quarto-float { margin: 0 auto; }
+
+/* The index: a rail to the right of the text, always open. */
+@media (min-width: 1300px) {
+  #quarto-margin-sidebar {
+    position: fixed; top: 8rem; left: calc(50% + 470px);
+    width: min(210px, calc(50vw - 490px));
+    max-height: calc(100vh - 10rem); overflow-y: auto; display: block !important;
+  }
+  #quarto-margin-sidebar nav#TOC ul.collapse { display: block !important; height: auto !important; visibility: visible !important; }
+  #quarto-margin-sidebar #toc-title {
+    font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #5a6672; margin: 0 0 0.7rem; border: none;
+  }
+  #quarto-margin-sidebar ul { list-style: none; padding-left: 0; margin: 0; }
+  #quarto-margin-sidebar a.nav-link {
+    display: block; font-size: 0.88rem; line-height: 1.35;
+    padding: 0.3rem 0 0.3rem 0.8rem; border-left: 2px solid #d7dee6; color: #445260;
+  }
+  #quarto-margin-sidebar a.nav-link.active { border-left-color: #1F6FA2; color: #0F3264; font-weight: 600; }
+}
+@media (max-width: 1299px) { #quarto-margin-sidebar { display: none !important; } }
