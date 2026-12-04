@@ -69,7 +69,7 @@ We follow Song and Talagrand's proof of van Handel's theorem, then find the best
 
 ## Convex order and Strassen's theorem
 
-We fix the Gaussian notation once:
+We fix the Gaussian notation, with $I_d$ the identity matrix:
 
 $$
 \begin{gathered}
@@ -107,7 +107,7 @@ For measures on a compact convex metrisable set the theorem is due to Cartier, F
 :::
 :::
 
-Strassen's theorem trades infinitely many tests for one object. To prove a comparison we exhibit a martingale coupling, and the theorem promises that the search is never in vain. One coupling serves every convex statistic at once, and it survives the moves we need. A linear map $A$ preserves it,
+Strassen's theorem trades infinitely many tests for one object. A comparison can be proved by exhibiting a martingale coupling, and the theorem promises that one exists. One coupling serves every convex statistic at once, and it survives the moves we need. A linear map $A$ preserves it,
 
 $$
 \mathbb{E}[AY \mid AX] \;=\; \mathbb{E}\big[\,\mathbb{E}[AY \mid X] \,\big|\, AX\big] \;=\; AX,
@@ -227,13 +227,13 @@ Independence carried every step: couplings built coordinate by coordinate combin
 
 ## Talagrand's suprema
 
-Suprema were already hidden in the coin comparison [-@eq-coinvec]: a norm of a Rademacher sum is the supremum of a Bernoulli process,
+Suprema were already hidden in the coin comparison [-@eq-rademacher]: a norm of a Rademacher sum is the supremum of a Bernoulli process,
 
 $$
 \Big\|\sum_{i=1}^{N} \varepsilon_i x_i\Big\| \;=\; \sup_{t \in T}\ \sum_{i=1}^{N} \varepsilon_i\,\langle t, x_i\rangle,
 $$
 
-where $T$ is the dual unit ball of the norm, described in [-@eq-dual] below. For sub-Gaussian vectors, the comparison of such suprema with Gaussian ones is the one deep input of van Handel's theorem: there is a universal constant $L_0$ such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$,
+where $T$ is the dual unit ball of the norm, described in [-@eq-dual] below. For sub-Gaussian vectors, the comparison of such suprema with Gaussian ones is the one deep input of Song and Talagrand's proof of van Handel's theorem: there is a universal constant $L_0$ such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$,
 
 $$
 \mathbb{E}\|X\| \;\le\; L_0\,\mathbb{E}\|G\| \qquad\text{for every seminorm } \|\cdot\| \text{ on } \mathbb{R}^d.
@@ -328,7 +328,13 @@ $$
 T \;=\; \Big\{\, t_i = \frac{e_i}{\sqrt{\log(i+1)}} \;:\; i \ge 1 \,\Big\} \subset \ell^2,
 $$
 
-in the space $\ell^2$ of square-summable sequences; for $X$ in $\mathbb{R}^d$ we keep the first $d$ points. Counting them costs a factor of order $\sqrt{\log d}$, yet the later points are short, so we give each point a share of the failure probability that matches its length. Chernoff's bound and [-@eq-subg] give the share
+in the space $\ell^2$ of square-summable sequences; for $X$ in $\mathbb{R}^d$ we keep the first $d$ points. Counting them costs a factor of order $\sqrt{\log d}$, yet the later points are short, so we give each point a share of the failure probability that matches its length. Chernoff's bound, Markov's inequality for $e^{\lambda\langle u, X\rangle}$ followed by [-@eq-subg] and the choice $\lambda = s/|u|^2$,
+
+$$
+\mathbb{P}\big(\langle u, X\rangle > s\big) \;\le\; \inf_{\lambda > 0}\, e^{-\lambda s + \lambda^2 |u|^2/2} \;=\; e^{-s^2/(2|u|^2)},
+$$
+
+gives the share
 
 $$
 \mathbb{P}\big(X_{t_i} > x\big) \;=\; \mathbb{P}\Big(\langle e_i, X\rangle > x\sqrt{\log(i+1)}\Big) \;\le\; (i+1)^{-x^2/2},
@@ -338,7 +344,7 @@ and for $x \ge 2$ the shares add up to little:
 
 $$
 \begin{aligned}
-\mathbb{P}\Big(\sup_{i \ge 1} X_{t_i} > x\Big) &\overset{(a)}{\le} \sum_{i=1}^{\infty} (i+1)^{-x^2/2} \\
+\mathbb{P}\Big(\max_{1 \le i \le d} X_{t_i} > x\Big) &\overset{(a)}{\le} \sum_{i=1}^{\infty} (i+1)^{-x^2/2} \\
 &\overset{(b)}{\le} 2^{-x^2/2} + \int_2^\infty y^{-x^2/2}\,dy \\
 &= 2^{-x^2/2} + \frac{2^{1 - x^2/2}}{x^2/2 - 1} \;\overset{(c)}{\le}\; 3\cdot 2^{-x^2/2},
 \end{aligned}
@@ -347,7 +353,7 @@ $$
 where (a) is the union bound, (b) compares the terms with $i \ge 2$ with an integral, and (c) uses $x^2/2 - 1 \ge 1$. Integrating the tail gives a bound free of $d$:
 
 $$
-\mathbb{E}\sup_{i \ge 1} X_{t_i} \;\le\; 2 + 3\int_2^\infty 2^{-x^2/2}\,dx \;<\; 2.5.
+\mathbb{E}\max_{1 \le i \le d} X_{t_i} \;\le\; 2 + 3\int_2^\infty 2^{-x^2/2}\,dx \;<\; 2.5.
 $$
 
 [One covering per scale is not enough.]{.runin} Dudley's entropy bound, which we quote and do not use later, covers $T$ at every scale $\rho > 0$ by the least number $N(T,\rho)$ of Euclidean balls of radius $\rho$, and pays [@vershynin2018, Theorem 8.1.3]
@@ -572,13 +578,13 @@ $$ {#eq-conv}
 
 so that a sub-Gaussian vector is $c_G$ times a conditional average of a Gaussian vector, as the coin is in [-@eq-coin]. In the words of Song and Talagrand, "subgaussian vectors essentially form the convex hull of Gaussian vectors up to universal scaling constants".
 
-Two applications use the full order, offsets included. Hua, Song and Tudose proved that a vector dominated in convex order by $G$ is a sum of three standard Gaussian vectors, necessarily dependent [@huasongtudose2026]. Take $c_G$ to be an integer, as we may: for $a \in [0,1]$, Jensen's inequality and $\mathbb{E}G = 0$ give $aG \le_{\mathrm{cx}} G$, so $c_G$ can be raised. Then $c_G\,G$ is a sum of $c_G$ copies of $G$, and Theorem 3 writes every sub-Gaussian vector as a sum of $3c_G$ standard Gaussian vectors:
+Two applications use the full order, offsets included. Hua, Song and Tudose proved that a vector dominated in convex order by $G$ is a sum of three standard Gaussian vectors, necessarily dependent [@huasongtudose2026]. Take $c_G$ to be an integer, as we may: for $a \in [0,1]$, Jensen's inequality and $\mathbb{E}G = 0$ give $aG \le_{\mathrm{cx}} G$, so $c_G$ can be raised. Since $X/c_G \le_{\mathrm{cx}} G$, their result applies to $X/c_G$:
 
 $$
-Y \le_{\mathrm{cx}} G \;\Longrightarrow\; Y \overset{\mathrm{d}}{=} G_1 + G_2 + G_3, \qquad\qquad X \le_{\mathrm{cx}} c_G\,G \;\Longrightarrow\; X \overset{\mathrm{d}}{=} \sum_{i=1}^{3c_G} G_i.
+\frac{X}{c_G} \;\overset{\mathrm{d}}{=}\; G_1 + G_2 + G_3 \qquad\Longrightarrow\qquad X \;\overset{\mathrm{d}}{=}\; \sum_{j=1}^{3} c_G\, G_j,
 $$
 
-Song had shown that such a decomposition, with a universal number of summands, is equivalent to Talagrand's convexity problem, whether sets of positive Gaussian measure become essentially convex once we add a few copies of them together [@talagrand1995; @song2026]. The problem is therefore solved. The coin returns in the second application: the 2026 revision of Liu's paper reports that Theorem 3 is a main ingredient in a short proof of the Bernoulli theorem of Bednorz and Latała, generated by an internal model at OpenAI [@liu2025].
+and each $c_G\,G_j$ is $G_j$ added to itself $c_G$ times, so every sub-Gaussian vector is a sum of $3c_G$ standard Gaussian vectors. Song had shown that such a decomposition, with a universal number of summands, is equivalent to Talagrand's convexity problem, whether sets of positive Gaussian measure become essentially convex once we add a few copies of them together [@talagrand1995; @song2026]. The problem is therefore solved. The coin returns in the second application: the 2026 revision of Liu's paper reports that Theorem 3 is a main ingredient in a short proof of the Bernoulli theorem of Bednorz and Latała, generated by an internal model at OpenAI [@liu2025].
 
 ### From seminorms to convex functions
 
@@ -637,7 +643,7 @@ $$
 f(x) \;=\; \max_{1 \le j \le J}\big(\alpha_j + \langle \beta_j, x\rangle\big), \qquad\text{so that}\qquad |f(x)| \;\le\; \max_{1 \le j \le J}|\alpha_j| + \max_{1 \le j \le J}|\beta_j|\,|x|.
 $$
 
-A sub-Gaussian $X$ is square integrable, since $y^2 \le 2\cosh y$ and [-@eq-subg] with $\theta = \pm e_i$ give $\mathbb{E}\langle e_i, X\rangle^2 \le 2e^{1/2}$. So $f(G)$ and $f(X/c_G)$ have finite means and variances,
+A sub-Gaussian $X$ is square integrable, since expanding [-@eq-subg] to second order gives $\mathbb{E}\langle e_i, X\rangle^2 \le 1$. So $f(G)$ and $f(X/c_G)$ have finite means and variances,
 
 $$
 m_G = \mathbb{E}\,f(G), \qquad m_X = \mathbb{E}\,f(X/c_G), \qquad v_G = \operatorname{Var}f(G), \qquad v_X = \operatorname{Var}f(X/c_G),
@@ -813,18 +819,14 @@ so that Theorem 3 reads $c_{\mathrm{mgf}}(d) \le c_G$. The coin is sub-Gaussian,
 
 ::: {.callout-note appearance="simple" icon=false}
 ## Theorem 5 (sharp constant in dimension one; Zhang, 2026)
-Let $X$ be a real random variable with
-$$
-\mathbb{E}e^{\lambda X} \;\le\; e^{\lambda^2/2} \qquad\text{for all } \lambda \in \mathbb{R},
-$$
-and let $g$ be a standard Gaussian variable. Then
+Let $X$ be a real sub-Gaussian variable, that is, [-@eq-subg] holds with $d = 1$, and let $g$ be a standard Gaussian variable. Then
 $$
 X \;\le_{\mathrm{cx}}\; \sqrt{\frac{\pi}{2}}\; g,
 $$
 and no smaller constant works.
 :::
 
-Zhang's proof fixes a threshold, moves $X$ down to a law with two atoms, and sets two limits on the upper atom against each other: the moment generating function caps it, and domination by a stretched Gaussian allows it up to a tangent. We prove every step but one analytic inequality, Lemma 6, which we quote.
+Zhang's proof fixes a threshold, moves $X$ down to a law with two atoms, and sets two limits on the upper atom against each other: the moment generating function caps it, and domination by a stretched Gaussian allows it up to a tangent. We prove every step but one analytic inequality of Zhang, Lemma 6 below, which we quote.
 
 On the line, convex order reduces to one family of tests, the hinges $x \mapsto (x - t)_+$. We write the *stop-loss function* of an integrable variable $X$ as
 
@@ -848,18 +850,18 @@ and the contact is [-@eq-sharp] again, since a centred $X$ has $\mathbb{E}|X| = 
 
 ![Stop-loss curves of the coin, of $g$ (dashed) and of $\sqrt{\pi/2}\,g$. The stretched Gaussian's curve stays above the coin's and touches it at $t = 0$; the curve of $g$ dips below it there.](images/fig2_stoploss.png){#fig-stoploss width="62%" fig-align="center" fig-alt="Three decreasing stop-loss curves meeting at t equal to zero."}
 
-[Hinges.]{.runin} We prove the direction of [-@eq-stoploss] that we use. By [-@eq-finmax] it suffices to test a maximum $f_n$ of $n$ tangents of a convex $f$, and such a maximum is an affine function plus one hinge per corner, weighted by the jump of the slope (@fig-hinges):
+[Hinges.]{.runin} One direction of [-@eq-stoploss] is the hinge test itself; we prove the other. By [-@eq-finmax] it suffices to test a maximum $f_n$ of $n$ tangents of a convex $f$, and such a maximum is an affine function plus one hinge per corner, weighted by the jump of the slope (@fig-hinges):
 
 $$
-f_n(x) \;=\; \alpha_n + \beta_n x + \sum_{k=1}^{n-1} w_k\,(x - t_k)_+, \qquad\qquad w_k \;\ge\; 0.
+f_n(x) \;=\; \alpha + \beta x + \sum_{k=1}^{n-1} w_k\,(x - t_k)_+, \qquad\qquad w_k \;\ge\; 0.
 $$
 
 If $\mathbb{E}X = \mathbb{E}Y$ and $S_X \le S_Y$, the comparison holds term by term:
 
 $$
 \begin{aligned}
-\mathbb{E} f_n(X) &= \alpha_n + \beta_n\,\mathbb{E}X + \sum_{k=1}^{n-1} w_k\, S_X(t_k) \\
-&\le \alpha_n + \beta_n\,\mathbb{E}Y + \sum_{k=1}^{n-1} w_k\, S_Y(t_k) \;=\; \mathbb{E} f_n(Y).
+\mathbb{E} f_n(X) &= \alpha + \beta\,\mathbb{E}X + \sum_{k=1}^{n-1} w_k\, S_X(t_k) \\
+&\le \alpha + \beta\,\mathbb{E}Y + \sum_{k=1}^{n-1} w_k\, S_Y(t_k) \;=\; \mathbb{E} f_n(Y).
 \end{aligned}
 $$
 
