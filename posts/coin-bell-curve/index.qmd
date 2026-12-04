@@ -61,9 +61,9 @@ $$
 
 Song and Talagrand [-@songtalagrand2026] then found a very short proof. With Badr we ask the same question with the Gaussian replaced by laws adapted to Bernstein's moment condition or to a general tail; the Gaussian case comes first.
 
-The simplest sub-Gaussian variable is a fair coin $\varepsilon = \pm 1$, a Rademacher variable. Sums of independent signs with vector coefficients are the building block of Ledoux and Talagrand's theory [@ledouxtalagrand1991]: symmetrisation reduces independent sums to them, and their suprema, the Bernoulli processes, are the subject of Talagrand's Bernoulli conjecture, proved by Bednorz and Latała. Gaussian sums dominate Rademacher sums, by a short computation we give below, but the computation leans on independence. A sub-Gaussian vector controls only its projections, its coordinates may depend on each other in any way, and the comparison then needs Talagrand's theory of suprema.
+The simplest sub-Gaussian variable is a fair coin $\varepsilon = \pm 1$, a Rademacher variable. Sums of independent signs with vector coefficients are the building block of Ledoux and Talagrand's theory [@ledouxtalagrand1991]: symmetrisation reduces independent sums to them, and their suprema, the Bernoulli processes, are the subject of Talagrand's Bernoulli conjecture, proved by Bednorz and Latała. Gaussian sums dominate Rademacher sums, but the proof leans on independence. A sub-Gaussian vector controls only its projections, its coordinates may depend on each other in any way, and the comparison then needs Talagrand's theory of suprema, since a convex function is a supremum of affine ones.
 
-We follow Song and Talagrand's proof of van Handel's theorem, then find the best constant on the line, which Zhang showed is the factor of the coin.
+We follow Song and Talagrand's proof of van Handel's theorem, then find the best constant on the line, which Zhang showed is $\sqrt{\pi/2}$, the factor of the coin.
 
 ![Hendrick Avercamp, *Winter Landscape with Ice Skaters*, c. 1608. Rijksmuseum, Amsterdam.](images/avercamp-winter-landscape.jpg){fig-align="center" width="85%" fig-alt="Skaters on a frozen canal."}
 
@@ -171,8 +171,6 @@ No smaller factor works. For $c > 0$, the test $|x|$ gives
 $$
 \varepsilon \le_{\mathrm{cx}} c\,g \quad\Longrightarrow\quad 1 = \mathbb{E}|\varepsilon| \;\le\; \mathbb{E}|c\,g| = c\sqrt{\frac{2}{\pi}} \quad\Longrightarrow\quad c \ge \sqrt{\frac{\pi}{2}}.
 $$ {#eq-sharp}
-
-We meet this bound again in the last section.
 
 The coupling works coordinate by coordinate. For independent standard Gaussian variables $g_1, \dots, g_N$ with signs $\varepsilon_i = \operatorname{sgn} g_i$, the vector of signs is independent of the vector of sizes, so [-@eq-coin] holds in each coordinate given all the signs, and [-@eq-jensen] gives
 
@@ -330,7 +328,7 @@ $$
 T \;=\; \Big\{\, t_i = \frac{e_i}{\sqrt{\log(i+1)}} \;:\; i \ge 1 \,\Big\} \subset \ell^2,
 $$
 
-in the space $\ell^2$ of square-summable sequences; for $X$ in $\mathbb{R}^d$ we keep the first $d$ points. Counting them gives $\sqrt{2\log d}$, yet the later points are short, so we give each point a share of the failure probability that matches its length. Chernoff's bound and [-@eq-subg] give the share
+in the space $\ell^2$ of square-summable sequences; for $X$ in $\mathbb{R}^d$ we keep the first $d$ points. Counting them costs a factor of order $\sqrt{\log d}$, yet the later points are short, so we give each point a share of the failure probability that matches its length. Chernoff's bound and [-@eq-subg] give the share
 
 $$
 \mathbb{P}\big(X_{t_i} > x\big) \;=\; \mathbb{P}\Big(\langle e_i, X\rangle > x\sqrt{\log(i+1)}\Big) \;\le\; (i+1)^{-x^2/2},
@@ -372,7 +370,7 @@ $$
 \mathbb{E}\sup_{t \in T}\langle t, X\rangle \;\le\; L\,\inf_{\mu}\ \sup_{t \in T}\int_0^\infty \sqrt{\log\frac{1}{\mu\big(B(t,\rho)\big)}}\,d\rho.
 $$
 
-Talagrand recast this functional with partitions [@talagrand2021, Section 3.1]: roughly, at most $2^{2^n}$ disjoint balls can have mass at least $2^{-2^n}$, each costs about $2^{n/2}$ in the integral, and these balls become the pieces of the $n$-th partition.
+Talagrand recast this functional with partitions [@talagrand2021, Section 3.1]: roughly, at most $2^{2^n}$ disjoint balls can have mass at least $2^{-2^n}$, each costs about $\sqrt{\log 2^{2^n}} \asymp 2^{n/2}$ in the integral, and these balls become the pieces of the $n$-th partition.
 
 ### Admissible partitions
 
@@ -531,7 +529,7 @@ $$
 f(x) \;=\; \max_{t \in T}\big(\langle t, x\rangle + b_t\big), \qquad T \text{ finite},\ b_t \in \mathbb{R},
 $$
 
-and its offsets break homogeneity: $f(2x)$ and $2f(x)$ differ in general, and $\gamma_2(T)$ records the geometry of $T$ but not the offsets. In van Handel's words, a form of the majorizing measure theorem for such non-centred Gaussian processes is "already implicitly contained in another, largely forgotten, part of Talagrand's paper" [@vanhandel2025]. Borges's Pierre Menard sets out to write *Don Quixote*, not to copy it, and arrives word for word at chapters that Cervantes had written three centuries earlier. Van Handel's non-centred theorem had been written, implicitly, in 1987. Now Song and Talagrand rewrite van Handel's theorem, avoiding non-centred processes altogether: they reach every convex function from [-@eq-seminorm] alone, through convex sets and the law of large numbers. Talagrand, at least, has the excuse of being Cervantes.
+and its offsets break homogeneity: $f(2x)$ and $2f(x)$ differ in general, and $\gamma_2(T)$ records the geometry of $T$ but not the offsets. In van Handel's words, a form of the majorizing measure theorem for such non-centred Gaussian processes is "already implicitly contained in another, largely forgotten, part of Talagrand's paper" [@vanhandel2025]. Borges's Pierre Menard sets out to write *Don Quixote*, not to copy it, and arrives word for word at chapters that Cervantes had written three centuries earlier. The majorizing measure theorem for $\langle t, G\rangle + b_t$, which van Handel needed, had been written, implicitly, in 1987. Now Song and Talagrand rewrite van Handel's theorem, avoiding non-centred processes altogether: they reach every convex function from [-@eq-seminorm] alone, through convex sets and the law of large numbers. Talagrand, at least, has the excuse of being Cervantes.
 
 ## The comparison theorem and its very short proof
 
@@ -574,7 +572,7 @@ $$ {#eq-conv}
 
 so that a sub-Gaussian vector is $c_G$ times a conditional average of a Gaussian vector, as the coin is in [-@eq-coin]. In the words of Song and Talagrand, "subgaussian vectors essentially form the convex hull of Gaussian vectors up to universal scaling constants".
 
-Two applications use the full order, offsets included. Hua, Song and Tudose proved that a vector dominated in convex order by $G$ is a sum of three standard Gaussian vectors, necessarily dependent [@huasongtudose2026]. Take $c_G$ to be an integer, as we may. Then $c_G\,G$ is a sum of $c_G$ copies of $G$, and Theorem 3 writes every sub-Gaussian vector as a sum of $3c_G$ standard Gaussian vectors:
+Two applications use the full order, offsets included. Hua, Song and Tudose proved that a vector dominated in convex order by $G$ is a sum of three standard Gaussian vectors, necessarily dependent [@huasongtudose2026]. Take $c_G$ to be an integer, as we may: for $a \in [0,1]$, Jensen's inequality and $\mathbb{E}G = 0$ give $aG \le_{\mathrm{cx}} G$, so $c_G$ can be raised. Then $c_G\,G$ is a sum of $c_G$ copies of $G$, and Theorem 3 writes every sub-Gaussian vector as a sum of $3c_G$ standard Gaussian vectors:
 
 $$
 Y \le_{\mathrm{cx}} G \;\Longrightarrow\; Y \overset{\mathrm{d}}{=} G_1 + G_2 + G_3, \qquad\qquad X \le_{\mathrm{cx}} c_G\,G \;\Longrightarrow\; X \overset{\mathrm{d}}{=} \sum_{i=1}^{3c_G} G_i.
@@ -865,7 +863,7 @@ $$
 \end{aligned}
 $$
 
-![Hinges build convex functions. Below the convex function $f$ (black), the maximum of four of its tangents (blue): an affine function plus a hinge at each corner. The chords above it (red) are another such combination, but only tangents reach $f$ on the whole line.](images/fig8_hinges.png){#fig-hinges width="62%" fig-align="center" fig-alt="A convex curve between chords above and tangents below."}
+![Hinges build convex functions. Below the convex function $f$ (black), the maximum of four of its tangents (blue): an affine function plus a hinge at each corner. The red chords above it are hinges too, but approach $f$ only between $t_0$ and $t_4$.](images/fig8_hinges.png){#fig-hinges width="62%" fig-align="center" fig-alt="A convex curve between chords above and tangents below."}
 
 [One threshold at a time.]{.runin} By the hinges, Theorem 5 is one scalar inequality per threshold. We keep the scale $c > 0$ free until the last step. Both $X$ and $cg$ are centred, $X$ because Jensen's inequality and the hypothesis give $\lambda\,\mathbb{E}X \le \lambda^2/2$ for every real $\lambda$, so Theorem 5 follows from
 
@@ -1036,13 +1034,22 @@ $$
 c_{\mathrm{mgf}}(1) \;=\; \sqrt{\frac{\pi}{2}} \;\approx\; 1.2533 \;<\; \frac{8}{9}\sqrt{\pi\log 2} \;\approx\; 1.3117 \;\le\; c_{\mathrm{mgf}}(2) \;\le\; \sup_{d \ge 1}\, c_{\mathrm{mgf}}(d) \;\le\; c_G.
 $$
 
-On the line the method does not need the Gaussian: $g$ entered the tangent step only through the means of its upper tails, and any centred law with a continuous distribution function can take its place. The Laplace law $\Lambda$ is symmetric with $\mathbb{P}(\Lambda > x) = e^{-x}/2$ for $x \ge 0$, so its upper tail of mass $p \le 1/2$ starts at $-\log 2p$ and, by memorylessness, has mean one more, and [-@eq-tailmean] becomes
+On the line the method does not need the Gaussian: $g$ entered the tangent step only through the means of its upper tails, and any symmetric centred law with a continuous distribution function can take its place. The Laplace law $\Lambda$ is symmetric with $\mathbb{P}(\Lambda > x) = e^{-x}/2$ for $x \ge 0$, so its upper tail of mass $p \le 1/2$ starts at $\log(1/(2p))$ and, by memorylessness, has mean one more, and [-@eq-tailmean] becomes
 
 $$
 Y \;\le_{\mathrm{cx}}\; c\,\Lambda \quad\Longleftrightarrow\quad a \;\le\; c\Big(1 + \log\frac{1}{2p}\Big).
 $$
 
-When every frequency is controlled, one frequency caps the spread, as it did here. Under Bernstein's condition only a window of frequencies is controlled, and an endpoint of the window may decide instead. In the next post I turn to the Laplace law in place of the Gaussian, and to the law that plays the part of the coin under Bernstein's condition, the subject of my work with Badr [@khribch2026bernstein]. Pierre Menard would write it without opening Talagrand, and find it there afterwards.
+When every frequency is controlled, one frequency caps the spread, as it did here. Bernstein's moment condition controls only a window of frequencies,
+
+$$
+\begin{aligned}
+\mathbb{E}|X|^k &\;\le\; \frac{k!}{2}\,\sigma^2 b^{k-2} \qquad (k \ge 2) \\
+\Longrightarrow\qquad \mathbb{E}e^{\lambda X} &\;\le\; \exp\Big(\frac{\lambda^2\sigma^2}{2(1 - b|\lambda|)}\Big) \qquad \Big(|\lambda| < \frac{1}{b}\Big),
+\end{aligned}
+$$
+
+for a centred $X$, and an endpoint of the window may decide instead. In the next post I turn to the Laplace law in place of the Gaussian, and to the law that plays the part of the coin under Bernstein's condition, the subject of my work with Badr [@khribch2026bernstein]. Pierre Menard would write that post without opening Talagrand, and find it there afterwards.
 
 ---
 
