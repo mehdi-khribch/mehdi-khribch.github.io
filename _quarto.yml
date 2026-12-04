@@ -53,6 +53,7 @@ format:
     code-copy: true
     highlight-style: github
     include-in-header:
+      - _includes/mathjax-config.html
       - text: |
           <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/fonts.css">
           <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">

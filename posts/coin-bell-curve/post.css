@@ -72,3 +72,14 @@ mjx-container[display="true"] { font-size: 106% !important; }
 /* Equation references read (n), parentheses in the link colour. */
 a.quarto-xref[href^="#eq-"]::before { content: "("; }
 a.quarto-xref[href^="#eq-"]::after { content: ")"; }
+
+/* Title block: everything centred, so the block is symmetric under the title. */
+#title-block-header .quarto-categories { justify-content: center; }
+#title-block-header .quarto-title-meta { display: flex; justify-content: center; }
+#title-block-header .quarto-title-meta > div,
+#title-block-header .quarto-title-meta-heading,
+#title-block-header .quarto-title-meta-contents { text-align: center; }
+
+/* A display that still cannot fit scrolls inside the column instead of spilling out. */
+mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+@media (max-width: 700px) { mjx-container[display="true"] { font-size: 96% !important; } }
