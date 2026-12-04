@@ -97,3 +97,10 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
 }
 .epigraph .attribution em { font-style: italic; font-variant: normal; letter-spacing: 0.01em; }
 .epigraph .attribution::before { content: ""; display: block; width: 2.6rem; height: 1px; background: #a9bccd; margin: 0 auto 0.8rem; }
+
+/* Title meta: one centred column (Quarto's two-column grid left the date off-centre). */
+#title-block-header.quarto-title-block.default .quarto-title-meta { display: block !important; text-align: center !important; }
+#title-block-header .quarto-title-meta p.date { text-align: center !important; }
+
+/* The site justifies and hyphenates paragraphs; the epigraph is centred and whole-word. */
+.epigraph p { text-align: center !important; hyphens: none !important; -webkit-hyphens: none !important; }
