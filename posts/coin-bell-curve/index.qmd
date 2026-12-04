@@ -328,6 +328,7 @@ $$
 $$ {#eq-subg}
 
 where $G$ is a standard Gaussian vector in $\mathbb{R}^d$. No coordinatewise coupling is available then. Talagrand's theory of majorizing measures bounds the suprema of such an $X$ by a universal multiple of those of $G$, and the very short proof of Song and Talagrand starts from this bound.
+
 ## Talagrand's suprema
 
 Suprema were already present in the comparison of Rademacher and Gaussian sums, since a norm of a Rademacher sum is a supremum,
@@ -662,6 +663,7 @@ f(x) \;=\; \max_{t \in T}\big(\langle t, x\rangle + b_t\big), \qquad T \text{ fi
 $$
 
 and its offsets break homogeneity: $f(2x)$ and $2f(x)$ differ in general. The supremum of the process $\langle t, X\rangle + b_t$ then depends on the offsets as well as on the geometry of $T$, and $\gamma_2(T)$ records only the geometry. In van Handel's words, a form of the majorizing measure theorem for such non-centred processes is "already implicitly contained in another, largely forgotten, part of Talagrand's paper" [@vanhandel2025]. Working through this material, I often felt like the hero of Borges's *Pierre Menard, Author of the Quixote*, who sets out to write *Don Quixote*, not to copy it, and arrives word for word at chapters that Cervantes had written three centuries earlier. Here the earlier text is usually Talagrand's. Song and Talagrand avoid non-centred processes altogether: they reach every convex function from the seminorm comparison [-@eq-seminorm] alone, through convex sets and the law of large numbers.
+
 ## The comparison theorem and its very short proof
 
 The seminorm comparison [-@eq-seminorm] holds for every seminorm, in every dimension, with one constant $L_0$. Song and Talagrand carry it to every convex function in two moves, from seminorms to convex sets and from convex sets to convex functions, and the result is van Handel's theorem.
@@ -1006,6 +1008,7 @@ a constant that depends neither on $d$, nor on $X$, nor on $C$. The level $7/8$ 
 [Where the depth sits.]{.runin} Putting the two proofs together, each ingredient enters once, for the stacked vector $\bar X$ and the set $C' = C_\delta \cap (-C_\delta)$ in $\mathbb{R}^{dM}$. Chebyshev's inequality gives the Gaussian mass $7/8$ of $C_\delta$ and the probability $3/4$ of the lower event, and the union bound turns the first into the mass $3/4$ of $C'$. Convexity makes $C_\delta$ and $C'$ convex and the gauge of $C'$ a seminorm. Gaussian isoperimetry, through Borell's lemma, bounds the Gaussian mean of that gauge by $3/2$. The seminorm comparison moves the bound to $\bar X$ at the price $L_0$, and Markov's inequality returns to the set with probability one half. Isoperimetry is used only against a half-space of mass one half, and the rest is Chebyshev, Markov and convexity. The deep input is the seminorm comparison: it is [-@eq-seminorm], applied once in dimension $dM$ with a constant free of the dimension, and it rests on chaining, valid for every sub-Gaussian vector, and on the lower bound of Theorem 2. The vector $X$ enters in two ways only: through its sub-Gaussian law, in Lemma 4, and through the finite variance of $f(X/c_G)$, in the law of large numbers. Liu's principle, behind van Handel's proof, rests on a lifting argument and on Fernique's work on stationary Gaussian processes [@liu2025; @songtalagrand2026], and this route needs neither.
 
 On the line we can do better than a universal constant: the best one is known, and the stop-loss curves of [-@eq-stoploss] decide it.
+
 ## The best constant on the line
 
 On the line the constant of Theorem 3 can be named, and the answer is a pleasant one: no sub-Gaussian law needs more stretching than a fair coin. Sub-Gaussian means [-@eq-subg], as throughout, and for each dimension $d$ we write $c_{\mathrm{mgf}}(d)$ for the smallest $c$ such that
