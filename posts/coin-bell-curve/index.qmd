@@ -873,13 +873,25 @@ $$
 S_X(t) \;\le\; S_{cg}(t) \qquad\text{for every sub-Gaussian } X \text{ and } t \in \mathbb{R}.
 $$ {#eq-target}
 
-[Reflection.]{.runin} The reflection $x \mapsto -x$ preserves the hypothesis and the law of $cg$, and, as $(t - x)_+ = (x - t)_+ + t - x$ and both variables are centred, it adds $t$ to both sides of [-@eq-target] when $(X, t)$ becomes $(-X, -t)$. It trades $\mathbb{P}(X > t)$ for $\mathbb{P}(X < t)$, and the two add up to at most one, so it lets us assume that the mass $p$ of $X$ above $t$ is at most $1/2$, which the frequency step uses. We fix such a pair, a sub-Gaussian $X$ and a threshold $t$, for the rest of the proof:
+[Reflection.]{.runin} The problem is symmetric under $x \mapsto -x$: $-X$ satisfies the hypothesis whenever $X$ does, and $-cg$ has the law of $cg$. For a centred variable $Z$, a hinge and its mirror image differ by an affine term,
+
+$$
+S_{-Z}(-t) \;=\; \mathbb{E}(t - Z)_+ \;=\; S_Z(t) + t, \qquad \mathbb{E}Z = 0.
+$$
+
+Applied to $Z = X$ and $Z = cg$, this adds the same $t$ to both sides of [-@eq-target], so [-@eq-target] for $(X, t)$ is [-@eq-target] for $(-X, -t)$. Reflection swaps the masses above and below the threshold,
+
+$$
+\mathbb{P}(-X > -t) \;=\; \mathbb{P}(X < t) \;\le\; 1 - \mathbb{P}(X > t),
+$$
+
+so one of the two pairs has mass at most $1/2$ above its threshold. We fix that pair for the rest of the proof:
 
 $$
 A \;=\; \{X > t\}, \qquad\qquad 0 \;<\; p \;=\; \mathbb{P}(A) \;\le\; \frac{1}{2},
 $$
 
-the case $p = 0$ being trivial, as then $S_X(t) = 0$.
+the case $p = 0$ being trivial, since then $S_X(t) = 0 \le S_{cg}(t)$.
 
 [Two points, by conditioning.]{.runin} At the threshold, $S_X(t)$ sees only the mass $p$ above $t$ and the mean of $X$ there, so we may average $X$ on each side of $t$ and compute with two atoms:
 
