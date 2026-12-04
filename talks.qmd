@@ -5,6 +5,21 @@ resources:
 ---
 
 ::: {.talk-item}
+**Maths en herbe / Budding Maths, Fondation Mathématique Jacques Hadamard, IHES** --- Talk\
+13 January 2027, Bures-sur-Yvette
+:::
+
+::: {.talk-item}
+**PizzMa** --- Invited Talk\
+7 December 2026, Orsay
+:::
+
+::: {.talk-item}
+[**3rd Workshop on Gradient Flows for Sampling, Inference, and Learning, Imperial College London**](https://gradientflows.com/) --- Poster\
+23--25 November 2026, London
+:::
+
+::: {.talk-item}
 [**Statify Seminar, Inria Grenoble Rhône-Alpes**](https://team.inria.fr/statify/) --- Invited Talk\
 October 2026, Grenoble
 :::
