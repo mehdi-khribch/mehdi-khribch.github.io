@@ -60,10 +60,10 @@ where $|\cdot|$ is the Euclidean norm, $\|\cdot\|$ is any norm, $\theta$ and $u$
 
 To measure spread we need a yardstick. Tolstoy hoped to reach the laws of history by integrating infinitesimal units; for random quantities the integral is known, since a sum of many small independent pieces, none of them dominant, is nearly Gaussian whatever the pieces, by the central limit theorem of de Moivre and Laplace. The Gaussian is the natural yardstick, and probabilists have long measured against it: Kahane called a variable sub-Gaussian when its moment generating function is bounded by a Gaussian one, Hoeffding's lemma [@hoeffding1963] shows that every bounded centred variable is sub-Gaussian, and Talagrand's majorizing measures compare the suprema of sub-Gaussian processes with Gaussian ones.
 
-Each of these comparisons concerns one statistic, a moment generating function or an expected supremum. What we want is a Gaussian on the larger side of convex order, which compares them all at once. A Gaussian vector is the random vector we can compute with, so such a comparison turns every statistic in the list above into a Gaussian calculation. We take the moment generating function definition of sub-Gaussian vectors and use it throughout: a random vector $X$ in $\mathbb{R}^d$ is sub-Gaussian when the moment generating function of each of its one-dimensional projections is bounded by that of the same projection of a standard Gaussian vector $G$, as written out in [-@eq-subg] below. Van Handel [-@vanhandel2025] proved that there is a universal constant $K$ such that, for every sub-Gaussian $X$,
+Each of these comparisons concerns one statistic, a moment generating function or an expected supremum. What we want is a Gaussian on the larger side of convex order, which compares them all at once. A Gaussian vector is the random vector we can compute with, so such a comparison turns every statistic in the list above into a Gaussian calculation. We take the moment generating function definition of sub-Gaussian vectors and use it throughout: a random vector $X$ in $\mathbb{R}^d$ is sub-Gaussian when the moment generating function of each of its one-dimensional projections is bounded by that of the same projection of a standard Gaussian vector $G$, as written out in [-@eq-subg] below. Van Handel [-@vanhandel2025] proved that there is a universal constant $c_G$ such that, for every sub-Gaussian $X$,
 
 $$
-\mathbb{E}\, f(X) \;\le\; \mathbb{E}\, f(K\,G) \quad\text{for every convex } f, \qquad\text{that is,}\qquad X \le_{\mathrm{cx}} K\,G,
+\mathbb{E}\, f(X) \;\le\; \mathbb{E}\, f(c_G\,G) \quad\text{for every convex } f, \qquad\text{that is,}\qquad X \le_{\mathrm{cx}} c_G\,G,
 $$
 
 in every dimension and whatever the dependence between the coordinates of $X$. Song and Talagrand [-@songtalagrand2026] then found a very short proof. With Badr we ask the same question with the Gaussian replaced by laws adapted to Bernstein's moment condition or to a general tail. The Gaussian case comes first.
@@ -76,9 +76,9 @@ $$
 
 where the $\varepsilon_i$ are independent Rademacher variables and the $g_i$ independent standard Gaussian variables. Independence carries this argument at every step. A sub-Gaussian vector, in contrast, controls only its one-dimensional projections. Its coordinates may depend on each other in any way, and the comparison then needs Talagrand's theory of suprema.
 
-In this first post we prove van Handel's theorem following Song and Talagrand, taking one deep input from Talagrand's theory, and on the line we find the best constant. Zhang showed that it is $\sqrt{\pi/2}$, the factor of the coin: no sub-Gaussian law on the line needs more stretching than a fair coin. The theorem is worth the effort. It bounds every convex statistic of a sub-Gaussian vector, its norms, the suprema of its projections, its moment generating function and its maxima of affine functions, by the same statistic of a Gaussian vector, with a constant that ignores both the dimension and the dependence between the coordinates. Through Strassen's theorem it also says what a sub-Gaussian vector is: $K$ times a conditional average of a Gaussian vector. The proof is short to describe. With independence, couplings suffice, starting from the coin; for norms of a dependent vector, Talagrand's majorizing measure theorem does the hard work; and a law of large numbers, applied to many independent copies of $X$, lifts the comparison from norms to every convex function. On the line, convex order can be read one threshold at a time, and the worst law at each threshold has two atoms, which leads back to the coin.
+In this first post we prove van Handel's theorem along Song and Talagrand's route, and on the line we find the best constant, which Zhang showed is the factor of the coin. The payoff is broad: every convex statistic of a sub-Gaussian vector is bounded by the same statistic of a Gaussian one, whatever the dimension and the dependence between coordinates. Couplings handle independence; Talagrand's majorizing measures and a law of large numbers handle the rest.
 
-![Hendrick Avercamp, *Winter Landscape with Ice Skaters*, c. 1608. Rijksmuseum, Amsterdam.](images/avercamp-winter-landscape.jpg){.column-page fig-alt="Skaters on a frozen canal."}
+![Hendrick Avercamp, *Winter Landscape with Ice Skaters*, c. 1608. Rijksmuseum, Amsterdam.](images/avercamp-winter-landscape.jpg){fig-align="center" width="85%" fig-alt="Skaters on a frozen canal."}
 
 ## Convex order and Strassen's theorem
 
@@ -139,7 +139,7 @@ $$
 \mathbb{E}[AY \mid AX] \;=\; \mathbb{E}\big[\,\mathbb{E}[AY \mid X] \,\big|\, AX\big] \;=\; AX,
 $$
 
-so $(AX, AY)$ is again a martingale coupling. Independent martingale couplings stack into one coupling of the vectors of their components, and extra information does no harm: if $\mathbb{E}[Y \mid X, Z] = X$ for some random parameter $Z$, then $\mathbb{E}[Y \mid X] = X$ by the tower property. The comparison of Rademacher and Gaussian sums and symmetrisation below use exactly these moves. Finally, a comparison, once proved, can be read as a coupling: by Theorem 1, Theorem 3 says that a sub-Gaussian vector is $K$ times a conditional average of a Gaussian vector. Every proof below uses only the easy half [-@eq-jensen], and we take the converse from the literature.
+so $(AX, AY)$ is again a martingale coupling. Independent martingale couplings stack into one coupling of the vectors of their components, and extra information does no harm: if $\mathbb{E}[Y \mid X, Z] = X$ for some random parameter $Z$, then $\mathbb{E}[Y \mid X] = X$ by the tower property. The comparison of Rademacher and Gaussian sums and symmetrisation below use exactly these moves. Finally, a comparison, once proved, can be read as a coupling: by Theorem 1, Theorem 3 says that a sub-Gaussian vector is $c_G$ times a conditional average of a Gaussian vector. Every proof below uses only the easy half [-@eq-jensen], and we take the converse from the literature.
 
 In Hoeffding's lemma we can write the coupling down. Let $X$ take values in $[-1, 1]$ with $\mathbb{E}X = 0$. Given $X$, we draw a sign $\varepsilon$ with
 
@@ -546,7 +546,7 @@ since $\operatorname{diam}T = |t_1 - t_2| < 1.54$. Hence $\gamma_2(T) < 17$, for
 
 ### Chaining and its converse
 
-I will not go into the details of Talagrand's proofs; the idea is a back-of-the-envelope calculation: at scale $n$ there are about $2^{2^n}$ pieces, a union bound over them costs a Gaussian deviation of order $2^{n/2}$, and $\gamma_2$ adds up these costs over the scales. The upper bound holds for every sub-Gaussian vector, and the lower bound for the Gaussian vector is Talagrand's theorem.
+I will not go into the details of Talagrand's proofs; the idea is a back-of-the-envelope calculation: at scale $n$ there are about $2^{2^n}$ pieces, a union bound over them costs a Gaussian deviation of order $2^{n/2}$, and $\gamma_2$ adds up these costs over the scales. The upper bound holds for every sub-Gaussian vector, and the lower bound for the Gaussian vector is Talagrand's theorem. For the full story, Siva Balakrishnan's CMU lecture [Chaining and covering](https://www.stat.cmu.edu/~siva/teaching/738/lec8.pdf) proves Dudley's bound in four pages, and van Handel's [Probability in High Dimension](https://web.math.princeton.edu/~rvan/APC550.pdf) (chapters 5 and 6) and Tropp's [Caltech notes](https://tropp.caltech.edu/notes/Tro21-Probability-High-LN-corr.pdf) (lectures 12 to 14) go on to generic chaining and majorizing measures.
 
 [Chaining.]{.runin} We walk from a fixed point $t_0$ to $t$ through the pieces $A_n(t)$, one scale at a time. We choose a point in each piece of each $A_n$ and write $\pi_n(t)$ for the point chosen in $A_n(t)$, so that $\pi_0(t) = t_0$ for every $t$. The process telescopes, and both points of each step lie in the piece $A_{n-1}(t)$:
 
@@ -668,15 +668,15 @@ The seminorm comparison [-@eq-seminorm] holds for every seminorm, in every dimen
 
 ### The theorem
 
-What we want is the coin comparison [-@eq-coinorder] for every sub-Gaussian vector at once: in any dimension, with any dependence between the coordinates, at the price of one universal stretch $K$ of the Gaussian.
+What we want is the coin comparison [-@eq-coinorder] for every sub-Gaussian vector at once: in any dimension, with any dependence between the coordinates, at the price of one universal stretch $c_G$ of the Gaussian.
 
 ::: {.callout-note appearance="simple" icon=false}
 ## Theorem 3 (sub-Gaussian comparison; van Handel, 2025; Song and Talagrand, 2026)
-There is a universal constant $K$ such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$ and every convex $f$ with $\mathbb{E}f(G) < \infty$,
+There is a universal constant $c_G$ such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$ and every convex $f$ with $\mathbb{E}f(G) < \infty$,
 $$
-\mathbb{E}\,f(X/K) \;\le\; \mathbb{E}\,f(G), \qquad\text{that is,}\qquad X \le_{\mathrm{cx}} K\,G.
+\mathbb{E}\,f(X/c_G) \;\le\; \mathbb{E}\,f(G), \qquad\text{that is,}\qquad X \le_{\mathrm{cx}} c_G\,G.
 $$ {#eq-thm}
-Universal means that $K$ depends neither on $d$, nor on $X$, nor on $f$.
+Universal means that $c_G$ depends neither on $d$, nor on $X$, nor on $f$.
 :::
 
 Symmetrisation [-@eq-symm] needs independent summands, reaches only the statistics $\psi(\|\cdot\|)$, and compares with a vector that is Gaussian only given the $X_i$. Theorem 3 needs no independence, reaches every convex statistic, and compares with $G$ itself. Van Handel proved it first, in its original form for centred vectors with the sub-Gaussian tails of the previous section, by duality from a comparison principle of Liu [@vanhandel2025; @liu2025]. Song and Talagrand then found the very short proof that we follow [@songtalagrand2026]. From [-@eq-seminorm] on, we prove every step except the Gaussian isoperimetric inequality and two standard facts of convex analysis, which we quote where they enter. The one deep input is the lower bound of Theorem 2, on which [-@eq-seminorm] rests.
@@ -684,7 +684,7 @@ Symmetrisation [-@eq-symm] needs independent summands, reaches only the statisti
 The theorem bounds every convex statistic of a dependent vector by the same statistic of a Gaussian vector, where calculations are exact or nearly so:
 
 $$
-\mathbb{E}\,f(X) \;\le\; \mathbb{E}\,f(K\,G) \qquad\text{for } f(x) = \|x\|, \quad \max_i x_i, \quad e^{\langle \theta, x\rangle}, \quad \max_{t \in T}\big(\langle t, x\rangle + b_t\big).
+\mathbb{E}\,f(X) \;\le\; \mathbb{E}\,f(c_G\,G) \qquad\text{for } f(x) = \|x\|, \quad \max_i x_i, \quad e^{\langle \theta, x\rangle}, \quad \max_{t \in T}\big(\langle t, x\rangle + b_t\big).
 $$
 
 The last statistic, with $T$ finite and real offsets $b_t$, is the one that chaining does not reach. Theorem 3 closes a chain that starts with Hoeffding's chord and continues with the coin, coordinate by coordinate:
@@ -693,7 +693,7 @@ $$
 \begin{aligned}
 X \in [-1,1] \text{ centred} &\quad\Longrightarrow\quad X \le_{\mathrm{cx}} \varepsilon, \\
 X \in [-1,1]^d \text{ with independent centred coordinates} &\quad\Longrightarrow\quad X \le_{\mathrm{cx}} \sqrt{\tfrac{\pi}{2}}\;G, \\
-X \text{ sub-Gaussian in } \mathbb{R}^d &\quad\Longrightarrow\quad X \le_{\mathrm{cx}} K\,G,
+X \text{ sub-Gaussian in } \mathbb{R}^d &\quad\Longrightarrow\quad X \le_{\mathrm{cx}} c_G\,G,
 \end{aligned}
 $$
 
@@ -706,15 +706,15 @@ $$
 Strassen's theorem, Theorem 1, turns the order into a coupling, and Theorem 3 has an equivalent form [@vanhandel2025]: we can realise $X$ and $G$ on one probability space so that
 
 $$
-X \;=\; K\,\mathbb{E}[G \mid X].
+X \;=\; c_G\,\mathbb{E}[G \mid X].
 $$ {#eq-conv}
 
-The coupling form reads the order as a construction: $X$ is $K$ times a conditional average of $G$, as the coin is a stretched conditional average of $g$ in [-@eq-coin]. It comes for free from Theorem 1 once the order is proved, and the proof below builds no coupling. In the words of Song and Talagrand, "subgaussian vectors essentially form the convex hull of Gaussian vectors up to universal scaling constants".
+The coupling form reads the order as a construction: $X$ is $c_G$ times a conditional average of $G$, as the coin is a stretched conditional average of $g$ in [-@eq-coin]. It comes for free from Theorem 1 once the order is proved, and the proof below builds no coupling. In the words of Song and Talagrand, "subgaussian vectors essentially form the convex hull of Gaussian vectors up to universal scaling constants".
 
-Two applications from the literature use the full convex order, offsets included, and play no part in the proof. Hua, Song and Tudose proved that a vector dominated in convex order by a standard Gaussian vector is a sum of three standard Gaussian vectors, necessarily dependent ones [@huasongtudose2026], so that Theorem 3, with $K$ taken to be an integer, as we may, writes every sub-Gaussian vector as a sum of $3K$ of them:
+Two applications from the literature use the full convex order, offsets included, and play no part in the proof. Hua, Song and Tudose proved that a vector dominated in convex order by a standard Gaussian vector is a sum of three standard Gaussian vectors, necessarily dependent ones [@huasongtudose2026], so that Theorem 3, with $c_G$ taken to be an integer, as we may, writes every sub-Gaussian vector as a sum of $3c_G$ of them:
 
 $$
-Y \le_{\mathrm{cx}} G \;\Longrightarrow\; Y \overset{\mathrm{d}}{=} G_1 + G_2 + G_3, \qquad\qquad X \le_{\mathrm{cx}} K\,G \;\Longrightarrow\; X \overset{\mathrm{d}}{=} \sum_{i \le 3K} G_i.
+Y \le_{\mathrm{cx}} G \;\Longrightarrow\; Y \overset{\mathrm{d}}{=} G_1 + G_2 + G_3, \qquad\qquad X \le_{\mathrm{cx}} c_G\,G \;\Longrightarrow\; X \overset{\mathrm{d}}{=} \sum_{i \le 3c_G} G_i.
 $$
 
 Song had shown that Talagrand's convexity problem, whether sets of positive Gaussian measure become essentially convex once we add a few copies of them together [@talagrand1995], is equivalent to writing every sub-Gaussian vector as a sum of a universal number of standard Gaussian vectors [@song2026], so the decomposition above solves it. The coin returns in the second application: according to Liu, Theorem 3 is a main ingredient in a short proof of the Bernoulli theorem, on the suprema of sums of random signs, in a manuscript dated 11 August 2026 and generated by an internal model at OpenAI [@liu2025].
@@ -728,28 +728,28 @@ We want to pass from a seminorm to an arbitrary convex function $f$. A seminorm 
 $$
 \begin{aligned}
 &\mathbb{E}\|X\| \le L_0\,\mathbb{E}\|G\|, \\
-&\gamma_d(C) \ge \tfrac78 \;\Longrightarrow\; \mathbb{P}(X \in K\,C) \ge \tfrac12, \\
-&\mathbb{E}\,f(X/K) \le \mathbb{E}\,f(G).
+&\gamma_d(C) \ge \tfrac78 \;\Longrightarrow\; \mathbb{P}(X \in c_G\,C) \ge \tfrac12, \\
+&\mathbb{E}\,f(X/c_G) \le \mathbb{E}\,f(G).
 \end{aligned}
 $$
 
-A symmetric convex set is, up to its boundary, the unit ball of a seminorm, its gauge, so the first line controls it, and a general convex set reduces to its symmetric part. A convex function is not a set, but its sublevel sets are convex. Over $M$ independent copies, the law of large numbers puts most of the Gaussian mass in the sublevel set of the average of $f$ just above its mean, while for $M = 1$ that set may carry little more than half of it. Lemma 4 moves this mass to $X$ at a dilation $K$ that does not depend on $M$, and one typical point of the dilated set gives the inequality between expectations.
+A symmetric convex set is, up to its boundary, the unit ball of a seminorm, its gauge, so the first line controls it, and a general convex set reduces to its symmetric part. A convex function is not a set, but its sublevel sets are convex. Over $M$ independent copies, the law of large numbers puts most of the Gaussian mass in the sublevel set of the average of $f$ just above its mean, while for $M = 1$ that set may carry little more than half of it. Lemma 4 moves this mass to $X$ at a dilation $c_G$ that does not depend on $M$, and one typical point of the dilated set gives the inequality between expectations.
 
 ::: {.callout-note appearance="simple" icon=false}
 ## Lemma 4 (Song and Talagrand, 2026)
-There is a universal constant $K$, independent of the dimension $d$, such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$ and every convex set $C \subset \mathbb{R}^d$,
+There is a universal constant $c_G$, independent of the dimension $d$, such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$ and every convex set $C \subset \mathbb{R}^d$,
 $$
-\gamma_d(C) \ge \tfrac78 \qquad\Longrightarrow\qquad \mathbb{P}(X \in K\,C) \ge \tfrac12.
+\gamma_d(C) \ge \tfrac78 \qquad\Longrightarrow\qquad \mathbb{P}(X \in c_G\,C) \ge \tfrac12.
 $$
 :::
 
 @fig-scheme draws the statement. The set may be thin in some directions and long in others, and $X$ may put much of its mass outside it, as the four clusters on the right do. The lemma says that a fixed stretch, the same for every set and every dimension, catches half of that mass.
 
-![Lemma 4 in a picture. Left: a convex set $C$ holding at least $7/8$ of the Gaussian mass. Right: the same set stretched by $K$ (dashed: $C$ itself); a sub-Gaussian vector $X$ lands in the stretched set with probability at least one half.](images/fig4_scheme.png){#fig-scheme .column-page fig-align="center" fig-alt="A convex set and its dilation."}
+![Lemma 4 in a picture. Left: a convex set $C$ holding at least $7/8$ of the Gaussian mass. Right: the same set stretched by $c_G$ (dashed: $C$ itself); a sub-Gaussian vector $X$ lands in the stretched set with probability at least one half.](images/fig4_scheme.png){#fig-scheme .column-page fig-align="center" fig-alt="A convex set and its dilation."}
 
 We derive Theorem 3 from Lemma 4 first, and prove Lemma 4 in the next subsection.
 
-[Order of the quantifiers.]{.runin} We fix $K$ first, once and for all, as the constant of Lemma 4; its proof gives $K = 3L_0 = 15L_2$. Then come the dimension $d$, the vector $X$ and the convex function $f$, then a number $\delta > 0$, and last the number $M$ of copies. We apply Lemma 4 in dimension $dM$, so the independence of $K$ from the dimension is what lets $M$ grow.
+[Order of the quantifiers.]{.runin} We fix $c_G$ first, once and for all, as the constant of Lemma 4; its proof gives $c_G = 3L_0 = 15L_2$. Then come the dimension $d$, the vector $X$ and the convex function $f$, then a number $\delta > 0$, and last the number $M$ of copies. We apply Lemma 4 in dimension $dM$, so the independence of $c_G$ from the dimension is what lets $M$ grow.
 
 [Moments.]{.runin} A sub-Gaussian vector has moments of every order. For the coordinate $X_i = \langle e_i, X\rangle$ and every $m \ge 1$,
 
@@ -783,13 +783,13 @@ $$
 Suppose that [-@eq-thm] holds for every finite maximum of affine functions. Then
 
 $$
-\mathbb{E}\,f_k(X/K) \;\overset{(a)}{\le}\; \mathbb{E}\,f_k(G) \;\overset{(b)}{\le}\; \mathbb{E}\,f(G),
+\mathbb{E}\,f_k(X/c_G) \;\overset{(a)}{\le}\; \mathbb{E}\,f_k(G) \;\overset{(b)}{\le}\; \mathbb{E}\,f(G),
 $$
 
-where (a) is [-@eq-thm] for the finite maximum $f_k$, and (b) holds because $f_k \le f$. The variables $f_k(X/K) - a_1(X/K)$ are nonnegative and increase to $f(X/K) - a_1(X/K)$, and $a_1(X/K)$ is integrable, so monotone convergence gives
+where (a) is [-@eq-thm] for the finite maximum $f_k$, and (b) holds because $f_k \le f$. The variables $f_k(X/c_G) - a_1(X/c_G)$ are nonnegative and increase to $f(X/c_G) - a_1(X/c_G)$, and $a_1(X/c_G)$ is integrable, so monotone convergence gives
 
 $$
-\mathbb{E}\,f(X/K) \;=\; \lim_{k \to \infty}\mathbb{E}\,f_k(X/K) \;\le\; \mathbb{E}\,f(G).
+\mathbb{E}\,f(X/c_G) \;=\; \lim_{k \to \infty}\mathbb{E}\,f_k(X/c_G) \;\le\; \mathbb{E}\,f(G).
 $$
 
 It remains to prove [-@eq-thm] for a finite maximum of affine functions.
@@ -800,10 +800,10 @@ $$
 f(x) \;=\; \max_{j \le J}\big(\alpha_j + \langle \beta_j, x\rangle\big), \qquad\text{so that}\qquad |f(x)| \;\le\; \max_{j}|\alpha_j| + \max_{j}|\beta_j|\,|x|.
 $$
 
-Since $X$ and $G$ are square integrable, so are $f(X/K)$ and $f(G)$, and we write
+Since $X$ and $G$ are square integrable, so are $f(X/c_G)$ and $f(G)$, and we write
 
 $$
-m_G = \mathbb{E}\,f(G), \qquad m_X = \mathbb{E}\,f(X/K), \qquad v_G = \operatorname{Var}f(G), \qquad v_X = \operatorname{Var}f(X/K).
+m_G = \mathbb{E}\,f(G), \qquad m_X = \mathbb{E}\,f(X/c_G), \qquad v_G = \operatorname{Var}f(G), \qquad v_X = \operatorname{Var}f(X/c_G).
 $$
 
 The claim is $m_X \le m_G$.
@@ -826,12 +826,12 @@ $$
 \bar f(\bar x) \;=\; \frac1M \sum_{i \le M} f\big(x^{(i)}\big)
 $$
 
-is convex and continuous, as an average of convex functions composed with linear maps. The variables $\bar f(\bar G)$ and $\bar f(\bar X/K)$ are averages of $M$ independent copies of $f(G)$ and of $f(X/K)$, with means $m_G$ and $m_X$ and variances $v_G/M$ and $v_X/M$. Chebyshev's inequality, the weak law of large numbers with its rate, gives
+is convex and continuous, as an average of convex functions composed with linear maps. The variables $\bar f(\bar G)$ and $\bar f(\bar X/c_G)$ are averages of $M$ independent copies of $f(G)$ and of $f(X/c_G)$, with means $m_G$ and $m_X$ and variances $v_G/M$ and $v_X/M$. Chebyshev's inequality, the weak law of large numbers with its rate, gives
 
 $$
 \begin{aligned}
 \mathbb{P}\big(\bar f(\bar G) > m_G + \delta\big) &\le \mathbb{P}\big(|\bar f(\bar G) - m_G| \ge \delta\big) \;\le\; \frac{v_G}{M\delta^2}, \\
-\mathbb{P}\big(\bar f(\bar X/K) < m_X - \delta\big) &\le \mathbb{P}\big(|\bar f(\bar X/K) - m_X| \ge \delta\big) \;\le\; \frac{v_X}{M\delta^2}.
+\mathbb{P}\big(\bar f(\bar X/c_G) < m_X - \delta\big) &\le \mathbb{P}\big(|\bar f(\bar X/c_G) - m_X| \ge \delta\big) \;\le\; \frac{v_X}{M\delta^2}.
 \end{aligned}
 $$
 
@@ -844,7 +844,7 @@ $$
 which makes the two right sides at most $1/8$ and $1/4$:
 
 $$
-\mathbb{P}\big(\bar f(\bar G) \le m_G + \delta\big) \;\ge\; \tfrac78, \qquad\qquad \mathbb{P}\big(\bar f(\bar X/K) \ge m_X - \delta\big) \;\ge\; \tfrac34.
+\mathbb{P}\big(\bar f(\bar G) \le m_G + \delta\big) \;\ge\; \tfrac78, \qquad\qquad \mathbb{P}\big(\bar f(\bar X/c_G) \ge m_X - \delta\big) \;\ge\; \tfrac34.
 $$
 
 Expectations have become typical values, the integration of many small independent units in Tolstoy's epigraph. The dimension has grown to $dM$ at no cost: $\bar f$ concentrates around its mean, and the constant of Lemma 4 does not see the dimension.
@@ -863,16 +863,16 @@ $$
 
 ![A convex function and the set where it stays below the level $r$. Between two points of that set, the graph lies below its chord and the chord lies below $r$, so the whole segment belongs to the set.](images/fig6_sublevel.png){#fig-sublevel fig-align="center" width="85%" fig-alt="A convex curve and an interval below a level."}
 
-[Lemma 4 in dimension $dM$.]{.runin} Lemma 4 applies in $\mathbb{R}^{dM}$ to $\bar X$, $\bar G$ and $C_\delta$, with the same constant $K$ as in dimension $d$, and gives a probability at least $1/2$ that $\bar X$ lies in $K\,C_\delta$. Since $K > 0$, a point lies in $K\,C_\delta$ exactly when its quotient by $K$ lies in $C_\delta$, so the two events
+[Lemma 4 in dimension $dM$.]{.runin} Lemma 4 applies in $\mathbb{R}^{dM}$ to $\bar X$, $\bar G$ and $C_\delta$, with the same constant $c_G$ as in dimension $d$, and gives a probability at least $1/2$ that $\bar X$ lies in $c_G\,C_\delta$. Since $c_G > 0$, a point lies in $c_G\,C_\delta$ exactly when its quotient by $c_G$ lies in $C_\delta$, so the two events
 
 $$
 \begin{aligned}
-E_1 &= \{\bar X \in K\,C_\delta\} = \big\{\bar f(\bar X/K) \le m_G + \delta\big\}, & \mathbb{P}(E_1) &\ge \tfrac12, \\
-E_2 &= \big\{\bar f(\bar X/K) \ge m_X - \delta\big\}, & \mathbb{P}(E_2) &\ge \tfrac34,
+E_1 &= \{\bar X \in c_G\,C_\delta\} = \big\{\bar f(\bar X/c_G) \le m_G + \delta\big\}, & \mathbb{P}(E_1) &\ge \tfrac12, \\
+E_2 &= \big\{\bar f(\bar X/c_G) \ge m_X - \delta\big\}, & \mathbb{P}(E_2) &\ge \tfrac34,
 \end{aligned}
 $$
 
-bound one random variable, $\bar f(\bar X/K)$: the first from above by $m_G + \delta$, the second from below by $m_X - \delta$.
+bound one random variable, $\bar f(\bar X/c_G)$: the first from above by $m_G + \delta$, the second from below by $m_X - \delta$.
 
 [The two events meet.]{.runin} Their probabilities add up to more than one, so
 
@@ -883,14 +883,14 @@ $$
 and some outcome $\omega$ lies in both. At that outcome, with $\bar x = \bar X(\omega)$,
 
 $$
-m_X - \delta \;\le\; \bar f(\bar x/K) \;\le\; m_G + \delta, \qquad\text{hence}\qquad m_X \;\le\; m_G + 2\delta.
+m_X - \delta \;\le\; \bar f(\bar x/c_G) \;\le\; m_G + \delta, \qquad\text{hence}\qquad m_X \;\le\; m_G + 2\delta.
 $$
 
 The means $m_X$ and $m_G$ depend neither on $\delta$ nor on $M$. Letting $\delta \to 0$ gives $m_X \le m_G$, which is [-@eq-thm] for a finite maximum of affine functions, and by the reduction for every convex $f$ with $\mathbb{E}f(G) < \infty$. $\square$
 
 ### Proof of Lemma 4
 
-What we want is this: a convex set that holds most of the Gaussian mass, once stretched by $K$, holds at least half of the mass of $X$. For a symmetric set we pass to its gauge, a seminorm: Gaussian concentration bounds the Gaussian side, [-@eq-seminorm] transfers the bound to $X$, and Markov's inequality returns to the set. A general set reduces to its symmetric part. The dimension $d \ge 1$ is arbitrary, and no constant depends on it.
+What we want is this: a convex set that holds most of the Gaussian mass, once stretched by $c_G$, holds at least half of the mass of $X$. For a symmetric set we pass to its gauge, a seminorm: Gaussian concentration bounds the Gaussian side, [-@eq-seminorm] transfers the bound to $X$, and Markov's inequality returns to the set. A general set reduces to its symmetric part. The dimension $d \ge 1$ is arbitrary, and no constant depends on it.
 
 [The gauge.]{.runin} Let $C \subset \mathbb{R}^d$ be a convex set with $C = -C$ and $\gamma_d(C) > 0$, and let
 
@@ -998,12 +998,12 @@ $$
 So $C'$ reaches the level $3/4$ of the symmetric case, which gives a probability at least $1/2$ that $X$ lies in $3L_0\,C'$, hence in $3L_0\,C$. Lemma 4 holds with
 
 $$
-K \;=\; 3L_0 \;=\; 15L_2,
+c_G \;=\; 3L_0 \;=\; 15L_2,
 $$
 
 a constant that depends neither on $d$, nor on $X$, nor on $C$. The level $7/8$ in Lemma 4 is the one that survives the passage from $C$ to $C'$. $\square$
 
-[Where the depth sits.]{.runin} Putting the two proofs together, each ingredient enters once, for the stacked vector $\bar X$ and the set $C' = C_\delta \cap (-C_\delta)$ in $\mathbb{R}^{dM}$. Chebyshev's inequality gives the Gaussian mass $7/8$ of $C_\delta$ and the probability $3/4$ of the lower event, and the union bound turns the first into the mass $3/4$ of $C'$. Convexity makes $C_\delta$ and $C'$ convex and the gauge of $C'$ a seminorm. Gaussian isoperimetry, through Borell's lemma, bounds the Gaussian mean of that gauge by $3/2$. The seminorm comparison moves the bound to $\bar X$ at the price $L_0$, and Markov's inequality returns to the set with probability one half. Isoperimetry is used only against a half-space of mass one half, and the rest is Chebyshev, Markov and convexity. The deep input is the seminorm comparison: it is [-@eq-seminorm], applied once in dimension $dM$ with a constant free of the dimension, and it rests on chaining, valid for every sub-Gaussian vector, and on the lower bound of Theorem 2. The vector $X$ enters in two ways only: through its sub-Gaussian law, in Lemma 4, and through the finite variance of $f(X/K)$, in the law of large numbers. Liu's principle, behind van Handel's proof, rests on a lifting argument and on Fernique's work on stationary Gaussian processes [@liu2025; @songtalagrand2026], and this route needs neither.
+[Where the depth sits.]{.runin} Putting the two proofs together, each ingredient enters once, for the stacked vector $\bar X$ and the set $C' = C_\delta \cap (-C_\delta)$ in $\mathbb{R}^{dM}$. Chebyshev's inequality gives the Gaussian mass $7/8$ of $C_\delta$ and the probability $3/4$ of the lower event, and the union bound turns the first into the mass $3/4$ of $C'$. Convexity makes $C_\delta$ and $C'$ convex and the gauge of $C'$ a seminorm. Gaussian isoperimetry, through Borell's lemma, bounds the Gaussian mean of that gauge by $3/2$. The seminorm comparison moves the bound to $\bar X$ at the price $L_0$, and Markov's inequality returns to the set with probability one half. Isoperimetry is used only against a half-space of mass one half, and the rest is Chebyshev, Markov and convexity. The deep input is the seminorm comparison: it is [-@eq-seminorm], applied once in dimension $dM$ with a constant free of the dimension, and it rests on chaining, valid for every sub-Gaussian vector, and on the lower bound of Theorem 2. The vector $X$ enters in two ways only: through its sub-Gaussian law, in Lemma 4, and through the finite variance of $f(X/c_G)$, in the law of large numbers. Liu's principle, behind van Handel's proof, rests on a lifting argument and on Fernique's work on stationary Gaussian processes [@liu2025; @songtalagrand2026], and this route needs neither.
 
 On the line we can do better than a universal constant: the best one is known, and the stop-loss curves of [-@eq-stoploss] decide it.
 ## The best constant on the line
@@ -1014,7 +1014,7 @@ $$
 X \;\le_{\mathrm{cx}}\; c\,G \qquad\text{for every sub-Gaussian } X \text{ in } \mathbb{R}^d,
 $$
 
-so that Theorem 3 reads $c_{\mathrm{mgf}}(d) \le K$. The coin is sub-Gaussian by Hoeffding's lemma, and the sharpness [-@eq-sharp] of the coin gives the lower bound
+so that Theorem 3 reads $c_{\mathrm{mgf}}(d) \le c_G$. The coin is sub-Gaussian by Hoeffding's lemma, and the sharpness [-@eq-sharp] of the coin gives the lower bound
 
 $$
 c_{\mathrm{mgf}}(1) \;\ge\; \sqrt{\tfrac{\pi}{2}}.
@@ -1292,12 +1292,12 @@ $$
 
 The proof meets two couplings. The first is built by hand: conditioning on the side of the threshold is a martingale coupling, which moves $X$ down to a two-point law and turns a statement about all convex functions into one inequality between numbers. The second is the coupling above, and it is not built at all; Theorem 1 provides it. For the coin it is the sign coupling [-@eq-coin], with $X = \operatorname{sgn} g$, and there it is extremal: the coin puts mass $1/2$ above the threshold $0$, where Lemma 6 is an equality, and its stop-loss curve touches that of $\sqrt{\pi/2}\,g$ at $0$ in @fig-stoploss.
 
-The line is generous twice: hinges decide convex order, and a two-point law is the worst case at each threshold. The plane grants neither, and the constant moves. The constant $c_{\mathrm{mgf}}(d)$ is nondecreasing in $d$, because a sub-Gaussian $X$ in $\mathbb{R}^d$ gives the sub-Gaussian vector $(X, 0)$ in $\mathbb{R}^{d+1}$, whose comparison with $cG$ restricts to the first $d$ coordinates, and it is at most $K$ by Theorem 3. Zhang proved that it jumps between the line and the plane, and he leaves its value in the plane open:
+The line is generous twice: hinges decide convex order, and a two-point law is the worst case at each threshold. The plane grants neither, and the constant moves. The constant $c_{\mathrm{mgf}}(d)$ is nondecreasing in $d$, because a sub-Gaussian $X$ in $\mathbb{R}^d$ gives the sub-Gaussian vector $(X, 0)$ in $\mathbb{R}^{d+1}$, whose comparison with $cG$ restricts to the first $d$ coordinates, and it is at most $c_G$ by Theorem 3. Zhang proved that it jumps between the line and the plane, and he leaves its value in the plane open:
 
 $$
 \begin{aligned}
 c_{\mathrm{mgf}}(1) \;=\; \sqrt{\tfrac{\pi}{2}} \;\approx\; 1.2533 \;&<\; \tfrac89\sqrt{\pi\log 2} \;\approx\; 1.3117 \\
-&\le\; c_{\mathrm{mgf}}(2) \;\le\; \sup_{d}\, c_{\mathrm{mgf}}(d) \;\le\; K \;<\; \infty.
+&\le\; c_{\mathrm{mgf}}(2) \;\le\; \sup_{d}\, c_{\mathrm{mgf}}(d) \;\le\; c_G \;<\; \infty.
 \end{aligned}
 $$
 

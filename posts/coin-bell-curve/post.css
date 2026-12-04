@@ -84,23 +84,29 @@ a.quarto-xref[href^="#eq-"]::after { content: ")"; }
 mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
 @media (max-width: 700px) { mjx-container[display="true"] { font-size: 96% !important; } }
 
-/* Epigraph: unboxed and centred, a large hanging quotation mark, small-caps attribution under a hairline. */
-.epigraph { position: relative; max-width: 34rem; margin: 3.2rem auto 3rem; padding: 0 1.2rem; text-align: center; }
-.epigraph::before {
-  content: "\201C"; position: absolute; top: -2.6rem; left: 50%; transform: translateX(-50%);
-  font-family: "EB Garamond", Georgia, serif; font-size: 5.2rem; line-height: 1; color: #1F6FA2; opacity: 0.22;
-}
-.epigraph p { font-family: "EB Garamond", Georgia, serif; font-style: italic; font-size: 1.16rem; line-height: 1.7; color: #22303d; margin: 0; hyphens: none; }
-.epigraph .attribution {
-  display: block; margin-top: 1rem; font-style: normal; font-variant: small-caps;
-  letter-spacing: 0.07em; font-size: 0.97rem; color: #556372;
-}
-.epigraph .attribution em { font-style: italic; font-variant: normal; letter-spacing: 0.01em; }
-.epigraph .attribution::before { content: ""; display: block; width: 2.6rem; height: 1px; background: #a9bccd; margin: 0 auto 0.8rem; }
 
 /* Title meta: one centred column (Quarto's two-column grid left the date off-centre). */
 #title-block-header.quarto-title-block.default .quarto-title-meta { display: block !important; text-align: center !important; }
 #title-block-header .quarto-title-meta p.date { text-align: center !important; }
 
-/* The site justifies and hyphenates paragraphs; the epigraph is centred and whole-word. */
-.epigraph p { text-align: center !important; hyphens: none !important; -webkit-hyphens: none !important; }
+
+/* Epigraph: the site's quote box, larger and highlighted at the front of the post. */
+.epigraph {
+  position: relative; margin: 2.2rem 0 2.6rem; padding: 1.7rem 2.2rem 1.4rem 2.6rem;
+  background: #EEF4FA; border-left: 5px solid #1F6FA2; border-radius: 0 6px 6px 0;
+  box-shadow: 0 1px 4px rgba(15, 50, 100, 0.10);
+}
+.epigraph::before {
+  content: "\201C"; position: absolute; top: 0.15rem; left: 0.75rem;
+  font-family: "EB Garamond", Georgia, serif; font-size: 3.8rem; line-height: 1; color: #1F6FA2; opacity: 0.35;
+}
+.epigraph p {
+  font-family: "EB Garamond", Georgia, serif; font-style: italic; font-size: 1.34rem; line-height: 1.62;
+  color: #13263a; margin: 0; text-align: left !important; hyphens: none !important; -webkit-hyphens: none !important;
+}
+.epigraph .attribution {
+  display: block; margin-top: 1.1rem; text-align: right; font-style: normal; font-variant: small-caps;
+  font-size: 1.02rem; letter-spacing: 0.06em; color: #3f5468;
+}
+.epigraph .attribution em { font-style: italic; font-variant: normal; letter-spacing: 0.01em; }
+@media (max-width: 700px) { .epigraph { padding: 1.3rem 1.1rem 1.1rem 1.6rem; } .epigraph p { font-size: 1.14rem; } }
