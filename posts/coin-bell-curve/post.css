@@ -65,3 +65,10 @@ mjx-container[display="true"] { font-size: 106% !important; }
   #quarto-margin-sidebar a.nav-link.active { border-left-color: #1F6FA2; color: #0F3264; font-weight: 600; }
 }
 @media (max-width: 1299px) { #quarto-margin-sidebar { display: none !important; } }
+
+/* Run-in heads: blue italic. */
+.runin { color: #1a5276; font-style: italic; }
+
+/* Equation references read (n), parentheses in the link colour. */
+a.quarto-xref[href^="#eq-"]::before { content: "("; }
+a.quarto-xref[href^="#eq-"]::after { content: ")"; }
