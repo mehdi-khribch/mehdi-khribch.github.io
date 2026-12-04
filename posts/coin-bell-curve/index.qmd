@@ -252,135 +252,199 @@ where $G$ is a standard Gaussian vector in $\mathbb{R}^d$. The coordinatewise co
 
 ## Talagrand's suprema
 
-A vector satisfying @eq-subg is called *sub-Gaussian* [@songtalagrand2026]. This forces $\mathbb{E}X = 0$. It holds for independent fair coins and, by Hoeffding's chord, for every vector in $[-1,1]^d$ with independent centred coordinates. Van Handel [-@vanhandel2025] works with centred vectors and the tail form
+We call a vector that satisfies @eq-subg *sub-Gaussian* [@songtalagrand2026]. Independent fair coins are sub-Gaussian, and by Hoeffding's lemma so is every vector in $[-1,1]^d$ with independent centred coordinates. The condition forces $\mathbb{E}X = 0$: Jensen's inequality and @eq-subg applied to $\lambda\theta$ give
 
 $$
-\mathbb{P}\big(|\langle v, X\rangle| > x\big) \;\le\; 2e^{-x^2/2} \qquad\text{for all } x \ge 0 \text{ and unit vectors } v;
+\lambda\,\mathbb{E}\langle \theta, X\rangle \;\le\; \log \mathbb{E}\,e^{\lambda\langle \theta, X\rangle} \;\le\; \frac{\lambda^2 |\theta|^2}{2} \qquad\text{for every } \lambda \in \mathbb{R},
 $$
 
-condition @eq-subg implies it by Chernoff's bound, and for centred vectors the two forms are equivalent up to universal constants.
-
-Talagrand's question concerns suprema. For a bounded set $T \subset \mathbb{R}^d$ the family $X_t = \langle t, X\rangle$, $t \in T$, is a random process, and
+and dividing by $\lambda > 0$ and by $\lambda < 0$, then letting $\lambda \to 0$, gives $\mathbb{E}\langle \theta, X\rangle = 0$. Van Handel [-@vanhandel2025] works with centred vectors and the tail form
 
 $$
-\sup_{t \in T} X_t \;=\; \|X\|_T, \qquad\qquad \|x\|_T := \sup_{t \in T}\langle t, x\rangle.
+\mathbb{P}\big(|\langle v, X\rangle| > x\big) \;\le\; 2e^{-x^2/2} \qquad\text{for all } x \ge 0 \text{ and unit vectors } v,
 $$
 
-Recall that a seminorm on $\mathbb{R}^d$ is a function $\|\cdot\| : \mathbb{R}^d \to \mathbb{R}_+$ with
+which @eq-subg implies by Chernoff's bound. For centred vectors the two forms are equivalent up to universal constants.
+
+For a bounded set $T \subset \mathbb{R}^d$, the variables $X_t = \langle t, X\rangle$ form a random process indexed by $T$, and its supremum is a convex function of $X$:
+
+$$
+\sup_{t \in T} X_t \;=\; \|X\|_T, \qquad\qquad \|x\|_T = \sup_{t \in T}\langle t, x\rangle.
+$$
+
+The function $\|\cdot\|_T$ is convex and positively homogeneous. When $T = -T$ it is a *seminorm*, a function with
 
 $$
 \|\lambda x\| \;=\; |\lambda|\,\|x\|, \qquad\qquad \|x + y\| \;\le\; \|x\| + \|y\|,
 $$
 
-that is, a norm that may vanish at nonzero points. The function $\|\cdot\|_T$ is convex and positively homogeneous, and a seminorm when $T = -T$. Every seminorm is of this form, by supporting hyperplanes. Four examples:
+that is, a norm that may vanish at nonzero points. Every seminorm is of this form, as we show below. Four examples:
 
 $$
 \begin{array}{rclcrcl}
-T &=& \{\pm e_i\} &:& \|x\|_T &=& \max_i |x_i| \\[2pt]
-T &=& S^{d-1} &:& \|x\|_T &=& |x| \\[2pt]
-T &=& \{\pm 1\}^d &:& \|x\|_T &=& \|x\|_1 \\[2pt]
-T &=& \{u v^\top : |u| = |v| = 1\} &:& \|x\|_T &=& \|x\|_{\mathrm{op}} \quad\text{(matrices)}
+T &=& \{\pm e_i\} &:& \|x\|_T &=& \max_i |x_i|, \\[2pt]
+T &=& S^{d-1} &:& \|x\|_T &=& |x|, \\[2pt]
+T &=& \{\pm 1\}^d &:& \|x\|_T &=& \|x\|_1, \\[2pt]
+T &=& \{u v^\top : |u| = |v| = 1\} &:& \|x\|_T &=& \|x\|_{\mathrm{op}} \quad\text{(matrices)}.
 \end{array}
 $$
 
 ![Four sets $T$ in the plane (top) and the unit balls of the seminorms $\|x\|_T = \max_{t \in T}\langle t, x\rangle$ (bottom).](images/fig5_dictionary.png){#fig-dictionary .column-page fig-align="center" fig-alt="Four index sets and the unit balls of their seminorms."}
 
-The question is how large $\mathbb{E}\|X\|_T$ can be for a sub-Gaussian $X$, whatever the dependence among its coordinates.
+Talagrand's question is how large $\mathbb{E}\|X\|_T$ can be for a sub-Gaussian $X$, whatever the dependence among its coordinates.
 
-A union bound gives a first answer. If $T$ has $N \ge 2$ points of length at most $1$, then for every $\lambda > 0$
+### Counting points, then weighing them
 
-$$
-e^{\lambda\,\mathbb{E}\max_{t}\langle t, X\rangle} \;\le\; \mathbb{E}\,e^{\lambda \max_{t}\langle t, X\rangle} \;\le\; \sum_{t \in T} \mathbb{E}\,e^{\langle \lambda t, X\rangle} \;\le\; N e^{\lambda^2/2}.
-$$
-
-Hence
+*A union bound.* Let $T$ have $N \ge 2$ points of length at most one. Jensen's inequality, a union bound and @eq-subg give, for every $\lambda > 0$,
 
 $$
-\mathbb{E}\max_t \langle t, X\rangle \;\le\; \frac{\log N}{\lambda} + \frac{\lambda}{2} \;=\; \sqrt{2\log N} \qquad\text{for } \lambda = \sqrt{2\log N}.
+e^{\lambda\,\mathbb{E}\max_{t}\langle t, X\rangle} \;\le\; \mathbb{E}\,e^{\lambda \max_{t}\langle t, X\rangle} \;\le\; \sum_{t \in T} \mathbb{E}\,e^{\langle \lambda t, X\rangle} \;\le\; N e^{\lambda^2/2},
 $$
 
-This is asymptotically sharp for a Gaussian vector and $T = \{e_1, \dots, e_N\}$, since the maximum of $N$ standard Gaussians is of order $\sqrt{2\log N}$, but it counts points and ignores their geometry. A supremum over infinitely many directions can still be finite. Take points that shrink with their index,
+and the choice $\lambda = \sqrt{2\log N}$ gives
 
 $$
-T \;=\; \big\{\, t_i = e_i/\sqrt{\log(i+1)} \;:\; i \ge 1 \,\big\} \subset \ell_2,
+\mathbb{E}\max_{t \in T} \langle t, X\rangle \;\le\; \frac{\log N}{\lambda} + \frac{\lambda}{2} \;=\; \sqrt{2\log N}.
 $$
 
-or, for $X$ in $\mathbb{R}^d$, its first $d$ points, with bounds that do not depend on $d$. The union bound over $d$ points would cost of order $\sqrt{\log d}$, but the later points are short, and a short point deserves a smaller share of the failure probability than a long one. Give the index $i$ the share $(i+1)^{-x^2/2}$ at the level $x$. This is what the Chernoff bound gives for the sub-Gaussian variable $X_i = \langle e_i, X\rangle$ at the level $x\sqrt{\log(i+1)}$:
+The bound is asymptotically sharp for $G$ and the basis vectors, but it counts points and ignores their geometry.
+
+*Points that shrink.* Take
 
 $$
-\mathbb{P}\Big(\frac{X_i}{\sqrt{\log(i+1)}} > x\Big) \;\le\; \exp\Big(-\frac{x^2}{2}\log(i+1)\Big) \;=\; (i+1)^{-x^2/2}.
+T \;=\; \Big\{\, t_i = \frac{e_i}{\sqrt{\log(i+1)}} \;:\; i \ge 1 \,\Big\} \subset \ell_2,
 $$
 
-Summing the shares over all indices is the union bound. For $x \ge 2$ the series converges, because the exponent $x^2/2$ is at least $2$:
+or, for $X$ in $\mathbb{R}^d$, its first $d$ points. The union bound over $d$ points costs a factor of order $\sqrt{\log d}$. The later points are short, so we give each one a share of the failure probability that matches its length. For the coordinate $X_i = \langle e_i, X\rangle$, Chernoff's bound gives the share
+
+$$
+\mathbb{P}\Big(\frac{X_i}{\sqrt{\log(i+1)}} > x\Big) \;\le\; \exp\Big(-\frac{x^2}{2}\log(i+1)\Big) \;=\; (i+1)^{-x^2/2},
+$$
+
+and for $x \ge 2$ the shares are summable:
 
 $$
 \begin{aligned}
 \mathbb{P}\Big(\sup_{i} \frac{X_i}{\sqrt{\log(i+1)}} > x\Big) &\le \sum_{i \ge 1} (i+1)^{-x^2/2} \\
-&\le 2^{-x^2/2} + \int_2^\infty u^{-x^2/2}\,du \;\le\; 2^{-x^2/2} + 2^{1 - x^2/2} \;\le\; 2^{2-x^2/2}.
+&\le 2^{-x^2/2} + \int_2^\infty u^{-x^2/2}\,du \\
+&\le 2^{-x^2/2} + 2^{1 - x^2/2} \;\le\; 2^{2-x^2/2}.
 \end{aligned}
 $$
 
-The right side does not depend on $d$, and integrating the tail gives
+Integrating the tail gives a bound free of $d$:
 
 $$
 \mathbb{E}\sup_{i} \frac{X_i}{\sqrt{\log(i+1)}} \;\le\; 2 + \int_2^\infty 2^{2-x^2/2}\,dx \;<\; \infty.
 $$
 
-Dudley's entropy bound controls the supremum by the sizes of coverings of $T$ [@vershynin2018]:
+*Dudley's bound fails here.* Dudley's entropy bound controls the supremum by covering numbers [@vershynin2018]:
 
 $$
-\mathbb{E}\sup_{t \in T}\langle t, X\rangle \;\le\; L\int_0^\infty \sqrt{\log N(T,u)}\,du,
+\mathbb{E}\sup_{t \in T}\langle t, X\rangle \;\le\; C\int_0^\infty \sqrt{\log N(T,u)}\,du,
 $$
 
-where $L$ is a universal constant (in this section $L$ denotes such a constant, whose value may change from line to line) and $N(T,u)$ is the smallest number of Euclidean balls of radius $u$ that cover $T$. For our $T$ the points with $|t_i| \le u$ all lie in the ball of radius $u$ around $0$, and two points with $|t_i| > 2u$ never share a ball of radius $u$, so
+where $N(T,u)$ is the least number of Euclidean balls of radius $u$ that cover $T$. Here and below, $C$ and $c$ denote universal constants whose values may change from line to line. For our points, those with $|t_i| \le u$ fit in the ball of radius $u$ around $0$, and two points with $|t_i| > 2u$ never share a ball of radius $u$. Hence
 
 $$
-\log N(T,u) \;\text{ is of order }\; \frac{1}{u^2}, \qquad\qquad \int_0 \sqrt{\log N(T,u)}\,du \;\text{ is of order }\; \int_0 \frac{du}{u} \;=\; \infty.
+\log N(T,u) \;\asymp\; \frac{1}{u^2}, \qquad\qquad \int_0^1 \sqrt{\log N(T,u)}\,du \;\asymp\; \int_0^1 \frac{du}{u} \;=\; \infty.
 $$
 
-The entropy bound is infinite for the whole set, and it grows without bound with $d$ for the first $d$ points, although the supremum stays bounded. The shares explain what the entropy misses. For any probability measure $\mu$ on $T$, a union bound that gives each $t$ the share $\mu\{t\}$ shows that, with probability at least $1-\delta$, simultaneously for all $t$,
+The entropy integral diverges for the whole set, and for the first $d$ points it grows with $d$, while the supremum stays bounded.
+
+*Weights instead of counts.* For a probability measure $\mu$ on $T$, a union bound that gives each point $t$ the share $\mu\{t\}$ shows that, with probability at least $1-\delta$, simultaneously for all $t$,
 
 $$
 X_t \;\le\; |t|\sqrt{2\log\frac{1}{\mu\{t\}}} \;+\; |t|\sqrt{2\log\frac1\delta}.
 $$
 
-For $\mu\{t_i\}$ proportional to $(i+1)^{-2}$ the first term is at most $2$, since $|t_i|\sqrt{\log(i+1)} = 1$, which is a second way to see that the supremum is finite. This measure works at the single scale $|t_i|$ and not at every scale: for the balls $B(t_i,u)$ with $|t_i| < u < 1$ it gives $\sqrt{\log 1/\mu(B)}$ of order $1/u$, and the integral below grows like $\log\log i$, the divergence of Dudley's integral. A measure that works at every scale is $\mu\{t_i\}$ proportional to $1/\big((i+1)\log^2(i+1)\big)$. Two definitions turn this idea into a theory.
-
-*Majorizing measures.* Write $B(t,u)$ for the Euclidean ball of radius $u$ around $t$. For a probability measure $\mu$ on $T$, the multiscale version of the first term above charges each scale $u$ with the share of the ball $B(t,u)$:
+With $\mu\{t_i\}$ proportional to $(i+1)^{-2}$, the first term is at most $2$, which proves again that the supremum is finite. That measure works at the single scale $|t_i|$. Fernique asked for the same control at every scale $u$, charging each scale with the mass of the ball $B(t,u)$ of radius $u$ around $t$:
 
 $$
 I_\mu(t) \;=\; \int_0^\infty \sqrt{\log\frac{1}{\mu\big(B(t,u)\big)}}\;du.
 $$
 
-Fernique proved that $\mathbb{E}\sup_{t \in T}\langle t, G\rangle \le L \sup_{t \in T} I_\mu(t)$ for the standard Gaussian vector $G$ and every probability measure $\mu$ on $T$ with countable support, which is why $\mu$ is called a *majorizing measure* [@fernique1975; @talagrand2021, Section 3.1].
-
-*Admissible partitions.* An *admissible sequence* is an increasing sequence $(A_n)_{n \ge 0}$ of partitions of $T$ with $|A_0| = 1$ and $|A_n| \le 2^{2^n}$, where increasing means that every piece of $A_{n+1}$ lies in a piece of $A_n$. Let $A_n(t)$ be the piece of $A_n$ that contains $t$, and let $\operatorname{diam} A$ be its diameter. The functional of Talagrand [@talagrand2021, Definitions 2.7.1 and 2.7.3] is
+Fernique proved that for every probability measure $\mu$ on $T$ with countable support,
 
 $$
-\gamma_2(T) \;=\; \inf_{(A_n)}\ \sup_{t \in T}\ \sum_{n \ge 0} 2^{n/2}\operatorname{diam} A_n(t), \qquad\qquad |A_n| \le 2^{2^n}.
+\mathbb{E}\sup_{t \in T}\langle t, G\rangle \;\le\; C \sup_{t \in T} I_\mu(t),
+$$
+
+and a measure for which the right side is finite is called a *majorizing measure* [@fernique1975; @talagrand2021, Section 3.1]. For our points, the first measure fails at the scales between $|t_i|$ and $1$, where the ball $B(t_i, u)$ holds the whole tail of short points. A heavier tail repairs it:
+
+$$
+\mu\{t_i\} \propto \frac{1}{(i+1)^2} \;:\; I_\mu(t_i) \asymp \log\log(i+1) \to \infty, \qquad\qquad \mu\{t_i\} \propto \frac{1}{(i+1)\log^2(i+1)} \;:\; \sup_i I_\mu(t_i) < \infty.
+$$
+
+### Admissible partitions
+
+Talagrand replaced measures by partitions. An *admissible sequence* is an increasing sequence $(A_n)_{n \ge 0}$ of partitions of $T$, each piece of $A_{n+1}$ inside a piece of $A_n$, with
+
+$$
+|A_0| = 1, \qquad\qquad |A_n| \le 2^{2^n}.
+$$
+
+We write $A_n(t)$ for the piece of $A_n$ that contains $t$, and define [@talagrand2021, Definitions 2.7.1 and 2.7.3]
+
+$$
+\gamma_2(T) \;=\; \inf_{(A_n)}\ \sup_{t \in T}\ \sum_{n \ge 0} 2^{n/2}\operatorname{diam} A_n(t).
 $$ {#eq-gamma2}
 
-The double exponential doubles the logarithm of the number of pieces at each scale, and the weight $2^{n/2}$ is what a union bound over these pieces costs.
+The logarithm of the number of pieces doubles at each step, and the weight $2^{n/2}$ is its square root, the cost of a union bound over $2^{2^n}$ events at Gaussian scale.
 
-For the points $t_i$ above, the partitions can be written down. Call *shell* $k \ge -1$ the set of $t_i$ with $2^k \le \log(i+1) < 2^{k+1}$. Its diameter is at most $\sqrt2\,2^{-k/2}$, because $|t_i - t_j|^2 = |t_i|^2 + |t_j|^2$. Put $A_0 = A_1 = A_2 = \{T\}$ and, for $n \ge 3$, let $A_n$ consist of the singletons $\{t_i\}$ for the points of the shells $k \le n-3$, at most $e^{2^{n-2}} \le 2^{0.37\cdot 2^n}$ of them, one piece for each shell $n-2 \le k < 2^n$, and one piece for the union of the shells $k \ge 2^n$. These are at most $2^{0.37\cdot 2^n} + 2^n + 1 \le 2^{2^n}$ pieces, and each $A_{n+1}$ refines $A_n$. For $n \le 2$ we have $A_n(t) = T$ and $2^{n/2}\operatorname{diam}A_n(t) \le 2\operatorname{diam}T$. For $n \ge 3$ and $t$ in the shell $k$,
+For our points we can write the partitions down. We group the points into dyadic shells,
 
 $$
-2^{n/2}\operatorname{diam}A_n(t) \;\le\; \begin{cases} 0 & n \ge k+3, \\ \sqrt2\,2^{(n-k)/2} & \log_2 k < n \le k+2, \\ \sqrt2\,2^{n/2 - 2^{n-1}} & n \le \log_2 k. \end{cases}
+\mathcal{S}_k \;=\; \big\{\, t_i : 2^k \le \log(i+1) < 2^{k+1} \,\big\}, \qquad k \ge -1, \qquad\qquad \operatorname{diam}\mathcal{S}_k \;\le\; \sqrt2\;2^{-k/2},
 $$
 
-The three levels $n \le 2$ contribute at most $(1 + \sqrt2 + 2)\operatorname{diam}T$ in total, the second case is a geometric series in $n$, and the third a convergent one. Hence $\gamma_2(T) \le L$ for a universal $L$, uniformly in $d$: the shells are the shares of the union bound, made into partitions.
+where the diameter bound follows from $|t_i - t_j|^2 = |t_i|^2 + |t_j|^2$. We keep the near shells as singletons, the middle shells whole, and the far shells together:
 
-*Basic properties of Gaussian processes.* Four properties of $X_t = \langle t, G\rangle$ are used, and the first is all that chaining needs.
+$$
+\begin{aligned}
+A_0 = A_1 = A_2 &= \{T\}, \\
+A_n &= \big\{\{t_i\} : t_i \in \mathcal{S}_k,\ k \le n-3\big\} \;\cup\; \big\{\mathcal{S}_k : n-2 \le k < 2^n\big\} \;\cup\; \Big\{\textstyle\bigcup_{k \ge 2^n}\mathcal{S}_k\Big\}, \qquad n \ge 3.
+\end{aligned}
+$$
 
-*Increments.* $X_s - X_t = \langle s - t, G\rangle$ is a centred Gaussian variable of variance $|s-t|^2$, so by the Chernoff bound
+Each $A_{n+1}$ refines $A_n$. The near shells hold fewer than $e^{2^{n-2}}$ points, so
+
+$$
+|A_n| \;\le\; e^{2^{n-2}} + 2^n + 1 \;\le\; 2^{0.37\cdot 2^n} + 2^n + 1 \;\le\; 2^{2^n}.
+$$
+
+For $t$ in the shell $\mathcal{S}_k$, the weighted diameters are
+
+$$
+2^{n/2}\operatorname{diam}A_n(t) \;\le\; \begin{cases} 2^{n/2}\operatorname{diam} T, & n \le 2, \\ 0, & n \ge k+3, \\ \sqrt2\;2^{(n-k)/2}, & 3 \le n \le k+2 \text{ and } k < 2^n, \\ \sqrt2\;2^{n/2 - 2^{n-1}}, & k \ge 2^n. \end{cases}
+$$
+
+The first case sums to at most $(1 + \sqrt2 + 2)\operatorname{diam}T$, the third is a geometric series in $n$, and the fourth converges. Hence $\gamma_2(T) \le C$, uniformly in $d$. The shells are the shares of the union bound, made into partitions.
+
+### Four facts about Gaussian processes
+
+For $X_t = \langle t, G\rangle$ we use four facts. Chaining needs only the first.
+
+*Increments.* The increment $X_s - X_t = \langle s - t, G\rangle$ is centred Gaussian with variance $|s-t|^2$, so by Chernoff's bound
 
 $$
 \mathbb{P}\big(|X_s - X_t| \ge u\,|s-t|\big) \;\le\; 2e^{-u^2/2} \qquad (s \ne t).
 $$ {#eq-incr}
 
-Every sub-Gaussian $X$ satisfies the same bound: @eq-subg with $\theta = \lambda(s-t)/|s-t|$ gives $\mathbb{P}(\langle s-t, X\rangle \ge u|s-t|) \le e^{-\lambda u + \lambda^2/2}$, which is $e^{-u^2/2}$ for $\lambda = u$, and the same holds for $-X$.
+Every sub-Gaussian $X$ satisfies the same bound. Chernoff's bound with @eq-subg at $\theta = \lambda(s-t)/|s-t|$ and $\lambda = u$ gives
 
-*Concentration.* The supremum $Z = \sup_{t \in T}\langle t, G\rangle$ is a Lipschitz function of $G$ with constant $R = \sup_{t \in T}|t|$, since $Z(g) - Z(h) \le \sup_t \langle t, g - h\rangle \le R\,|g - h|$, and the same holds with $g$ and $h$ swapped. Gaussian concentration for Lipschitz functions [@vershynin2018, Theorem 5.2.2] gives, for a universal $c > 0$,
+$$
+\mathbb{P}\big(\langle s-t, X\rangle \ge u\,|s-t|\big) \;\le\; e^{-\lambda u + \lambda^2/2} \;=\; e^{-u^2/2},
+$$
+
+and the same holds for $-X$.
+
+*Concentration.* With $R = \sup_{t \in T}|t|$, the map $x \mapsto \sup_{t \in T}\langle t, x\rangle$ is $R$-Lipschitz, since
+
+$$
+\sup_{t}\langle t, x\rangle - \sup_{t}\langle t, y\rangle \;\le\; \sup_t \langle t, x - y\rangle \;\le\; R\,|x - y|.
+$$
+
+Gaussian concentration for Lipschitz functions [@vershynin2018, Theorem 5.2.2] gives, for $Z = \sup_{t \in T}X_t$,
 
 $$
 \mathbb{P}\big(|Z - \mathbb{E}Z| \ge u\,R\big) \;\le\; 2e^{-c\,u^2},
@@ -388,108 +452,167 @@ $$
 
 with $c = 1/2$ for finite $T$ [@talagrand2021, Lemma 2.10.6].
 
-*Comparison.* If $X$ and $Y$ are centred Gaussian processes with $\mathbb{E}(X_s - X_t)^2 \le \mathbb{E}(Y_s - Y_t)^2$ for all $s, t$, then $\mathbb{E}\sup X \le \mathbb{E}\sup Y$. This is the Sudakov--Fernique inequality [@vershynin2018, Theorem 7.2.11].
+*Comparison.* If $X$ and $Y$ are centred Gaussian processes on $T$ with
 
-*Minoration.* If $t_1, \dots, t_M \in T$ satisfy $|t_i - t_j| \ge \varepsilon$ for $i \ne j$, then $\mathbb{E}\sup_{t \in T}\langle t, G\rangle \ge c\,\varepsilon\sqrt{\log M}$. Indeed, compare $X_{t_i}$ with $Y_i = (\varepsilon/\sqrt2)\,g_i$ for independent standard Gaussians $g_i$:
+$$
+\mathbb{E}(X_s - X_t)^2 \;\le\; \mathbb{E}(Y_s - Y_t)^2 \qquad\text{for all } s, t \in T,
+$$
+
+then $\mathbb{E}\sup_T X \le \mathbb{E}\sup_T Y$. This is the Sudakov--Fernique inequality [@vershynin2018, Theorem 7.2.11].
+
+*Minoration.* Let $t_1, \dots, t_M \in T$ be $\eta$-separated, that is, $|t_i - t_j| \ge \eta$ for $i \ne j$. We compare $X_{t_i}$ with $Y_i = (\eta/\sqrt2)\,g_i$ for independent standard Gaussian variables $g_i$:
 
 $$
 \begin{aligned}
-\mathbb{E}(Y_i - Y_j)^2 &= \varepsilon^2 \;\le\; |t_i - t_j|^2 \;=\; \mathbb{E}(X_{t_i} - X_{t_j})^2 \qquad (i \ne j), \\
-\mathbb{E}\sup_{t \in T} X_t &\;\ge\; \mathbb{E}\max_{i \le M} X_{t_i} \;\ge\; \mathbb{E}\max_{i \le M} Y_i \;=\; \frac{\varepsilon}{\sqrt2}\,\mathbb{E}\max_{i \le M} g_i \;\ge\; c\,\varepsilon\sqrt{\log M},
+\mathbb{E}(Y_i - Y_j)^2 &= \eta^2 \;\le\; |t_i - t_j|^2 \;=\; \mathbb{E}(X_{t_i} - X_{t_j})^2 \qquad (i \ne j), \\
+\mathbb{E}\sup_{t \in T} X_t &\ge \mathbb{E}\max_{i \le M} X_{t_i} \;\ge\; \mathbb{E}\max_{i \le M} Y_i \;=\; \frac{\eta}{\sqrt2}\,\mathbb{E}\max_{i \le M} g_i \;\ge\; c\,\eta\sqrt{\log M},
 \end{aligned}
 $$
 
-where the second inequality is the comparison and the last is the lower bound on the maximum of $M$ independent standard Gaussians [@vershynin2018, Exercise 2.5.11]. A maximal $\varepsilon$-separated subset of $T$ is an $\varepsilon$-net, so $M \ge N(T,\varepsilon)$ is possible, and this is Sudakov's minoration $\mathbb{E}\sup_T X_t \ge c\,\varepsilon\sqrt{\log N(T,\varepsilon)}$ [@vershynin2018, Theorem 7.4.1].
+where the second inequality is the comparison and the last is the lower bound on the maximum of $M$ independent standard Gaussian variables [@vershynin2018, Exercise 2.5.11]. A maximal $\eta$-separated subset of $T$ is an $\eta$-net, which gives Sudakov's minoration [@vershynin2018, Theorem 7.4.1]:
 
-*Chaining.* Take $T$ finite and an admissible sequence with $S = \sup_t \sum_{n \ge 0} 2^{n/2}\operatorname{diam}A_n(t) < \infty$. Since $|s - t| > 0$ for $s \ne t$, the pieces $A_n(t)$ are singletons for large $n$. Fix a point $t_0$ and a point in each piece of each partition, let $\pi_n(t)$ be the fixed point of $A_n(t)$, with $\pi_0(t) = t_0$. The process is a sum of increments over consecutive scales, and both points of an increment lie in the piece $A_{n-1}(t)$:
+$$
+\mathbb{E}\sup_{t \in T} X_t \;\ge\; c\,\eta\sqrt{\log N(T,\eta)}.
+$$
+
+### Chaining and its converse
+
+*Chaining.* Let $T$ be finite and $(A_n)$ an admissible sequence with
+
+$$
+\Gamma \;=\; \sup_{t \in T} \sum_{n \ge 0} 2^{n/2}\operatorname{diam}A_n(t) \;<\; \infty.
+$$
+
+For large $n$ the pieces are singletons. We fix $t_0 \in T$ and a point in each piece, and write $\pi_n(t)$ for the point of $A_n(t)$, with $\pi_0(t) = t_0$. The process telescopes over consecutive scales, and both points of each increment lie in $A_{n-1}(t)$:
 
 $$
 X_t - X_{t_0} \;=\; \sum_{n \ge 1}\big(X_{\pi_n(t)} - X_{\pi_{n-1}(t)}\big), \qquad\qquad |\pi_n(t) - \pi_{n-1}(t)| \;\le\; \operatorname{diam} A_{n-1}(t).
 $$
 
-At scale $n$ there are at most $2^{2^n}\cdot 2^{2^{n-1}} \le 2^{2^{n+1}}$ pairs $(\pi_n(t), \pi_{n-1}(t))$. Let $\Omega(u)$ be the event that, for some $n \ge 1$, one of them has $|X_s - X_t| > u\,2^{n/2}|s-t|$. The increments bound @eq-incr with $u$ replaced by $u\,2^{n/2}$, and a union bound over the pairs, then over $n$, give for $u \ge 3$
+At scale $n$ there are at most $2^{2^n}\cdot 2^{2^{n-1}} \le 2^{2^{n+1}}$ pairs $(\pi_n(t), \pi_{n-1}(t))$. Let $\Omega(u)$ be the event that, at some scale $n \ge 1$, one of these pairs $(s, t)$ has
+
+$$
+|X_s - X_t| \;>\; u\,2^{n/2}\,|s-t|.
+$$
+
+The increment bound @eq-incr at level $u\,2^{n/2}$ and a union bound give, for $u \ge 3$,
 
 $$
 \begin{aligned}
-\mathbb{P}\big(\Omega(u)\big) &\le \sum_{n \ge 1} 2^{2^{n+1}}\cdot 2\,e^{-u^2 2^{n}/2} \;=\; 2\sum_{n \ge 1} \exp\big(-2^n (u^2/2 - 2\log 2)\big) \\
+\mathbb{P}\big(\Omega(u)\big) &\le \sum_{n \ge 1} 2^{2^{n+1}}\cdot 2\,e^{-u^2 2^{n}/2} \\
+&= 2\sum_{n \ge 1} \exp\big(-2^n (u^2/2 - 2\log 2)\big) \\
 &\le 2\sum_{n \ge 1} e^{-2^n u^2/4} \;\le\; 4\,e^{-u^2/2}.
 \end{aligned}
 $$
 
-Outside $\Omega(u)$, every increment is controlled by the diameter of its piece. With $S = \sup_t \sum_{n \ge 0} 2^{n/2}\operatorname{diam}A_n(t)$,
+Off $\Omega(u)$, each increment is at most $u\,2^{n/2}$ times the diameter of its piece, so
 
 $$
-\sup_t |X_t - X_{t_0}| \;\le\; \sum_{n \ge 1} u\,2^{n/2}\operatorname{diam}A_{n-1}(t) \;\le\; \sqrt2\,u\,S,
+\sup_t |X_t - X_{t_0}| \;\le\; \sup_t \sum_{n \ge 1} u\,2^{n/2}\operatorname{diam}A_{n-1}(t) \;\le\; \sqrt2\,u\,\Gamma.
 $$
 
-and integrating the tail over $u$, with $\mathbb{E}X_{t_0} = 0$, gives
+Since $\mathbb{E}X_{t_0} = 0$, integrating the tail over $u$ gives
 
 $$
-\mathbb{E}\sup_t X_t \;\le\; \sqrt2\,S\Big(3 + \int_3^\infty 4e^{-u^2/2}\,du\Big) \;\le\; 5\,S.
+\mathbb{E}\sup_t X_t \;\le\; \sqrt2\,\Gamma\Big(3 + \int_3^\infty 4e^{-u^2/2}\,du\Big) \;\le\; 5\,\Gamma.
 $$
 
-Optimising over the partitions bounds $\mathbb{E}\sup_t X_t$ by $5\,\gamma_2(T)$, for every sub-Gaussian vector $X$ and finite $T$, and for bounded $T$ by monotone convergence along finite subsets, since restricting the partitions to a subset does not increase the sum. This is the generic chaining bound [@talagrand2021, Theorem 2.7.2; @vershynin2018, Theorem 8.5.3]. Dudley's inequality [@vershynin2018, Theorem 8.1.3] is the coarser bound in which the supremum over $t$ sits inside the sum, $\sum_n 2^{n/2}\sup_t \operatorname{diam}A_n(t)$, which is what a single net at each scale gives.
+Optimising over admissible sequences, and passing from finite to bounded $T$ by monotone convergence along finite subsets, we obtain the generic chaining bound for every sub-Gaussian $X$ [@talagrand2021, Theorem 2.7.2; @vershynin2018, Theorem 8.5.3]:
 
-*The lower half.* For Gaussian processes the converse holds: chaining loses nothing. In terms of measures this is Fernique's conjecture, since $\gamma_2$ controls a majorizing measure [@talagrand2021, Proposition 3.1.4]. The proof has two steps [@talagrand2021, Sections 2.8 to 2.10]. The first is a growth condition for the functional $F(H) = \mathbb{E}\sup_{t \in H}X_t$: for every $n \ge 1$ and $a > 0$, if $H_1, \dots, H_q$ with $q = 2^{2^n}$ lie in balls $B(t_\ell, 2a/r)$ whose centres satisfy $a \le |t_\ell - t_{\ell'}| \le 2ar$ for $\ell \ne \ell'$, then
+$$
+\mathbb{E}\sup_{t \in T}\langle t, X\rangle \;\le\; 5\,\gamma_2(T).
+$$ {#eq-chain}
+
+Dudley's bound is the coarser one with the supremum inside the sum, which is what a single net at each scale gives [@vershynin2018, Theorem 8.1.3]:
+
+$$
+\gamma_2(T) \;\le\; \inf_{(A_n)} \sum_{n \ge 0} 2^{n/2} \sup_{t \in T}\operatorname{diam}A_n(t).
+$$
+
+*The converse for Gaussian processes.* For $G$, chaining loses only a constant. Talagrand's proof has two steps [@talagrand2021, Sections 2.8 to 2.10], both about the functional
+
+$$
+F(H) \;=\; \mathbb{E}\sup_{t \in H}\langle t, G\rangle, \qquad H \subset T.
+$$
+
+The first step is a growth condition. Fix $n \ge 1$, $a > 0$ and $q = 2^{2^n}$ centres $t_1, \dots, t_q$ whose pairwise distances lie between $a$ and $2ar$, and sets $H_\ell \subset B(t_\ell, 2a/r)$. Then, for a large enough universal $r$ [@talagrand2021, Definition 2.8.3 and Proposition 2.10.8],
 
 $$
 F\Big(\bigcup_{\ell \le q} H_\ell\Big) \;\ge\; c\,a\,2^{n/2} + \min_{\ell \le q} F(H_\ell).
 $$
 
-For the Gaussian functional this holds with a large enough universal constant $r$ and a universal $c$ [@talagrand2021, Definition 2.8.3 and Proposition 2.10.8]. Minoration gives the gain $a\sqrt{\log q}$, of order $a\,2^{n/2}$, from the separated centres, and concentration keeps the suprema of the pieces within half of this gain of their means [@talagrand2021, Proposition 2.10.8]. The second step is Talagrand's partitioning theorem, which builds admissible partitions from any functional with the growth condition, by splitting each piece of $A_n$ into at most $2^{2^n}$ pieces of $A_{n+1}$ recursively [@talagrand2021, Theorem 2.9.1]: $\gamma_2(T) \le L\,(F(T) + \operatorname{diam}T)$. Since $\mathbb{E}\max(X_s, X_t) = |s-t|/\sqrt{2\pi}$ gives $\operatorname{diam}T \le \sqrt{2\pi}\,F(T)$, this is $\gamma_2(T) \le L\,\mathbb{E}\sup_{t \in T}\langle t, G\rangle$.
+The gain comes from minoration: the centres are $a$-separated, so the supremum gains
 
-Fernique's 1974 lectures [@fernique1975] introduced weights into chaining and conjectured that the resulting majorizing measures are sharp for every Gaussian process. Once Talagrand tried the right direct approach, which led to his paper of 1987, "it was a matter of 3 days to prove Fernique's conjecture" [@talagrand2021, p. 85]. His book is dedicated to Fernique, who "never got the recognition he deserved".
+$$
+c\,a\sqrt{\log q} \;=\; c\,a\sqrt{\log 2}\;2^{n/2}.
+$$
+
+The sets $H_\ell$ are small, of radius $2a/r$, so concentration keeps the supremum over each of them within half of this gain of its mean.
+
+The second step is Talagrand's partitioning theorem. It splits each piece of $A_n$ into at most $2^{2^n}$ pieces of $A_{n+1}$, guided by any functional with the growth condition, and yields [@talagrand2021, Theorem 2.9.1]
+
+$$
+\gamma_2(T) \;\le\; C\big(F(T) + \operatorname{diam}T\big).
+$$
+
+The diameter is itself bounded by $F$. For $s, t \in T$,
+
+$$
+F(T) \;\ge\; \mathbb{E}\max\big(\langle s, G\rangle, \langle t, G\rangle\big) \;=\; \tfrac12\,\mathbb{E}\big|\langle s - t, G\rangle\big| \;=\; \frac{|s-t|}{\sqrt{2\pi}},
+$$
+
+so $\operatorname{diam} T \le \sqrt{2\pi}\,F(T)$ and $\gamma_2(T) \le C\,F(T)$.
+
+Fernique's 1974 lectures [@fernique1975] introduced weights into chaining and conjectured that majorizing measures are sharp for every Gaussian process. Once Talagrand tried the right direct approach, which led to his paper of 1987, "it was a matter of 3 days to prove Fernique's conjecture" [@talagrand2021, p. 85]. His book is dedicated to Fernique, who "never got the recognition he deserved".
 
 ::: {layout="[40,60]" layout-valign="center"}
 ![Michel Talagrand, 1995. Photograph: George M. Bergman, Oberwolfach Photo Collection, [GFDL 1.2](http://www.gnu.org/licenses/old-licenses/fdl-1.2.html), cropped.](images/talagrand_1995.jpg){fig-alt="Portrait of Michel Talagrand."}
 
 ::: {.callout-note appearance="simple" icon=false}
 ## Theorem 2 (majorizing measure theorem; Talagrand, 1987, in the form of generic chaining)
-There is a universal constant $L$ such that, for every bounded $T \subset \mathbb{R}^d$ and standard Gaussian vector $G$,
+There is a universal constant $L_2$ such that, for every bounded $T \subset \mathbb{R}^d$ and standard Gaussian vector $G$,
 $$
-\frac1L\,\gamma_2(T) \;\le\; \mathbb{E}\sup_{t \in T}\langle t, G\rangle \;\le\; L\,\gamma_2(T),
+\frac{1}{L_2}\,\gamma_2(T) \;\le\; \mathbb{E}\sup_{t \in T}\langle t, G\rangle \;\le\; L_2\,\gamma_2(T),
 $$ {#eq-mm}
 where $\gamma_2(T)$ is the functional @eq-gamma2 [@talagrand1987; @talagrand2021, Theorem 2.10.1; @vershynin2018, Theorem 8.6.1].
 :::
 :::
 
-Theorem 2 says that the geometry of $T$ alone decides the size of a Gaussian supremum. Chaining holds for every sub-Gaussian $X$, so the same upper bound holds for $X$:
+The geometry of $T$ alone decides the size of a Gaussian supremum. Chaining @eq-chain and the lower bound in Theorem 2 then compare every sub-Gaussian $X$ with $G$:
 
 $$
-\mathbb{E}\sup_{t \in T}\langle t, X\rangle \;\le\; 5\,\gamma_2(T) \;\le\; L\,\mathbb{E}\sup_{t \in T}\langle t, G\rangle.
+\mathbb{E}\sup_{t \in T}\langle t, X\rangle \;\le\; 5\,\gamma_2(T) \;\le\; 5L_2\,\mathbb{E}\sup_{t \in T}\langle t, G\rangle.
 $$
 
-*Seminorms.* A seminorm is a supremum of linear functions. Let $T$ be the set of $t \in \mathbb{R}^d$ with $\langle t, x\rangle \le \|x\|$ for all $x$, the dual unit ball. It is bounded, since $|\langle t, e_i\rangle| \le \|e_i\|$ for each $i$ gives $|t|^2 \le \sum_i \|e_i\|^2$, and by the Hahn--Banach theorem $\|x\| = \sup_{t \in T}\langle t, x\rangle$. The comparison then follows from the display above applied to this $T$:
+### Seminorms
+
+Every seminorm is a supremum of linear functions. Let $T$ be the dual unit ball,
 
 $$
-\begin{aligned}
-\mathbb{E}\|X\| &= \mathbb{E}\sup_{t \in T}\langle t, X\rangle && \text{(supremum representation)} \\
-&\le L\,\mathbb{E}\sup_{t \in T}\langle t, G\rangle && \text{(chaining and Theorem 2)} \\
-&= L\,\mathbb{E}\|G\|, && \text{(supremum representation)}
-\end{aligned}
+T \;=\; \big\{\, t \in \mathbb{R}^d : \langle t, x\rangle \le \|x\| \text{ for all } x \,\big\}.
 $$
 
-whatever the dependence among the coordinates of $X$:
+It is bounded, since $|t|^2 = \sum_i \langle t, e_i\rangle^2 \le \sum_i \|e_i\|^2$, and the Hahn--Banach theorem gives $\|x\| = \sup_{t \in T}\langle t, x\rangle$. With $L_0 = 5L_2$, whatever the dependence among the coordinates of $X$,
 
 $$
-\mathbb{E}\|X\| \;\le\; L\,\mathbb{E}\|G\| \qquad\text{for every seminorm } \|\cdot\|.
+\mathbb{E}\|X\| \;\le\; L_0\,\mathbb{E}\|G\| \qquad\text{for every seminorm } \|\cdot\|.
 $$ {#eq-seminorm}
 
-For $m \times m$ matrices, identified with $\mathbb{R}^{m^2}$ and the trace inner product, the last set of the table gives, with no assumption on how the entries of $X$ depend on each other,
+For $m \times m$ matrices, identified with $\mathbb{R}^{m^2}$ and the trace inner product, the operator norm gives, with no assumption on how the entries of $X$ depend on each other,
 
 $$
-\mathbb{E}\|X\|_{\mathrm{op}} \;\le\; L\,\mathbb{E}\|G\|_{\mathrm{op}} \;\le\; 2L\sqrt{m},
+\mathbb{E}\|X\|_{\mathrm{op}} \;\le\; L_0\,\mathbb{E}\|G\|_{\mathrm{op}} \;\le\; 2L_0\sqrt{m},
 $$
 
-the last step being the bound on Gaussian matrices [@vershynin2018, Theorem 7.3.1].
+where the last step is the bound on Gaussian matrices [@vershynin2018, Theorem 7.3.1].
 
-*Why 1987 was not enough.* For suprema, Theorem 2 and chaining already give @eq-seminorm. A seminorm is homogeneous and a general convex function is not:
+*Why 1987 was not enough.* A seminorm is homogeneous, and a general convex function is not:
 
 $$
-\|2x\|_T \;=\; 2\,\|x\|_T, \qquad\qquad \varphi(x) \;=\; \max_{t \in T}\big(\langle t, x\rangle + b_t\big) \ \text{ with offsets } b_t \in \mathbb{R}.
+\|2x\|_T \;=\; 2\,\|x\|_T, \qquad\qquad \varphi(x) \;=\; \max_{t \in T}\big(\langle t, x\rangle + b_t\big) \quad\text{with offsets } b_t \in \mathbb{R}.
 $$
 
-The offsets make the increments non-centred, which chaining does not handle. A form of the majorizing measure theorem for non-centred processes is, in van Handel's words, "already implicitly contained in another, largely forgotten, part of Talagrand's paper" [@vanhandel2025]. A forgotten part of a 1987 paper is a respectable place for a theorem to wait for thirty-eight years.
+The offsets make the increments non-centred, and chaining does not handle them. A form of the majorizing measure theorem for non-centred processes is, in van Handel's words, "already implicitly contained in another, largely forgotten, part of Talagrand's paper" [@vanhandel2025]. It waited there for thirty-eight years.
 
 ## The comparison theorem and its very short proof
 
