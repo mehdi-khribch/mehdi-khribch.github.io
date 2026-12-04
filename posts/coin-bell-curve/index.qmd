@@ -1,7 +1,7 @@
 ---
-title: "A coin inside the bell curve"
-subtitle: "Convex order, Strassen's theorem, and the very short proof of the sub-Gaussian comparison theorem"
-description: "The first post of a series on convex order: a coin hidden inside the Gaussian, Strassen's theorem, Talagrand's majorizing measures, the very short proof of the sub-Gaussian comparison theorem, and its sharp constant on the line."
+title: "Pierre Menard, Author of the Comparison Theorem"
+subtitle: "Convex order, Strassen's theorem, and the very short proof that sub-Gaussian vectors are averages of stretched Gaussian ones"
+description: "In which a coin turns out to be the sign of a Gaussian, Strassen turns inequalities into couplings, and we rediscover, line by line, a theorem that was already in Talagrand. The first post of a series on convex order."
 date: "2026-12-04"
 image: images/avercamp-winter-landscape.jpg
 categories: [convex order, sub-Gaussian vectors, Strassen's theorem, majorizing measures, couplings]
@@ -19,47 +19,70 @@ comments:
     theme: light
 ---
 
-> "Only by taking infinitesimally small units for observation (the differential of history, that is, the individual tendencies of men) and attaining to the art of integrating them (that is, finding the sum of these infinitesimals) can we hope to arrive at the laws of history."
->
-> Leo Tolstoy, *War and Peace*, Book Eleven, chapter I (translation by Louise and Aylmer Maude)
+::: {.epigraph}
+Only by taking infinitesimally small units for observation (the differential of history, that is, the individual tendencies of men) and attaining to the art of integrating them (that is, finding the sum of these infinitesimals) can we hope to arrive at the laws of history.
 
-Over the past months I have been learning about convex order, and with Badr I have been exploring what can be said with it [@khribch2026bernstein; @khribch2026envelope]. I thought it would be of interest to give some account, through this series of blog posts, of what convex order is, why it is such a natural way to compare random quantities, and what we have been finding with it.
+[Leo Tolstoy, *War and Peace*, Book Eleven, chapter I, translated by Louise and Aylmer Maude]{.attribution}
+:::
 
-The idea is simple. Two random vectors $X$ and $Y$ can have the same mean and still differ in how much they spread around it. Convex order makes "$Y$ spreads more than $X$" precise by consulting every convex loss $f$ at once: on average, $f(Y)$ must be at least $f(X)$. A variance, a norm, an exponential and a hinge are all convex losses, so the requirement is demanding, and when it holds it delivers all these comparisons together. We then write $X \le_{\mathrm{cx}} Y$.
+Over the past months I have been learning about convex order, a very rich and exciting topic, and with Badr I have been exploring what can be said with it [@khribch2026bernstein; @khribch2026envelope]. I thought it would be of interest to give some account, through a series of posts, of what convex order is, why it is such a natural way to compare random quantities, and what we have been finding with it.
 
-What we want is a Gaussian on the larger side. Gaussian vectors are the random vectors we can compute with, so a comparison with a standard Gaussian vector $G$ turns every convex statistic of $X$ into a Gaussian calculation. Van Handel [-@vanhandel2025] proved such a comparison for every sub-Gaussian vector $X$ in $\mathbb{R}^d$, a vector whose one-dimensional projections have moment generating functions bounded by the Gaussian ones: there is a universal constant $K$ such that
-
-$$
-\mathbb{E}\, f(X) \;\le\; \mathbb{E}\, f(K\,G) \qquad\text{for every convex } f : \mathbb{R}^d \to \mathbb{R},
-$$
-
-in every dimension and whatever the dependence between the coordinates of $X$. Song and Talagrand [-@songtalagrand2026] then found a very short proof. With Badr we ask the same question with the Gaussian replaced by laws adapted to Bernstein's moment condition or to a general tail. The Gaussian case comes first, and it is the subject of this post.
-
-A coin already shows what such a comparison means. A fair coin $\varepsilon$ takes the values $\pm 1$, and a standard Gaussian variable $g$ has the same mean and the same variance but is unbounded. Stretched by a fixed factor, the Gaussian dominates the coin,
+Two random vectors can have the same mean and still differ in how far they spread around it. A convex function charges more for distant values than it saves on nearby ones, so its average grows when mass moves away from the mean, and convex order compares two laws by asking every convex function at once. We compare integrable random vectors in $\mathbb{R}^d$, and convex functions are finite on all of $\mathbb{R}^d$; these conventions hold throughout. For two such vectors $X$ and $Y$, we say that $Y$ dominates $X$ in convex order, and write $X \le_{\mathrm{cx}} Y$, when [@shakedshanthikumar2007]
 
 $$
-\mathbb{E}\, f(\varepsilon) \;\le\; \mathbb{E}\, f\Big(\sqrt{\tfrac{\pi}{2}}\; g\Big) \qquad\text{for every convex } f,
+X \le_{\mathrm{cx}} Y \quad\Longleftrightarrow\quad \mathbb{E} f(X) \le \mathbb{E} f(Y) \quad\text{for every convex } f : \mathbb{R}^d \to \mathbb{R}.
+$$ {#eq-cx}
+
+A convex function lies above an affine one, so both expectations are well defined in $(-\infty, +\infty]$, and the definition needs no integrability beyond that of $X$ and $Y$. The first tests are linear. For a vector $u$, the functions $\langle u, x\rangle$ and $-\langle u, x\rangle$ are both convex, so
+
+$$
+\begin{aligned}
+f(x) = \langle u, x\rangle &\quad\Longrightarrow\quad \mathbb{E}\langle u, X\rangle \le \mathbb{E}\langle u, Y\rangle, \\
+f(x) = -\langle u, x\rangle &\quad\Longrightarrow\quad \mathbb{E}\langle u, X\rangle \ge \mathbb{E}\langle u, Y\rangle,
+\end{aligned}
 $$
 
-because the coin hides inside the Gaussian: it is its sign, and averaging the stretched Gaussian over its size returns that sign. From this coin to the theorem of Song and Talagrand, the route passes through five results:
+and since $u$ is arbitrary, $\mathbb{E}X = \mathbb{E}Y$.
+
+Convex order compares spread at a fixed mean, and the other convex functions measure that spread each in its own way:
 
 $$
-\begin{array}{ll}
-\text{Strassen:} & X \le_{\mathrm{cx}} Y \;\Longleftrightarrow\; X = \mathbb{E}[Y \mid X] \text{ for some coupling of } X \text{ and } Y, \\[3pt]
-\text{the coin:} & \varepsilon \le_{\mathrm{cx}} \sqrt{\pi/2}\; g, \\[3pt]
-\text{Talagrand:} & \mathbb{E}\|X\| \le L_0\,\mathbb{E}\|G\| \text{ for every seminorm } \|\cdot\|, \\[3pt]
-\text{Song and Talagrand:} & X \le_{\mathrm{cx}} K\,G, \\[3pt]
-\text{Zhang, on the line:} & X \le_{\mathrm{cx}} \sqrt{\pi/2}\; G, \text{ and no smaller constant works},
+\begin{array}{rcl}
+f(x) = |x|^2 & \Longrightarrow & \mathbb{E}|X|^2 \le \mathbb{E}|Y|^2, \\[2pt]
+f(x) = \|x\| & \Longrightarrow & \mathbb{E}\|X\| \le \mathbb{E}\|Y\|, \\[2pt]
+f(x) = e^{\langle \theta, x\rangle} & \Longrightarrow & \mathbb{E}e^{\langle \theta, X\rangle} \le \mathbb{E}e^{\langle \theta, Y\rangle}, \\[2pt]
+f(x) = (\langle u, x\rangle - t)_+ & \Longrightarrow & \mathbb{E}(\langle u, X\rangle - t)_+ \le \mathbb{E}(\langle u, Y\rangle - t)_+, \\[2pt]
+f(x) = \max_i x_i & \Longrightarrow & \mathbb{E}\max_i X_i \le \mathbb{E}\max_i Y_i,
 \end{array}
 $$
 
-where $L_0$ and $K$ are universal constants. Strassen's theorem turns each comparison into a martingale coupling. The coin is the one-dimensional prototype, and symmetrisation extends it to independent coordinates. Talagrand's majorizing measure theorem is the one deep input, and the law of large numbers in high dimension carries the comparison from seminorms to every convex function. On the line, the coin also gives the best constant.
+where $|\cdot|$ is the Euclidean norm, $\|\cdot\|$ is any norm, $\theta$ and $u$ are vectors, $t$ is a real number and $(x)_+ = \max(x, 0)$. Since the means agree, the first line compares total variances. A single relation delivers all these comparisons, which makes it demanding to prove and generous once proved.
+
+To measure spread we need a yardstick. Tolstoy hoped to reach the laws of history by integrating infinitesimal units; for random quantities the integral is known, since a sum of many small independent pieces, none of them dominant, is nearly Gaussian whatever the pieces, by the central limit theorem of de Moivre and Laplace. The Gaussian is the natural yardstick, and probabilists have long measured against it: Kahane called a variable sub-Gaussian when its moment generating function is bounded by a Gaussian one, Hoeffding's lemma [@hoeffding1963] shows that every bounded centred variable is sub-Gaussian, and Talagrand's majorizing measures compare the suprema of sub-Gaussian processes with Gaussian ones.
+
+Each of these comparisons concerns one statistic, a moment generating function or an expected supremum. What we want is a Gaussian on the larger side of convex order, which compares them all at once. A Gaussian vector is the random vector we can compute with, so such a comparison turns every statistic in the list above into a Gaussian calculation. We take the moment generating function definition of sub-Gaussian vectors and use it throughout: a random vector $X$ in $\mathbb{R}^d$ is sub-Gaussian when the moment generating function of each of its one-dimensional projections is bounded by that of the same projection of a standard Gaussian vector $G$, as written out in [-@eq-subg] below. Van Handel [-@vanhandel2025] proved that there is a universal constant $K$ such that, for every sub-Gaussian $X$,
+
+$$
+\mathbb{E}\, f(X) \;\le\; \mathbb{E}\, f(K\,G) \quad\text{for every convex } f, \qquad\text{that is,}\qquad X \le_{\mathrm{cx}} K\,G,
+$$
+
+in every dimension and whatever the dependence between the coordinates of $X$. Song and Talagrand [-@songtalagrand2026] then found a very short proof. With Badr we ask the same question with the Gaussian replaced by laws adapted to Bernstein's moment condition or to a general tail. The Gaussian case comes first.
+
+The simplest sub-Gaussian variable is a fair coin, a sign $\varepsilon$ equal to $1$ or $-1$ with probability one half each, which probabilists call a Rademacher variable. Rademacher sums, sums of independent signs with vector coefficients, are the building block of the theory of Ledoux and Talagrand [@ledouxtalagrand1991]. Symmetrisation reduces sums of independent vectors to them, the contraction principle and the comparison with Gaussian sums are proved for them, and their suprema, the Bernoulli processes, have a theory of their own, parallel to that of Gaussian suprema: Talagrand's Bernoulli conjecture, which describes the size of these suprema, was proved by Bednorz and Latała. The comparison with Gaussian sums is a short computation. The sign of a standard Gaussian variable $g$ is a Rademacher variable independent of the size $|g|$, and $\mathbb{E}|g| = \sqrt{2/\pi}$, so averaging out the size of $\sqrt{\pi/2}\,g$ leaves its sign. This coupling, taken coordinate by coordinate, and Jensen's inequality give, for all vectors $x_1, \dots, x_N$ in $\mathbb{R}^d$,
+
+$$
+\mathbb{E}\, f\Big(\sum_{i \le N} \varepsilon_i x_i\Big) \;\le\; \mathbb{E}\, f\Big(\sqrt{\tfrac{\pi}{2}}\, \sum_{i \le N} g_i x_i\Big) \qquad\text{for every convex } f,
+$$
+
+where the $\varepsilon_i$ are independent Rademacher variables and the $g_i$ independent standard Gaussian variables. Independence carries this argument at every step. A sub-Gaussian vector, in contrast, controls only its one-dimensional projections. Its coordinates may depend on each other in any way, and the comparison then needs Talagrand's theory of suprema.
+
+In this first post we prove van Handel's theorem following Song and Talagrand, taking one deep input from Talagrand's theory, and on the line we find the best constant. Zhang showed that it is $\sqrt{\pi/2}$, the factor of the coin: no sub-Gaussian law on the line needs more stretching than a fair coin. The theorem is worth the effort. It bounds every convex statistic of a sub-Gaussian vector, its norms, the suprema of its projections, its moment generating function and its maxima of affine functions, by the same statistic of a Gaussian vector, with a constant that ignores both the dimension and the dependence between the coordinates. Through Strassen's theorem it also says what a sub-Gaussian vector is: $K$ times a conditional average of a Gaussian vector. The proof is short to describe. With independence, couplings suffice, starting from the coin; for norms of a dependent vector, Talagrand's majorizing measure theorem does the hard work; and a law of large numbers, applied to many independent copies of $X$, lifts the comparison from norms to every convex function. On the line, convex order can be read one threshold at a time, and the worst law at each threshold has two atoms, which leads back to the coin.
 
 ![Hendrick Avercamp, *Winter Landscape with Ice Skaters*, c. 1608. Rijksmuseum, Amsterdam.](images/avercamp-winter-landscape.jpg){.column-page fig-alt="Skaters on a frozen canal."}
 
 ## Convex order and Strassen's theorem
 
-We fix the Gaussian notation once. Throughout, $g$ is a standard Gaussian variable and $G$ a standard Gaussian vector in $\mathbb{R}^d$,
+The definition [-@eq-cx] asks one question for each convex function, and the first step of the argument answers them all with a single object, a coupling. We fix the Gaussian notation once. Throughout, $g$ is a standard Gaussian variable and $G$ a standard Gaussian vector in $\mathbb{R}^d$,
 
 $$
 \begin{gathered}
@@ -70,25 +93,7 @@ $$
 
 where $\gamma_d$ is the standard Gaussian measure on $\mathbb{R}^d$, $\phi$ and $\Phi$ are the density and the distribution function of $g$, and $\bar\Phi$ is its tail.
 
-Convex order compares two integrable random vectors $X$ and $Y$ in $\mathbb{R}^d$ through every convex test at once [@shakedshanthikumar2007]:
-
-$$
-X \le_{\mathrm{cx}} Y \quad\Longleftrightarrow\quad \mathbb{E} f(X) \le \mathbb{E} f(Y) \quad\text{for every convex } f : \mathbb{R}^d \to \mathbb{R}.
-$$ {#eq-cx}
-
-Both expectations lie in $(-\infty, +\infty]$, because a convex function lies above an affine one. Each convex test returns one consequence. With $(x)_+ = \max(x, 0)$ and a norm $\|\cdot\|$,
-
-$$
-\begin{array}{rcl}
-f(x) = \pm\langle u, x\rangle & \Longrightarrow & \mathbb{E}\langle u, X\rangle = \mathbb{E}\langle u, Y\rangle, \\[2pt]
-f(x) = \|x\| & \Longrightarrow & \mathbb{E}\|X\| \le \mathbb{E}\|Y\|, \\[2pt]
-f(x) = e^{\langle \theta, x\rangle} & \Longrightarrow & \mathbb{E}e^{\langle \theta, X\rangle} \le \mathbb{E}e^{\langle \theta, Y\rangle}, \\[2pt]
-f(x) = (\langle u, x\rangle - t)_+ & \Longrightarrow & \mathbb{E}(\langle u, X\rangle - t)_+ \le \mathbb{E}(\langle u, Y\rangle - t)_+, \\[2pt]
-f(x) = \max_i x_i & \Longrightarrow & \mathbb{E}\max_i X_i \le \mathbb{E}\max_i Y_i.
-\end{array}
-$$
-
-Tails follow from the exponential test. If $X \le_{\mathrm{cx}} g$, then the tests $x$ and $x^2$ make $X$ centred with variance at most one, and for $t > 0$,
+Tails follow from the exponential test. If $X$ is a real variable with $X \le_{\mathrm{cx}} g$, then the tests $\pm x$ and $x^2$ make $X$ centred with variance at most one, and for $t > 0$,
 
 $$
 \begin{aligned}
@@ -99,9 +104,9 @@ $$
 \end{aligned}
 $$
 
-where (a) is Markov's inequality for $e^{\lambda X}$, (b) is the exponential test in [-@eq-cx], and (c) takes $\lambda = t$. This argument, an exponential bound followed by an optimisation over $\lambda$, is Chernoff's bound, and it turns each comparison below into a tail bound.
+where (a) is Markov's inequality for $e^{\lambda X}$, (b) is [-@eq-cx] with the convex test $x \mapsto e^{\lambda x}$, and (c) takes $\lambda = t$. This argument, an exponential bound followed by an optimisation over $\lambda$, is Chernoff's bound, and it turns each comparison below into a tail bound.
 
-Checking every convex test one at a time is hopeless, and a single coupling settles them all. Suppose that $X$ and $Y$ live on one probability space and that
+Checking the convex tests one at a time is hopeless, and a coupling settles them together. Suppose that $X$ and $Y$ live on one probability space and that
 
 $$
 \mathbb{E}[Y \mid X] = X,
@@ -128,13 +133,13 @@ For measures on a compact convex metrisable set the theorem is due to Cartier, F
 :::
 :::
 
-Strassen's theorem trades infinitely many test functions for one object, a coupling, and the trade shapes everything that follows. Proofs become constructions: to show $X \le_{\mathrm{cx}} Y$, we exhibit a pair with $\mathbb{E}[Y \mid X] = X$ and apply [-@eq-jensen], as we do below for Hoeffding's coin and for the coin inside the Gaussian. Results become strong, because one coupling serves every convex statistic at once and survives the operations we need. If $(X, Y)$ is a martingale coupling and $A$ is a linear map, then
+Strassen's theorem trades infinitely many test functions for one object, a coupling, and two consequences shape everything that follows. Proofs become constructions. To prove $X \le_{\mathrm{cx}} Y$ we exhibit a pair with $\mathbb{E}[Y \mid X] = X$ and apply [-@eq-jensen], and Strassen's theorem guarantees that such a pair exists whenever the comparison holds, so the search for one is never in vain. Hoeffding's lemma below, the comparison of Rademacher and Gaussian sums, symmetrisation and the reduction to two-point laws in the proof of Theorem 5 are all proved by exhibiting a pair. Statements become strong. One coupling serves every convex statistic at once, and it survives the operations we need. If $(X, Y)$ is a martingale coupling and $A$ is a linear map, then
 
 $$
 \mathbb{E}[AY \mid AX] \;=\; \mathbb{E}\big[\,\mathbb{E}[AY \mid X] \,\big|\, AX\big] \;=\; AX,
 $$
 
-so $(AX, AY)$ is again a martingale coupling, and a convex function of $AX$ is a convex function of $X$. Independent martingale couplings stack into one coupling of the vectors of their components, and a comparison that holds given a random parameter integrates over it. The coordinatewise coin and symmetrisation below use exactly these moves. Conversely, Strassen's theorem lets us read a comparison as a coupling without constructing it: from Theorem 3 we read a sub-Gaussian vector as $K$ times a conditional average of a Gaussian vector. Every proof below uses only the easy half [-@eq-jensen], and we take the converse from the literature.
+so $(AX, AY)$ is again a martingale coupling. Independent martingale couplings stack into one coupling of the vectors of their components, and extra information does no harm: if $\mathbb{E}[Y \mid X, Z] = X$ for some random parameter $Z$, then $\mathbb{E}[Y \mid X] = X$ by the tower property. The comparison of Rademacher and Gaussian sums and symmetrisation below use exactly these moves. Finally, a comparison, once proved, can be read as a coupling: by Theorem 1, Theorem 3 says that a sub-Gaussian vector is $K$ times a conditional average of a Gaussian vector. Every proof below uses only the easy half [-@eq-jensen], and we take the converse from the literature.
 
 In Hoeffding's lemma we can write the coupling down. Let $X$ take values in $[-1, 1]$ with $\mathbb{E}X = 0$. Given $X$, we draw a sign $\varepsilon$ with
 
@@ -157,16 +162,19 @@ $$
 \mathbb{E}e^{\lambda X} \;\le\; \mathbb{E}e^{\lambda \varepsilon} \;=\; \cosh\lambda \;=\; \sum_{k \ge 0} \frac{\lambda^{2k}}{(2k)!} \;\le\; \sum_{k \ge 0} \frac{\lambda^{2k}}{2^k\,k!} \;=\; e^{\lambda^2/2},
 $$
 
-where the inequality compares Taylor coefficients, since $(2k)! \ge 2^k\,k!$. We use the lemma again, coordinate by coordinate, to show that vectors with independent centred coordinates in $[-1,1]$ are sub-Gaussian.
+where the inequality compares Taylor coefficients, since $(2k)! \ge 2^k\,k!$. The lemma returns twice: coordinate by coordinate, it makes every vector with independent centred coordinates in $[-1,1]$ sub-Gaussian, and it puts the coin itself among the sub-Gaussian laws of Theorem 5.
 
-A centred variable in $[-1,1]$ sits below a coin. A sub-Gaussian variable need not be bounded, so no coin dominates it, and a Gaussian has to take the place of the coin. Before that, the coin itself has to fit below a Gaussian.
+A centred variable in $[-1,1]$ sits below a coin. A sub-Gaussian variable need not be bounded, an unbounded one sits below no coin, and a Gaussian has to take the place of the coin. Before that, the coin itself has to fit below a Gaussian.
 
-## A coin inside the Gaussian
+## Rademacher and Gaussian sums
 
-Let $\varepsilon$ be a fair coin and $g$ a standard Gaussian variable. Both are centred with variance one, and two convex tests point in opposite directions:
+The coin supplies the first coupling with a Gaussian, and repeated over independent coordinates it compares Rademacher sums with Gaussian sums. Let $\varepsilon$ be a fair coin and $g$ a standard Gaussian variable. Both are centred with variance one, and two convex tests point in opposite directions:
 
 $$
-\mathbb{E}(|\varepsilon| - 1)_+ = 0 \;<\; \mathbb{E}(|g| - 1)_+ = 2\big(\phi(1) - \bar\Phi(1)\big) \approx 0.167, \qquad\qquad \mathbb{E}|\varepsilon| = 1 \;>\; \mathbb{E}|g| = 2\,\phi(0) = \sqrt{\tfrac{2}{\pi}} \approx 0.798.
+\begin{aligned}
+\mathbb{E}(|\varepsilon| - 1)_+ = 0 \;&<\; \mathbb{E}(|g| - 1)_+ = 2\big(\phi(1) - \bar\Phi(1)\big) \approx 0.167, \\
+\mathbb{E}|\varepsilon| = 1 \;&>\; \mathbb{E}|g| = 2\,\phi(0) = \sqrt{\tfrac{2}{\pi}} \approx 0.798.
+\end{aligned}
 $$
 
 The first test rules out $g \le_{\mathrm{cx}} \varepsilon$, the second $\varepsilon \le_{\mathrm{cx}} g$. A multiple of $g$ does dominate the coin, and we build the coupling from $g$ itself. We take the coin to be the sign of $g$, which is independent of the size $|g|$:
@@ -192,7 +200,7 @@ $$ {#eq-coinorder}
 
 @fig-coupling shows the coupling on the law of the stretched Gaussian: cut it at $0$, and each half has mass one half and mean equal to its sign. @fig-anim runs the same coupling as a movie, each point travelling to its sign while the centre of mass of each half stays put.
 
-![The coin inside the bell curve. Cut the law of $\sqrt{\pi/2}\,g$ at $0$: each half carries mass $1/2$, and its mean is $+1$ on the right and $-1$ on the left.](images/fig1_coupling.png){#fig-coupling width="62%" fig-align="center" fig-alt="A bell curve split at zero."}
+![The sign coupling. Cut the law of $\sqrt{\pi/2}\,g$ at $0$: each half carries mass $1/2$, and its mean is $+1$ on the right and $-1$ on the left.](images/fig1_coupling.png){#fig-coupling width="62%" fig-align="center" fig-alt="A bell curve split at zero."}
 
 ![The same coupling in motion. Each point of $\sqrt{\pi/2}\,g$ travels to its sign. The two halves collapse onto $\pm 1$, and the centre of mass of each half never moves.](images/anim_coupling.gif){#fig-anim width="62%" fig-align="center" fig-alt="Points move to plus or minus one."}
 
@@ -210,19 +218,19 @@ $$
 S_X(t) \;=\; \mathbb{E}(X - t)_+, \qquad t \in \mathbb{R}.
 $$
 
-Two variables with the same mean are ordered as soon as their stop-loss functions are [@shakedshanthikumar2007, Theorem 3.A.1]:
+Two variables with the same mean are ordered as soon as their stop-loss functions are [@shakedshanthikumar2007, Section 3.A.1]:
 
 $$
 X \le_{\mathrm{cx}} Y \quad\Longleftrightarrow\quad \mathbb{E}X = \mathbb{E}Y \quad\text{and}\quad S_X(t) \le S_Y(t) \quad\text{for every } t \in \mathbb{R}.
 $$ {#eq-stoploss}
 
-The reason is that every convex function on the line is an affine function plus a mixture of hinges and reflected hinges $(t - x)_+$, and for variables with equal means the reflected hinges add nothing:
+The reason is that every convex function on the line is an affine function plus a mixture of hinges and reflected hinges $(t - x)_+$, and for variables with equal means the reflected hinges add nothing new:
 
 $$
 \mathbb{E}(t - X)_+ \;=\; S_X(t) + t - \mathbb{E}X.
 $$
 
-We prove the direction we need in Theorem 5, where the criterion decides the best constant. @fig-stoploss shows the three curves for the coin. The curve of $\sqrt{\pi/2}\,g$ stays above the coin's curve and touches it at $t = 0$, while the curve of $g$ dips below it there:
+We prove the direction we need in the proof of Theorem 5, where the criterion decides the best constant. @fig-stoploss shows the three curves for the coin. The curve of $\sqrt{\pi/2}\,g$ stays above the coin's curve and touches it at $t = 0$, while the curve of $g$ dips below it there:
 
 $$
 S_\varepsilon(0) \;=\; \tfrac12 \;=\; S_{\sqrt{\pi/2}\,g}(0), \qquad\qquad S_g(0) \;=\; \phi(0) \;=\; \frac{1}{\sqrt{2\pi}} \;\approx\; 0.399 \;<\; \tfrac12.
@@ -230,12 +238,15 @@ $$
 
 The contact at $t = 0$ is [-@eq-sharp] again, since a centred $X$ has $\mathbb{E}|X| = 2\,S_X(0)$.
 
-![Stop-loss curves of the coin, of $g$ (dashed) and of $\sqrt{\pi/2}\,g$. The stretched Gaussian's curve stays above the coin's and touches it at $t = 0$; the curve of $g$ dips below it there.](images/fig2_stoploss.png){#fig-stoploss width="62%" fig-align="center" fig-alt="Stop-loss curves and their differences."}
+![Stop-loss curves of the coin, of $g$ (dashed) and of $\sqrt{\pi/2}\,g$. The stretched Gaussian's curve stays above the coin's and touches it at $t = 0$; the curve of $g$ dips below it there.](images/fig2_stoploss.png){#fig-stoploss width="62%" fig-align="center" fig-alt="Three decreasing stop-loss curves meeting at t equal to zero."}
 
-The coupling works coordinate by coordinate, which settles the case of independent coordinates. Let $g_1, \dots, g_N$ be independent standard Gaussian variables and $\varepsilon_i = \operatorname{sgn} g_i$, independent fair coins, also called Rademacher variables. The pairs $(\varepsilon_i, |g_i|)$ are independent, and in each pair the sign is independent of the size, so the vector of signs is independent of the vector of sizes. Then [-@eq-coin] holds in each coordinate given all the signs, and [-@eq-jensen] gives, in $\mathbb{R}^N$,
+The coupling works coordinate by coordinate. Let $g_1, \dots, g_N$ be independent standard Gaussian variables and $\varepsilon_i = \operatorname{sgn} g_i$, independent Rademacher variables. The pairs $(\varepsilon_i, |g_i|)$ are independent, and in each pair the sign is independent of the size, so the vector of signs is independent of the vector of sizes. Then [-@eq-coin] holds in each coordinate given all the signs, which is the first line below, and [-@eq-jensen] turns it into the second, in $\mathbb{R}^N$:
 
 $$
-\mathbb{E}\Big[\sqrt{\tfrac{\pi}{2}}\,(g_1, \dots, g_N) \,\Big|\, \varepsilon_1, \dots, \varepsilon_N\Big] = (\varepsilon_1, \dots, \varepsilon_N), \qquad\text{hence}\qquad (\varepsilon_1, \dots, \varepsilon_N) \;\le_{\mathrm{cx}}\; \sqrt{\tfrac{\pi}{2}}\,(g_1, \dots, g_N).
+\begin{aligned}
+\mathbb{E}\Big[\sqrt{\tfrac{\pi}{2}}\,(g_1, \dots, g_N) \,\Big|\, \varepsilon_1, \dots, \varepsilon_N\Big] &= (\varepsilon_1, \dots, \varepsilon_N), \\
+(\varepsilon_1, \dots, \varepsilon_N) &\le_{\mathrm{cx}} \sqrt{\tfrac{\pi}{2}}\,(g_1, \dots, g_N).
+\end{aligned}
 $$ {#eq-coinvec}
 
 A convex function composed with a linear map is convex, so for vectors $x_1, \dots, x_N$ in $\mathbb{R}^d$,
@@ -246,7 +257,7 @@ $$
 
 Gaussian sums dominate Rademacher sums, for every convex function of the sum.
 
-Symmetrisation is the classical device that replaces a sum of independent centred vectors by a sum with random signs [@ledouxtalagrand1991, Lemma 6.3]. Combined with the coin, it gives the independent case of the comparison, for functions of a norm, and we prove the version we need. Let $\|\cdot\|$ be a norm on $\mathbb{R}^d$ and $\psi : \mathbb{R}_+ \to \mathbb{R}$ convex and nondecreasing. Let $X_1, \dots, X_N$ be independent, integrable and centred, let $X_1', \dots, X_N'$ be an independent copy of them, let $g_1, \dots, g_N$ be independent standard Gaussian variables, independent of the $X_i$ and $X_i'$, and put $\varepsilon_i = \operatorname{sgn} g_i$. Since $\psi \ge \psi(0)$, every expectation below lies in $[\psi(0), +\infty]$, and
+Symmetrisation is the classical device that replaces a sum of independent centred vectors by the same sum with random signs [@ledouxtalagrand1991, Lemma 6.3]. Followed by the comparison of Rademacher and Gaussian sums, it bounds every convex nondecreasing function of the norm of such a sum by the same function of a Gaussian sum. This is the answer for independent summands, against which Theorem 3 is measured, and we prove it in the following form. Let $\|\cdot\|$ be a norm on $\mathbb{R}^d$ and $\psi : \mathbb{R}_+ \to \mathbb{R}$ convex and nondecreasing. Let $X_1, \dots, X_N$ be independent, integrable and centred, let $X_1', \dots, X_N'$ be an independent copy of them, let $g_1, \dots, g_N$ be independent standard Gaussian variables, independent of the $X_i$ and $X_i'$, and put $\varepsilon_i = \operatorname{sgn} g_i$. Since $\psi \ge \psi(0)$, every expectation below lies in $[\psi(0), +\infty]$, and
 
 $$
 \begin{aligned}
@@ -256,7 +267,7 @@ $$
 \end{aligned}
 $$ {#eq-symm}
 
-where (a) combines a martingale coupling with the symmetry of the differences, (b) is the triangle inequality, and (c) is the coin comparison, applied given the $X_i$. Each step takes a few lines.
+where (a) combines a martingale coupling with the symmetry of the differences, (b) is the triangle inequality, and (c) is the comparison of Rademacher and Gaussian sums, applied given the $X_i$. Each step takes a few lines.
 
 [(a) Coupling and symmetry.]{.runin} The copies are centred and independent of the $X_i$, so
 
@@ -296,16 +307,27 @@ $$
 
 We integrate over the $X_i$ and obtain (c). This step uses the comparison for the function $y \mapsto \psi(2\|y\|)$, for every $\psi$ and every norm. A comparison of second moments, or of one norm, covers one such function; the convex order covers them all.
 
-Thus $\sum_i X_i$ is dominated by $\sqrt{2\pi} \approx 2.51$ times $\sum_i g_i X_i$, for every statistic of the form $\psi(\|\cdot\|)$.
+Thus $\sum_i X_i$ is dominated by $\sqrt{2\pi} \approx 2.51$ times $\sum_i g_i X_i$, for every statistic of the form $\psi(\|\cdot\|)$. The choice $\psi(r) = r^p$, convex and nondecreasing for $p \ge 1$, bounds the moments of an independent sum,
 
-Independence carried every step: the signs, the sizes and the summands were all independent. Now let the coordinates of $X$ depend on each other in an arbitrary way, and control only its one-dimensional projections:
+$$
+\mathbb{E}\,\Big\|\sum_i X_i\Big\|^p \;\le\; (2\pi)^{p/2}\, \mathbb{E}\,\Big\|\sum_i g_i X_i\Big\|^p, \qquad p \ge 1,
+$$
+
+and given the $X_i$ the vector on the right is a centred Gaussian vector,
+
+$$
+\sum_i g_i X_i \;\Big|\; X_1, \dots, X_N \;\sim\; \mathcal{N}\Big(0, \sum_i X_i X_i^{\top}\Big),
+$$
+
+so that the moment bounds and the concentration of Gaussian vectors apply to it, one draw of the summands at a time.
+
+Independence carried every step, and in the language of couplings it costs little. Couplings built coordinate by coordinate, the sign coupling in each Gaussian variable and the independent copy of each summand, combine across independent coordinates into one martingale coupling of the whole vector, and this is all that the comparison of Rademacher and Gaussian sums and symmetrisation asked of independence. The difficulty lies in the dependence between coordinates. Let the coordinates of $X$ depend on each other in an arbitrary way, and control only its one-dimensional projections, through the moment generating function definition chosen at the start:
 
 $$
 \mathbb{E}\exp\langle \theta, X\rangle \;\le\; \mathbb{E}\exp\langle \theta, G\rangle \;=\; \exp\big(|\theta|^2/2\big) \qquad\text{for all } \theta \in \mathbb{R}^d,
 $$ {#eq-subg}
 
-where $G$ is a standard Gaussian vector in $\mathbb{R}^d$. The coordinatewise coupling is no longer available. Talagrand asked how large the suprema of such an $X$ can be, and his majorizing measure theorem bounds them by a universal multiple of those of $G$. Van Handel extended the bound from suprema to every convex function of $X$.
-
+where $G$ is a standard Gaussian vector in $\mathbb{R}^d$. No coordinatewise coupling is available then. Talagrand's theory of majorizing measures bounds the suprema of such an $X$ by a universal multiple of those of $G$, and the very short proof of Song and Talagrand starts from this bound.
 ## Talagrand's suprema
 
 Under [-@eq-subg], the comparison theorem needs one deep input, the comparison for seminorms. There is a universal constant $L_0$ such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$,
