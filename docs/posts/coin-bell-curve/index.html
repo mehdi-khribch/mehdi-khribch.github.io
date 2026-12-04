@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-04">
+<meta name="description" content="I have found convex order fascinating, and we have been exploring it in our own work. This first post is a warm-up: it introduces the notation and discusses the sub-Gaussian comparison theorem and its proofs.">
+
+<title>A coin inside the bell curve – Mehdi Khribch</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../images/favicon.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-fcb6a8c94da09e985642db40ce5fe868.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-9a45a396520fe3448cb0b6b87b93ecc2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aaaakshat/cm-web-fonts@latest/fonts.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=Amiri:ital,wght@0,400;0,700;1,400&amp;family=Aref+Ruqaa:wght@400;700&amp;display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../latex.css">
+<link rel="stylesheet" href="post.css">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../images/logo.png" alt="MK" class="navbar-logo light-content">
+    <img src="../../images/logo.png" alt="MK" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Mehdi Khribch</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../publications.html"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../teaching.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../talks.html"> 
+<span class="menu-text">Talks</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../blog.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=bdvW1McAAAAJ"> <i class="bi bi-mortarboard-fill" role="img" aria-label="Google Scholar">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/mehdi-khribch"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/el-mahdi-khribch/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:el-mahdi.khribch@universite-paris-saclay.fr"> <i class="bi bi-envelope" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#convex-order-and-strassens-theorem" id="toc-convex-order-and-strassens-theorem" class="nav-link active" data-scroll-target="#convex-order-and-strassens-theorem">Convex order and Strassen’s theorem</a></li>
+  <li><a href="#a-coin-inside-the-gaussian" id="toc-a-coin-inside-the-gaussian" class="nav-link" data-scroll-target="#a-coin-inside-the-gaussian">A coin inside the Gaussian</a></li>
+  <li><a href="#talagrands-suprema" id="toc-talagrands-suprema" class="nav-link" data-scroll-target="#talagrands-suprema">Talagrand’s suprema</a></li>
+  <li><a href="#the-comparison-theorem-and-its-very-short-proof" id="toc-the-comparison-theorem-and-its-very-short-proof" class="nav-link" data-scroll-target="#the-comparison-theorem-and-its-very-short-proof">The comparison theorem and its very short proof</a></li>
+  <li><a href="#the-best-constant-on-the-line" id="toc-the-best-constant-on-the-line" class="nav-link" data-scroll-target="#the-best-constant-on-the-line">The best constant on the line</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">A coin inside the bell curve</h1>
+<p class="subtitle lead">Convex order, Strassen’s theorem, and the very short proof of the sub-Gaussian comparison theorem</p>
+  <div class="quarto-categories">
+    <div class="quarto-category">convex order</div>
+    <div class="quarto-category">sub-Gaussian vectors</div>
+    <div class="quarto-category">Strassen's theorem</div>
+    <div class="quarto-category">majorizing measures</div>
+    <div class="quarto-category">couplings</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    I have found convex order fascinating, and we have been exploring it in our own work. This first post is a warm-up: it introduces the notation and discusses the sub-Gaussian comparison theorem and its proofs.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 4, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p>“Only by taking infinitesimally small units for observation (the differential of history, that is, the individual tendencies of men) and attaining to the art of integrating them (that is, finding the sum of these infinitesimals) can we hope to arrive at the laws of history.”</p>
+<p>Leo Tolstoy, <em>War and Peace</em>, Book Eleven, chapter I (translation by Louise and Aylmer Maude)</p>
+</blockquote>
+<p><em>A fair coin never leaves [−1, 1], and a Gaussian variable of the same variance often does. Yet I can recover the coin from the Gaussian by averaging: rescale the Gaussian by a fixed factor, condition on its sign, and the coin appears. In the convex order, which compares two laws against every convex loss at once, this makes the coin an average of the Gaussian. Van Handel <span class="citation" data-cites="vanhandel2025">(<a href="#ref-vanhandel2025" role="doc-biblioref">2025</a>)</span> showed that, up to a universal constant, every sub-Gaussian vector is such an average, in every dimension and however its coordinates depend on each other.</em></p>
+<div class="quarto-figure quarto-figure-center page-columns page-full">
+<figure class="figure page-columns page-full">
+<p class="page-columns page-full"><img src="images/avercamp-winter-landscape.jpg" class="img-fluid figure-img column-page" alt="Skaters on a frozen canal."></p>
+<figcaption>Hendrick Avercamp, <em>Winter Landscape with Ice Skaters</em>, c.&nbsp;1608. Rijksmuseum, Amsterdam.</figcaption>
+</figure>
+</div>
+<section id="convex-order-and-strassens-theorem" class="level2">
+<h2 class="anchored" data-anchor-id="convex-order-and-strassens-theorem">Convex order and Strassen’s theorem</h2>
+<p>Convex order compares the spread of two random vectors through all convex losses at once <span class="citation" data-cites="shakedshanthikumar2007">(<a href="#ref-shakedshanthikumar2007" role="doc-biblioref">Shaked and Shanthikumar 2007</a>)</span>. For integrable <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> in <span class="math inline">\(\mathbb{R}^d\)</span>,</p>
+<p><span id="eq-cx"><span class="math display">\[
+X \preceq_{\mathrm{cx}} Y \quad\Longleftrightarrow\quad \mathbb{E} f(X) \le \mathbb{E} f(Y) \quad\text{for every convex } f : \mathbb{R}^d \to \mathbb{R}.
+\tag{1}\]</span></span></p>
+<p>Both expectations exist in <span class="math inline">\((-\infty, +\infty]\)</span>, since a convex function is bounded below by an affine one.</p>
+<p>This is a strong requirement: each choice of <span class="math inline">\(f\)</span> gives a consequence.</p>
+<p><span class="math display">\[
+\begin{array}{rcl}
+f(x) = \pm\langle u, x\rangle &amp; \Longrightarrow &amp; \mathbb{E}\langle u, X\rangle = \mathbb{E}\langle u, Y\rangle \\[2pt]
+f(x) = |x|^q, \ q \ge 1 &amp; \Longrightarrow &amp; \mathbb{E}|X|^q \le \mathbb{E}|Y|^q \\[2pt]
+f(x) = e^{\langle \theta, x\rangle} &amp; \Longrightarrow &amp; \mathbb{E}e^{\langle \theta, X\rangle} \le \mathbb{E}e^{\langle \theta, Y\rangle} \\[2pt]
+f(x) = (\langle u, x\rangle - t)_+ &amp; \Longrightarrow &amp; \mathbb{E}(\langle u, X\rangle - t)_+ \le \mathbb{E}(\langle u, Y\rangle - t)_+ \\[2pt]
+f(x) = \|x\| &amp; \Longrightarrow &amp; \mathbb{E}\|X\| \le \mathbb{E}\|Y\| \\[2pt]
+f(x) = \max_i x_i &amp; \Longrightarrow &amp; \mathbb{E}\max_i X_i \le \mathbb{E}\max_i Y_i
+\end{array}
+\]</span></p>
+<p>For instance, if <span class="math inline">\(X \preceq_{\mathrm{cx}} g\)</span> for a standard Gaussian variable <span class="math inline">\(g\)</span>, then <span class="math inline">\(X\)</span> is centred with variance at most <span class="math inline">\(1\)</span>, and Chernoff’s argument gives the Gaussian tail:</p>
+<p><span class="math display">\[
+\begin{array}{rcl}
+\mathbb{P}(X \ge t) &amp; \le &amp; e^{-\lambda t}\,\mathbb{E}e^{\lambda X} \;\le\; e^{-\lambda t}\,\mathbb{E}e^{\lambda g} \;=\; e^{-\lambda t + \lambda^2/2} \\[2pt]
+&amp; = &amp; e^{-t^2/2} \qquad (\lambda = t &gt; 0).
+\end{array}
+\]</span></p>
+<p>At first glance a comparison against every convex <span class="math inline">\(f\)</span> seems hard to check. Suppose, however, that <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are defined on one probability space and that</p>
+<p><span class="math display">\[
+\mathbb{E}[Y \mid X] = X.
+\]</span></p>
+<p>Then <span class="math inline">\(Y\)</span> is <span class="math inline">\(X\)</span> plus a noise of conditional mean zero. Such a pair is a martingale coupling, a fair game, and conditional Jensen gives, for convex <span class="math inline">\(f\)</span>,</p>
+<p><span id="eq-jensen"><span class="math display">\[
+f(X) = f\big(\mathbb{E}[Y \mid X]\big) \;\le\; \mathbb{E}\big[f(Y) \mid X\big] \qquad\Longrightarrow\qquad \mathbb{E} f(X) \le \mathbb{E} f(Y).
+\tag{2}\]</span></span></p>
+<p>Surprisingly, the converse holds as well, and this is Strassen’s theorem <span class="citation" data-cites="strassen1965 shakedshanthikumar2007">(<a href="#ref-strassen1965" role="doc-biblioref">Strassen 1965</a>; <a href="#ref-shakedshanthikumar2007" role="doc-biblioref">Shaked and Shanthikumar 2007</a>)</span>.</p>
+<div class="quarto-layout-panel" data-layout="[30,70]">
+<div class="quarto-layout-row quarto-layout-valign-center">
+<div class="quarto-layout-cell" style="flex-basis: 30.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/strassen_1979.jpg" class="img-fluid figure-img" alt="Portrait of Volker Strassen."></p>
+<figcaption>Volker Strassen, 1979. Photograph: Peter van Emde Boas, resized, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 70.0%;justify-content: flex-start;">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Theorem 1 (Strassen, 1965)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be integrable random vectors in <span class="math inline">\(\mathbb{R}^d\)</span>. Then <span class="math inline">\(X \preceq_{\mathrm{cx}} Y\)</span> if and only if <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> can be realised on one probability space so that <span class="math display">\[
+\mathbb{E}[Y \mid X] = X.
+\]</span> For measures on a compact convex metrisable set the theorem is due to Cartier, Fell and Meyer <span class="citation" data-cites="cartierfellmeyer1964">(<a href="#ref-cartierfellmeyer1964" role="doc-biblioref">Cartier, Fell, and Meyer 1964</a>)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>This is a strong theorem. It reduces the comparison against every convex function to the construction of one explicit martingale coupling: to prove a comparison, build the coupling, and to use it, read <span class="math inline">\(X\)</span> as a conditional average of <span class="math inline">\(Y\)</span>. The theorem is not constructive, it says that a coupling exists and does not build it, so the coupling still has to be found. Strassen was in the news again in May 2025, when AlphaEvolve improved his matrix multiplication algorithm of 1969 for <span class="math inline">\(4 \times 4\)</span> complex matrices. His theorem of 1965 is at least as fascinating.</p>
+<p>The order was hidden in Hoeffding’s argument all along, and there the coupling can be built by hand: Hoeffding’s chord. Let <span class="math inline">\(X \in [-1, 1]\)</span> be centred. Given <span class="math inline">\(X\)</span>, draw a coin <span class="math inline">\(\varepsilon\)</span> with values <span class="math inline">\(\pm 1\)</span> and bias</p>
+<p><span class="math display">\[
+\mathbb{P}(\varepsilon = 1 \mid X) = \frac{1 + X}{2} \qquad\Longrightarrow\qquad \mathbb{E}[\varepsilon \mid X] = X,
+\]</span></p>
+<p>so that <span class="math inline">\(\varepsilon\)</span> is a fair coin, since <span class="math inline">\(\mathbb{E}X = 0\)</span>. Jensen’s inequality <a href="#eq-jensen" class="quarto-xref">Equation&nbsp;2</a> is then the statement that <span class="math inline">\(f(X)\)</span> lies below its chord,</p>
+<p><span class="math display">\[
+f(X) \;\le\; \frac{1 - X}{2}\, f(-1) + \frac{1 + X}{2}\, f(1) \qquad\Longrightarrow\qquad \mathbb{E} f(X) \;\le\; \frac{f(-1) + f(1)}{2} = \mathbb{E} f(\varepsilon),
+\]</span></p>
+<p>that is, <span class="math inline">\(X \preceq_{\mathrm{cx}} \varepsilon\)</span>. With <span class="math inline">\(f = e^{\lambda x}\)</span> this is Hoeffding’s lemma <span class="citation" data-cites="hoeffding1963">(<a href="#ref-hoeffding1963" role="doc-biblioref">Hoeffding 1963</a>)</span>:</p>
+<p><span class="math display">\[
+\mathbb{E}e^{\lambda X} \;\le\; \mathbb{E}e^{\lambda \varepsilon} \;=\; \cosh\lambda \;\le\; e^{\lambda^2/2}.
+\]</span></p>
+<p>Bernstein’s inequality improves on Hoeffding’s when the variance is small compared with the range, and Hoeffding’s coupling sparked our interest in what plays the part of the coin under Bernstein’s moment condition <span class="citation" data-cites="khribch2026bernstein">(<a href="#ref-khribch2026bernstein" role="doc-biblioref">Khribch and Chérief-Abdellatif 2026b</a>)</span>, and then under an arbitrary tail bound <span class="citation" data-cites="khribch2026envelope">(<a href="#ref-khribch2026envelope" role="doc-biblioref">Khribch and Chérief-Abdellatif 2026a</a>)</span>. As we will see, convex order makes the question precise. Hoeffding’s coin needs a bounded variable; a sub-Gaussian one need not be bounded, and then the coin has to be looked for inside a Gaussian.</p>
+</section>
+<section id="a-coin-inside-the-gaussian" class="level2">
+<h2 class="anchored" data-anchor-id="a-coin-inside-the-gaussian">A coin inside the Gaussian</h2>
+<p>Let <span class="math inline">\(\varepsilon\)</span> be a fair coin and <span class="math inline">\(g\)</span> a standard Gaussian variable, both centred with variance one. Two comparisons point in opposite directions:</p>
+<p><span class="math display">\[
+\mathbb{P}(|\varepsilon| &gt; 1) = 0 &lt; \mathbb{P}(|g| &gt; 1) \approx 0.317, \qquad\qquad \mathbb{E}|\varepsilon| = 1 &gt; \mathbb{E}|g| = \sqrt{2/\pi} \approx 0.798.
+\]</span></p>
+<p>The test <span class="math inline">\(|x|\)</span> shows that <span class="math inline">\(\varepsilon \preceq_{\mathrm{cx}} g\)</span> is false, yet a multiple of <span class="math inline">\(g\)</span> may dominate the coin, and by Theorem 1 this means a martingale coupling inside the Gaussian.</p>
+<p>It is there. Take <span class="math inline">\(\varepsilon = \operatorname{sign} g\)</span>, so that <span class="math inline">\(g = \varepsilon\,|g|\)</span>. The symmetry <span class="math inline">\(g \mapsto -g\)</span> preserves the law of <span class="math inline">\(g\)</span>, flips <span class="math inline">\(\varepsilon\)</span> and leaves <span class="math inline">\(|g|\)</span> unchanged. Hence the sign and the size are independent. Letting <span class="math inline">\(s \to \infty\)</span> shows that each sign has probability <span class="math inline">\(1/2\)</span>, so the display is the factorisation of the joint law:</p>
+<p><span class="math display">\[
+\mathbb{P}(\varepsilon = 1,\ |g| \le s) \;=\; \mathbb{P}(\varepsilon = -1,\ |g| \le s) \;=\; \tfrac12\,\mathbb{P}(|g| \le s) \qquad\text{for every } s \ge 0.
+\]</span></p>
+<p>Averaging out the size leaves the sign,</p>
+<p><span id="eq-coin"><span class="math display">\[
+\mathbb{E}\Big[\sqrt{\tfrac{\pi}{2}}\,g \,\Big|\, \varepsilon\Big] \;=\; \varepsilon\,\sqrt{\tfrac{\pi}{2}}\,\mathbb{E}|g| \;=\; \varepsilon,
+\tag{3}\]</span></span></p>
+<p>and by <a href="#eq-jensen" class="quarto-xref">Equation&nbsp;2</a> the coin is a conditional average of the Gaussian rescaled by <span class="math inline">\(\sqrt{\pi/2} \approx 1.2533\)</span>:</p>
+<p><span id="eq-coinorder"><span class="math display">\[
+\varepsilon \;\preceq_{\mathrm{cx}}\; \sqrt{\tfrac{\pi}{2}}\; g.
+\tag{4}\]</span></span></p>
+<p><span style="color: #1a5276;"><em>Sign and size.</em></span> I did not see why the sign of a Gaussian carries no information about its size, and I first read “a coin inside a Gaussian” as a coin beside it. The coin is a function of <span class="math inline">\(g\)</span>, its sign, and what is independent of it is the size <span class="math inline">\(|g|\)</span>.</p>
+<div id="fig-coupling" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A bell curve split at zero." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-coupling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/fig1_coupling.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:62.0%" alt="A bell curve split at zero.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-coupling-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The coin inside the bell curve. The law of <span class="math inline">\(\sqrt{\pi/2}\,g\)</span> splits at <span class="math inline">\(0\)</span> into two halves of probability <span class="math inline">\(1/2\)</span>. Averaging each half leaves its sign.
+</figcaption>
+</figure>
+</div>
+<div id="fig-anim" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Points move to plus or minus one." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-anim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/anim_coupling.gif" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:62.0%" alt="Points move to plus or minus one.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-anim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Each point of the law of <span class="math inline">\(\sqrt{\pi/2}\,g\)</span> moves to its sign. The average of the points on each side of <span class="math inline">\(0\)</span> stays at <span class="math inline">\(\pm 1\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>The factor cannot be lowered, since the single test <span class="math inline">\(|x|\)</span> already forces it:</p>
+<p><span id="eq-sharp"><span class="math display">\[
+\mathbb{E}|\varepsilon| = 1 = \mathbb{E}\Big|\sqrt{\tfrac{\pi}{2}}\,g\Big|, \qquad\qquad \mathbb{E}|c\,g| = c\sqrt{\tfrac{2}{\pi}} &lt; 1 \quad\text{for } c &lt; \sqrt{\tfrac{\pi}{2}}.
+\tag{5}\]</span></span></p>
+<p>On the line, convex order is read from the stop-loss curves <span class="citation" data-cites="shakedshanthikumar2007">(<a href="#ref-shakedshanthikumar2007" role="doc-biblioref">Shaked and Shanthikumar 2007</a>)</span>. With <span class="math inline">\((x)_+ = \max(x, 0)\)</span>,</p>
+<p><span id="eq-stoploss"><span class="math display">\[
+X \preceq_{\mathrm{cx}} Y \quad\Longleftrightarrow\quad \mathbb{E}X = \mathbb{E}Y \quad\text{and}\quad \mathbb{E}(X - t)_+ \le \mathbb{E}(Y - t)_+ \quad\text{for every } t \in \mathbb{R}.
+\tag{6}\]</span></span></p>
+<p>Every convex function on the line is an affine function plus a mixture of the hinges <span class="math inline">\(x \mapsto (x - t)_+\)</span> for <span class="math inline">\(t &gt; 0\)</span> and of the reflected hinges <span class="math inline">\(x \mapsto (t - x)_+\)</span> for <span class="math inline">\(t \le 0\)</span>. For two variables with the same mean, the reflected hinge is decided by the same stop-loss function <span class="math inline">\(S_X(t) = \mathbb{E}(X - t)_+\)</span>, since <span class="math inline">\(\mathbb{E}(t - X)_+ = S_X(t) + t - \mathbb{E}X\)</span>, and this is why the stop-loss curves decide. <a href="#fig-stoploss" class="quarto-xref">Figure&nbsp;3</a> shows them for the coin and for <span class="math inline">\(g\)</span> and <span class="math inline">\(\sqrt{\pi/2}\,g\)</span>. At <span class="math inline">\(t = 0\)</span> their values are</p>
+<p><span class="math display">\[
+\mathbb{E}(\varepsilon)_+ \;=\; \tfrac12 \;=\; \mathbb{E}\Big(\sqrt{\tfrac{\pi}{2}}\,g\Big)_+, \qquad\qquad \mathbb{E}(g)_+ \;=\; \tfrac{1}{\sqrt{2\pi}} \;\approx\; 0.399 \;&lt;\; \tfrac12.
+\]</span></p>
+<p>The curve of <span class="math inline">\(\sqrt{\pi/2}\,g\)</span> stays above that of the coin and meets it at <span class="math inline">\(t = 0\)</span>, which is the sharpness <a href="#eq-sharp" class="quarto-xref">Equation&nbsp;5</a>, since <span class="math inline">\(\mathbb{E}|X| = 2\,\mathbb{E}X_+\)</span> for a centred <span class="math inline">\(X\)</span>. The curve of <span class="math inline">\(g\)</span> falls below it there, and this is why a rescaling is needed.</p>
+<div id="fig-stoploss" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Stop-loss curves and their differences." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stoploss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/fig2_stoploss.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:62.0%" alt="Stop-loss curves and their differences.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stoploss-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The stop-loss curves of the coin, of <span class="math inline">\(g\)</span> (dashed) and of <span class="math inline">\(\sqrt{\pi/2}\,g\)</span>. The last stays above the coin’s curve and meets it at <span class="math inline">\(t = 0\)</span>.
+</figcaption>
+</figure>
+</div>
+<p>The same coupling works coefficient by coefficient. For <span class="math inline">\(x_1, \dots, x_N \in \mathbb{R}^d\)</span>, independent standard Gaussians <span class="math inline">\(g_i\)</span> and signs <span class="math inline">\(\varepsilon_i = \operatorname{sign} g_i\)</span>, the sizes <span class="math inline">\(|g_i|\)</span> are independent of the signs, so</p>
+<p><span class="math display">\[
+\mathbb{E}\Big[\sqrt{\tfrac{\pi}{2}}\sum_i g_i x_i \,\Big|\, \varepsilon_1, \dots, \varepsilon_N\Big] = \sum_i \varepsilon_i x_i \qquad\Longrightarrow\qquad \sum_i \varepsilon_i x_i \;\preceq_{\mathrm{cx}}\; \sqrt{\tfrac{\pi}{2}} \sum_i g_i x_i.
+\]</span></p>
+<p>Rademacher series are dominated by Gaussian series, for every convex function. Symmetrization turns independent sums into Rademacher sums <span class="citation" data-cites="ledouxtalagrand1991">(<a href="#ref-ledouxtalagrand1991" role="doc-biblioref">Ledoux and Talagrand 1991</a>)</span>. Let <span class="math inline">\(\|\cdot\|\)</span> be a norm on <span class="math inline">\(\mathbb{R}^d\)</span>, let <span class="math inline">\(X_1, \dots, X_N\)</span> be independent, integrable and centred, let <span class="math inline">\((X_i')_{i \le N}\)</span> be an independent copy of <span class="math inline">\((X_i)_{i \le N}\)</span>, let the signs <span class="math inline">\(\varepsilon_i\)</span> and the Gaussians <span class="math inline">\(g_i\)</span> be independent of everything else, and let <span class="math inline">\(F : \mathbb{R}_+ \to \mathbb{R}\)</span> be convex and nondecreasing. Since <span class="math inline">\(F \ge F(0)\)</span>, all the expectations lie in <span class="math inline">\([F(0), +\infty]\)</span> and nothing more needs to be integrable:</p>
+<p><span id="eq-symm"><span class="math display">\[
+\begin{array}{rcll}
+\mathbb{E} F\Big(\big\|\sum_i X_i\big\|\Big) &amp; \le &amp; \mathbb{E} F\Big(\big\|\sum_i \varepsilon_i (X_i - X_i')\big\|\Big) &amp; \text{coupling, symmetric differences} \\[4pt]
+&amp; \le &amp; \mathbb{E} F\Big(2\big\|\sum_i \varepsilon_i X_i\big\|\Big) &amp; \text{triangle inequality, } F \text{ nondecreasing and convex} \\[4pt]
+&amp; \le &amp; \mathbb{E} F\Big(\sqrt{2\pi}\,\big\|\sum_i g_i X_i\big\|\Big) &amp; \text{the coin, given } (X_i)
+\end{array}
+\tag{7}\]</span></span></p>
+<p>Each step has one idea.</p>
+<p><strong>The coupling.</strong> The family <span class="math inline">\((X_i')\)</span> is independent of <span class="math inline">\((X_i)\)</span> and centred, so <span class="math inline">\(\mathbb{E}[X_i' \mid (X_j)_{j \le N}] = 0\)</span> and</p>
+<p><span class="math display">\[
+\mathbb{E}\Big[\sum_i (X_i - X_i') \,\Big|\, (X_i)\Big] \;=\; \sum_i X_i \qquad\Longrightarrow\qquad \sum_i X_i \;\preceq_{\mathrm{cx}}\; \sum_i (X_i - X_i'),
+\]</span></p>
+<p>a martingale coupling, so Jensen’s inequality <a href="#eq-jensen" class="quarto-xref">Equation&nbsp;2</a> applies to the convex function <span class="math inline">\(x \mapsto F(\|x\|)\)</span>. The differences <span class="math inline">\(X_i - X_i'\)</span> are independent and symmetric, so independent signs <span class="math inline">\(\varepsilon_i\)</span> do not change the law of the family, hence of the sum:</p>
+<p><span class="math display">\[
+\sum_i (X_i - X_i') \;\overset{\mathrm{d}}{=}\; \sum_i \varepsilon_i (X_i - X_i').
+\]</span></p>
+<p><strong>The triangle inequality.</strong> Since <span class="math inline">\(F\)</span> is nondecreasing and convex,</p>
+<p><span class="math display">\[
+F\Big(\big\|\textstyle\sum_i \varepsilon_i (X_i - X_i')\big\|\Big) \;\le\; F(a + b) \;\le\; \tfrac12 F(2a) + \tfrac12 F(2b), \qquad a = \big\|\textstyle\sum_i \varepsilon_i X_i\big\|, \quad b = \big\|\textstyle\sum_i \varepsilon_i X_i'\big\|,
+\]</span></p>
+<p>and <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> have the same law, which gives the second line of <a href="#eq-symm" class="quarto-xref">Equation&nbsp;7</a>.</p>
+<p><strong>The coin inside the Gaussian.</strong> Condition on <span class="math inline">\((X_i)\)</span>. The coefficients <span class="math inline">\(x_i = X_i\)</span> are then fixed vectors, and the signs and the Gaussians are independent of them. The comparison of the coin with the Gaussian holds for every convex function, in particular for <span class="math inline">\(y \mapsto F(2\|y\|)\)</span>:</p>
+<p><span class="math display">\[
+\mathbb{E}\,F\Big(2\big\|\textstyle\sum_i \varepsilon_i x_i\big\|\Big) \;\le\; \mathbb{E}\,F\Big(2\sqrt{\tfrac{\pi}{2}}\,\big\|\textstyle\sum_i g_i x_i\big\|\Big) \;=\; \mathbb{E}\,F\Big(\sqrt{2\pi}\,\big\|\textstyle\sum_i g_i x_i\big\|\Big).
+\]</span></p>
+<p>This is where the convex order is needed. A bound on moments, or on one norm, would not carry through the composition with <span class="math inline">\(F\)</span> and the conditioning on random coefficients, while an order against every convex function does. Integrating over <span class="math inline">\((X_i)\)</span> gives the third line of <a href="#eq-symm" class="quarto-xref">Equation&nbsp;7</a>.</p>
+<p>Independent centred sums are thus dominated by Gaussian sums at the price <span class="math inline">\(\sqrt{2\pi} \approx 2.51\)</span>, for every statistic <span class="math inline">\(F(\|\cdot\|)\)</span> with <span class="math inline">\(F\)</span> convex and nondecreasing, and independence is used throughout. The way back costs more: since <span class="math inline">\(g_i = \varepsilon_i |g_i|\)</span> with the signs independent of the sizes, the contraction principle, applied given <span class="math inline">\((|g_i|)\)</span>, gives</p>
+<p><span class="math display">\[
+\mathbb{E}\Big\|\sum_{i \le N} g_i x_i\Big\| \;\le\; \mathbb{E}\max_{i \le N}|g_i| \cdot \mathbb{E}\Big\|\sum_{i \le N} \varepsilon_i x_i\Big\| \;\le\; K\sqrt{\log(N+1)}\;\mathbb{E}\Big\|\sum_{i \le N} \varepsilon_i x_i\Big\|,
+\]</span></p>
+<p>and the logarithm is real: for the canonical basis of <span class="math inline">\(\ell_\infty^N\)</span> the Rademacher side equals <span class="math inline">\(1\)</span> and the Gaussian side is of order <span class="math inline">\(\sqrt{\log N}\)</span>.</p>
+<p>Suppose now that the coordinates of <span class="math inline">\(X\)</span> depend on each other in an arbitrary way and that only its projections are controlled:</p>
+<p><span id="eq-subg"><span class="math display">\[
+\mathbb{E}\exp\langle \theta, X\rangle \;\le\; \mathbb{E}\exp\langle \theta, G\rangle \;=\; \exp\big(|\theta|^2/2\big) \qquad\text{for all } \theta \in \mathbb{R}^d,
+\tag{8}\]</span></span></p>
+<p>with <span class="math inline">\(G\)</span> a standard Gaussian vector. The coordinatewise coin is no longer available. Talagrand’s question is whether such an <span class="math inline">\(X\)</span> has suprema no larger than those of a Gaussian vector, and van Handel’s theorem asks the same, up to a universal constant, for arbitrary convex functions.</p>
+</section>
+<section id="talagrands-suprema" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="talagrands-suprema">Talagrand’s suprema</h2>
+<p>A vector satisfying <a href="#eq-subg" class="quarto-xref">Equation&nbsp;8</a> is called <em>sub-Gaussian</em> <span class="citation" data-cites="songtalagrand2026">(<a href="#ref-songtalagrand2026" role="doc-biblioref">Song and Talagrand 2026</a>)</span>. This forces <span class="math inline">\(\mathbb{E}X = 0\)</span>. It holds for independent fair coins and, by Hoeffding’s chord, for every vector in <span class="math inline">\([-1,1]^d\)</span> with independent centred coordinates. Van Handel <span class="citation" data-cites="vanhandel2025">(<a href="#ref-vanhandel2025" role="doc-biblioref">2025</a>)</span> works with centred vectors and the tail form</p>
+<p><span class="math display">\[
+\mathbb{P}\big(|\langle v, X\rangle| &gt; x\big) \;\le\; 2e^{-x^2/2} \qquad\text{for all } x \ge 0 \text{ and unit vectors } v;
+\]</span></p>
+<p>condition <a href="#eq-subg" class="quarto-xref">Equation&nbsp;8</a> implies it by Chernoff’s bound, and for centred vectors the two forms are equivalent up to universal constants.</p>
+<p>Talagrand’s question concerns suprema. For a bounded set <span class="math inline">\(T \subset \mathbb{R}^d\)</span> the family <span class="math inline">\(X_t = \langle t, X\rangle\)</span>, <span class="math inline">\(t \in T\)</span>, is a random process, and</p>
+<p><span class="math display">\[
+\sup_{t \in T} X_t \;=\; \|X\|_T, \qquad\qquad \|x\|_T := \sup_{t \in T}\langle t, x\rangle.
+\]</span></p>
+<p>Recall that a seminorm on <span class="math inline">\(\mathbb{R}^d\)</span> is a function <span class="math inline">\(\|\cdot\| : \mathbb{R}^d \to \mathbb{R}_+\)</span> with</p>
+<p><span class="math display">\[
+\|\lambda x\| \;=\; |\lambda|\,\|x\|, \qquad\qquad \|x + y\| \;\le\; \|x\| + \|y\|,
+\]</span></p>
+<p>that is, a norm that may vanish at nonzero points. The function <span class="math inline">\(\|\cdot\|_T\)</span> is convex and positively homogeneous, and a seminorm when <span class="math inline">\(T = -T\)</span>. Every seminorm is of this form, by supporting hyperplanes. Four examples:</p>
+<p><span class="math display">\[
+\begin{array}{rclcrcl}
+T &amp;=&amp; \{\pm e_i\} &amp;:&amp; \|x\|_T &amp;=&amp; \max_i |x_i| \\[2pt]
+T &amp;=&amp; S^{d-1} &amp;:&amp; \|x\|_T &amp;=&amp; |x| \\[2pt]
+T &amp;=&amp; \{\pm 1\}^d &amp;:&amp; \|x\|_T &amp;=&amp; \|x\|_1 \\[2pt]
+T &amp;=&amp; \{u v^\top : |u| = |v| = 1\} &amp;:&amp; \|x\|_T &amp;=&amp; \|x\|_{\mathrm{op}} \quad\text{(matrices)}
+\end{array}
+\]</span></p>
+<div id="fig-dictionary" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="Four index sets and the unit balls of their seminorms." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-dictionary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig5_dictionary.png" class="img-fluid quarto-figure quarto-figure-center figure-img column-page" alt="Four index sets and the unit balls of their seminorms.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dictionary-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Four sets <span class="math inline">\(T\)</span> in the plane (top) and the unit balls of the seminorms <span class="math inline">\(\|x\|_T = \max_{t \in T}\langle t, x\rangle\)</span> (bottom).
+</figcaption>
+</figure>
+</div>
+<p>The question is how large <span class="math inline">\(\mathbb{E}\|X\|_T\)</span> can be for a sub-Gaussian <span class="math inline">\(X\)</span>, whatever the dependence among its coordinates.</p>
+<p>A union bound gives a first answer. If <span class="math inline">\(T\)</span> has <span class="math inline">\(N \ge 2\)</span> points of length at most <span class="math inline">\(1\)</span>, then for every <span class="math inline">\(\lambda &gt; 0\)</span></p>
+<p><span class="math display">\[
+e^{\lambda\,\mathbb{E}\max_{t}\langle t, X\rangle} \;\le\; \mathbb{E}\,e^{\lambda \max_{t}\langle t, X\rangle} \;\le\; \sum_{t \in T} \mathbb{E}\,e^{\langle \lambda t, X\rangle} \;\le\; N e^{\lambda^2/2}.
+\]</span></p>
+<p>Hence</p>
+<p><span class="math display">\[
+\mathbb{E}\max_t \langle t, X\rangle \;\le\; \frac{\log N}{\lambda} + \frac{\lambda}{2} \;=\; \sqrt{2\log N} \qquad\text{for } \lambda = \sqrt{2\log N}.
+\]</span></p>
+<p>This is asymptotically sharp for a Gaussian vector and <span class="math inline">\(T = \{e_1, \dots, e_N\}\)</span>, since the maximum of <span class="math inline">\(N\)</span> standard Gaussians is of order <span class="math inline">\(\sqrt{2\log N}\)</span>, but it counts points and ignores their geometry. A supremum over infinitely many directions can still be finite. Take points that shrink with their index,</p>
+<p><span class="math display">\[
+T \;=\; \big\{\, t_i = e_i/\sqrt{\log(i+1)} \;:\; i \ge 1 \,\big\} \subset \ell_2,
+\]</span></p>
+<p>or, for <span class="math inline">\(X\)</span> in <span class="math inline">\(\mathbb{R}^d\)</span>, its first <span class="math inline">\(d\)</span> points, with bounds that do not depend on <span class="math inline">\(d\)</span>. The union bound over <span class="math inline">\(d\)</span> points would cost of order <span class="math inline">\(\sqrt{\log d}\)</span>, but the later points are short, and a short point deserves a smaller share of the failure probability than a long one. Give the index <span class="math inline">\(i\)</span> the share <span class="math inline">\((i+1)^{-x^2/2}\)</span> at the level <span class="math inline">\(x\)</span>. This is what the Chernoff bound gives for the sub-Gaussian variable <span class="math inline">\(X_i = \langle e_i, X\rangle\)</span> at the level <span class="math inline">\(x\sqrt{\log(i+1)}\)</span>:</p>
+<p><span class="math display">\[
+\mathbb{P}\Big(\frac{X_i}{\sqrt{\log(i+1)}} &gt; x\Big) \;\le\; \exp\Big(-\frac{x^2}{2}\log(i+1)\Big) \;=\; (i+1)^{-x^2/2}.
+\]</span></p>
+<p>Summing the shares over all indices is the union bound. For <span class="math inline">\(x \ge 2\)</span> the series converges, because the exponent <span class="math inline">\(x^2/2\)</span> is at least <span class="math inline">\(2\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{P}\Big(\sup_{i} \frac{X_i}{\sqrt{\log(i+1)}} &gt; x\Big) &amp;\le \sum_{i \ge 1} (i+1)^{-x^2/2} \\
+&amp;\le 2^{-x^2/2} + \int_2^\infty u^{-x^2/2}\,du \;\le\; 2^{-x^2/2} + 2^{1 - x^2/2} \;\le\; 2^{2-x^2/2}.
+\end{aligned}
+\]</span></p>
+<p>The right side does not depend on <span class="math inline">\(d\)</span>, and integrating the tail gives</p>
+<p><span class="math display">\[
+\mathbb{E}\sup_{i} \frac{X_i}{\sqrt{\log(i+1)}} \;\le\; 2 + \int_2^\infty 2^{2-x^2/2}\,dx \;&lt;\; \infty.
+\]</span></p>
+<p>Dudley’s entropy bound controls the supremum by the sizes of coverings of <span class="math inline">\(T\)</span> <span class="citation" data-cites="vershynin2018">(<a href="#ref-vershynin2018" role="doc-biblioref">Vershynin 2018</a>)</span>:</p>
+<p><span class="math display">\[
+\mathbb{E}\sup_{t \in T}\langle t, X\rangle \;\le\; L\int_0^\infty \sqrt{\log N(T,u)}\,du,
+\]</span></p>
+<p>where <span class="math inline">\(L\)</span> is a universal constant (in this section <span class="math inline">\(L\)</span> denotes such a constant, whose value may change from line to line) and <span class="math inline">\(N(T,u)\)</span> is the smallest number of Euclidean balls of radius <span class="math inline">\(u\)</span> that cover <span class="math inline">\(T\)</span>. For our <span class="math inline">\(T\)</span> the points with <span class="math inline">\(|t_i| \le u\)</span> all lie in the ball of radius <span class="math inline">\(u\)</span> around <span class="math inline">\(0\)</span>, and two points with <span class="math inline">\(|t_i| &gt; 2u\)</span> never share a ball of radius <span class="math inline">\(u\)</span>, so</p>
+<p><span class="math display">\[
+\log N(T,u) \;\text{ is of order }\; \frac{1}{u^2}, \qquad\qquad \int_0 \sqrt{\log N(T,u)}\,du \;\text{ is of order }\; \int_0 \frac{du}{u} \;=\; \infty.
+\]</span></p>
+<p>The entropy bound is infinite for the whole set, and it grows without bound with <span class="math inline">\(d\)</span> for the first <span class="math inline">\(d\)</span> points, although the supremum stays bounded. The shares explain what the entropy misses. For any probability measure <span class="math inline">\(\mu\)</span> on <span class="math inline">\(T\)</span>, a union bound that gives each <span class="math inline">\(t\)</span> the share <span class="math inline">\(\mu\{t\}\)</span> shows that, with probability at least <span class="math inline">\(1-\delta\)</span>, simultaneously for all <span class="math inline">\(t\)</span>,</p>
+<p><span class="math display">\[
+X_t \;\le\; |t|\sqrt{2\log\frac{1}{\mu\{t\}}} \;+\; |t|\sqrt{2\log\frac1\delta}.
+\]</span></p>
+<p>For <span class="math inline">\(\mu\{t_i\}\)</span> proportional to <span class="math inline">\((i+1)^{-2}\)</span> the first term is at most <span class="math inline">\(2\)</span>, since <span class="math inline">\(|t_i|\sqrt{\log(i+1)} = 1\)</span>, which is a second way to see that the supremum is finite. This measure works at the single scale <span class="math inline">\(|t_i|\)</span> and not at every scale: for the balls <span class="math inline">\(B(t_i,u)\)</span> with <span class="math inline">\(|t_i| &lt; u &lt; 1\)</span> it gives <span class="math inline">\(\sqrt{\log 1/\mu(B)}\)</span> of order <span class="math inline">\(1/u\)</span>, and the integral below grows like <span class="math inline">\(\log\log i\)</span>, the divergence of Dudley’s integral. A measure that works at every scale is <span class="math inline">\(\mu\{t_i\}\)</span> proportional to <span class="math inline">\(1/\big((i+1)\log^2(i+1)\big)\)</span>. Two definitions turn this idea into a theory.</p>
+<p><strong>Majorizing measures.</strong> Write <span class="math inline">\(B(t,u)\)</span> for the Euclidean ball of radius <span class="math inline">\(u\)</span> around <span class="math inline">\(t\)</span>. For a probability measure <span class="math inline">\(\mu\)</span> on <span class="math inline">\(T\)</span>, the multiscale version of the first term above charges each scale <span class="math inline">\(u\)</span> with the share of the ball <span class="math inline">\(B(t,u)\)</span>:</p>
+<p><span class="math display">\[
+I_\mu(t) \;=\; \int_0^\infty \sqrt{\log\frac{1}{\mu\big(B(t,u)\big)}}\;du.
+\]</span></p>
+<p>Fernique proved that <span class="math inline">\(\mathbb{E}\sup_{t \in T}\langle t, G\rangle \le L \sup_{t \in T} I_\mu(t)\)</span> for the standard Gaussian vector <span class="math inline">\(G\)</span> and every probability measure <span class="math inline">\(\mu\)</span> on <span class="math inline">\(T\)</span> with countable support, which is why <span class="math inline">\(\mu\)</span> is called a <em>majorizing measure</em> <span class="citation" data-cites="fernique1975 talagrand2021">(<a href="#ref-fernique1975" role="doc-biblioref">Fernique 1975</a>; <a href="#ref-talagrand2021" role="doc-biblioref">Talagrand 2021, vol. 60, sec. 3.1</a>)</span>.</p>
+<p><strong>Admissible partitions.</strong> An <em>admissible sequence</em> is an increasing sequence <span class="math inline">\((A_n)_{n \ge 0}\)</span> of partitions of <span class="math inline">\(T\)</span> with <span class="math inline">\(|A_0| = 1\)</span> and <span class="math inline">\(|A_n| \le 2^{2^n}\)</span>, where increasing means that every piece of <span class="math inline">\(A_{n+1}\)</span> lies in a piece of <span class="math inline">\(A_n\)</span>. Let <span class="math inline">\(A_n(t)\)</span> be the piece of <span class="math inline">\(A_n\)</span> that contains <span class="math inline">\(t\)</span>, and let <span class="math inline">\(\operatorname{diam} A\)</span> be its diameter. The functional of Talagrand <span class="citation" data-cites="talagrand2021">(<a href="#ref-talagrand2021" role="doc-biblioref">Talagrand 2021</a>, Definitions 2.7.1 and 2.7.3)</span> is</p>
+<p><span id="eq-gamma2"><span class="math display">\[
+\gamma_2(T) \;=\; \inf_{(A_n)}\ \sup_{t \in T}\ \sum_{n \ge 0} 2^{n/2}\operatorname{diam} A_n(t), \qquad\qquad |A_n| \le 2^{2^n}.
+\tag{9}\]</span></span></p>
+<p>The double exponential doubles the logarithm of the number of pieces at each scale, and the weight <span class="math inline">\(2^{n/2}\)</span> is what a union bound over these pieces costs.</p>
+<p>For the points <span class="math inline">\(t_i\)</span> above, the partitions can be written down. Call <em>shell</em> <span class="math inline">\(k \ge -1\)</span> the set of <span class="math inline">\(t_i\)</span> with <span class="math inline">\(2^k \le \log(i+1) &lt; 2^{k+1}\)</span>. Its diameter is at most <span class="math inline">\(\sqrt2\,2^{-k/2}\)</span>, because <span class="math inline">\(|t_i - t_j|^2 = |t_i|^2 + |t_j|^2\)</span>. Put <span class="math inline">\(A_0 = A_1 = A_2 = \{T\}\)</span> and, for <span class="math inline">\(n \ge 3\)</span>, let <span class="math inline">\(A_n\)</span> consist of the singletons <span class="math inline">\(\{t_i\}\)</span> for the points of the shells <span class="math inline">\(k \le n-3\)</span>, at most <span class="math inline">\(e^{2^{n-2}} \le 2^{0.37\cdot 2^n}\)</span> of them, one piece for each shell <span class="math inline">\(n-2 \le k &lt; 2^n\)</span>, and one piece for the union of the shells <span class="math inline">\(k \ge 2^n\)</span>. These are at most <span class="math inline">\(2^{0.37\cdot 2^n} + 2^n + 1 \le 2^{2^n}\)</span> pieces, and each <span class="math inline">\(A_{n+1}\)</span> refines <span class="math inline">\(A_n\)</span>. For <span class="math inline">\(n \le 2\)</span> we have <span class="math inline">\(A_n(t) = T\)</span> and <span class="math inline">\(2^{n/2}\operatorname{diam}A_n(t) \le 2\operatorname{diam}T\)</span>. For <span class="math inline">\(n \ge 3\)</span> and <span class="math inline">\(t\)</span> in the shell <span class="math inline">\(k\)</span>,</p>
+<p><span class="math display">\[
+2^{n/2}\operatorname{diam}A_n(t) \;\le\; \begin{cases} 0 &amp; n \ge k+3, \\ \sqrt2\,2^{(n-k)/2} &amp; \log_2 k &lt; n \le k+2, \\ \sqrt2\,2^{n/2 - 2^{n-1}} &amp; n \le \log_2 k. \end{cases}
+\]</span></p>
+<p>The three levels <span class="math inline">\(n \le 2\)</span> contribute at most <span class="math inline">\((1 + \sqrt2 + 2)\operatorname{diam}T\)</span> in total, the second case is a geometric series in <span class="math inline">\(n\)</span>, and the third a convergent one. Hence <span class="math inline">\(\gamma_2(T) \le L\)</span> for a universal <span class="math inline">\(L\)</span>, uniformly in <span class="math inline">\(d\)</span>: the shells are the shares of the union bound, made into partitions.</p>
+<p><strong>Basic properties of Gaussian processes.</strong> Four properties of <span class="math inline">\(X_t = \langle t, G\rangle\)</span> are used, and the first is all that chaining needs.</p>
+<p><em>Increments.</em> <span class="math inline">\(X_s - X_t = \langle s - t, G\rangle\)</span> is a centred Gaussian variable of variance <span class="math inline">\(|s-t|^2\)</span>, so by the Chernoff bound</p>
+<p><span id="eq-incr"><span class="math display">\[
+\mathbb{P}\big(|X_s - X_t| \ge u\,|s-t|\big) \;\le\; 2e^{-u^2/2} \qquad (s \ne t).
+\tag{10}\]</span></span></p>
+<p>Every sub-Gaussian <span class="math inline">\(X\)</span> satisfies the same bound: <a href="#eq-subg" class="quarto-xref">Equation&nbsp;8</a> with <span class="math inline">\(\theta = \lambda(s-t)/|s-t|\)</span> gives <span class="math inline">\(\mathbb{P}(\langle s-t, X\rangle \ge u|s-t|) \le e^{-\lambda u + \lambda^2/2}\)</span>, which is <span class="math inline">\(e^{-u^2/2}\)</span> for <span class="math inline">\(\lambda = u\)</span>, and the same holds for <span class="math inline">\(-X\)</span>.</p>
+<p><em>Concentration.</em> The supremum <span class="math inline">\(Z = \sup_{t \in T}\langle t, G\rangle\)</span> is a Lipschitz function of <span class="math inline">\(G\)</span> with constant <span class="math inline">\(R = \sup_{t \in T}|t|\)</span>, since <span class="math inline">\(Z(g) - Z(h) \le \sup_t \langle t, g - h\rangle \le R\,|g - h|\)</span>, and the same holds with <span class="math inline">\(g\)</span> and <span class="math inline">\(h\)</span> swapped. Gaussian concentration for Lipschitz functions <span class="citation" data-cites="vershynin2018">(<a href="#ref-vershynin2018" role="doc-biblioref">Vershynin 2018</a>, Theorem 5.2.2)</span> gives, for a universal <span class="math inline">\(c &gt; 0\)</span>,</p>
+<p><span class="math display">\[
+\mathbb{P}\big(|Z - \mathbb{E}Z| \ge u\,R\big) \;\le\; 2e^{-c\,u^2},
+\]</span></p>
+<p>with <span class="math inline">\(c = 1/2\)</span> for finite <span class="math inline">\(T\)</span> <span class="citation" data-cites="talagrand2021">(<a href="#ref-talagrand2021" role="doc-biblioref">Talagrand 2021</a>, Lemma 2.10.6)</span>.</p>
+<p><em>Comparison.</em> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are centred Gaussian processes with <span class="math inline">\(\mathbb{E}(X_s - X_t)^2 \le \mathbb{E}(Y_s - Y_t)^2\)</span> for all <span class="math inline">\(s, t\)</span>, then <span class="math inline">\(\mathbb{E}\sup X \le \mathbb{E}\sup Y\)</span>. This is the Sudakov–Fernique inequality <span class="citation" data-cites="vershynin2018">(<a href="#ref-vershynin2018" role="doc-biblioref">Vershynin 2018</a>, Theorem 7.2.11)</span>.</p>
+<p><em>Minoration.</em> If <span class="math inline">\(t_1, \dots, t_M \in T\)</span> satisfy <span class="math inline">\(|t_i - t_j| \ge \varepsilon\)</span> for <span class="math inline">\(i \ne j\)</span>, then <span class="math inline">\(\mathbb{E}\sup_{t \in T}\langle t, G\rangle \ge c\,\varepsilon\sqrt{\log M}\)</span>. Indeed, compare <span class="math inline">\(X_{t_i}\)</span> with <span class="math inline">\(Y_i = (\varepsilon/\sqrt2)\,g_i\)</span> for independent standard Gaussians <span class="math inline">\(g_i\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}(Y_i - Y_j)^2 &amp;= \varepsilon^2 \;\le\; |t_i - t_j|^2 \;=\; \mathbb{E}(X_{t_i} - X_{t_j})^2 \qquad (i \ne j), \\
+\mathbb{E}\sup_{t \in T} X_t &amp;\;\ge\; \mathbb{E}\max_{i \le M} X_{t_i} \;\ge\; \mathbb{E}\max_{i \le M} Y_i \;=\; \frac{\varepsilon}{\sqrt2}\,\mathbb{E}\max_{i \le M} g_i \;\ge\; c\,\varepsilon\sqrt{\log M},
+\end{aligned}
+\]</span></p>
+<p>where the second inequality is the comparison and the last is the lower bound on the maximum of <span class="math inline">\(M\)</span> independent standard Gaussians <span class="citation" data-cites="vershynin2018">(<a href="#ref-vershynin2018" role="doc-biblioref">Vershynin 2018</a>, Exercise 2.5.11)</span>. A maximal <span class="math inline">\(\varepsilon\)</span>-separated subset of <span class="math inline">\(T\)</span> is an <span class="math inline">\(\varepsilon\)</span>-net, so <span class="math inline">\(M \ge N(T,\varepsilon)\)</span> is possible, and this is Sudakov’s minoration <span class="math inline">\(\mathbb{E}\sup_T X_t \ge c\,\varepsilon\sqrt{\log N(T,\varepsilon)}\)</span> <span class="citation" data-cites="vershynin2018">(<a href="#ref-vershynin2018" role="doc-biblioref">Vershynin 2018</a>, Theorem 7.4.1)</span>.</p>
+<p><strong>Chaining.</strong> Take <span class="math inline">\(T\)</span> finite and an admissible sequence with <span class="math inline">\(S = \sup_t \sum_{n \ge 0} 2^{n/2}\operatorname{diam}A_n(t) &lt; \infty\)</span>. Since <span class="math inline">\(|s - t| &gt; 0\)</span> for <span class="math inline">\(s \ne t\)</span>, the pieces <span class="math inline">\(A_n(t)\)</span> are singletons for large <span class="math inline">\(n\)</span>. Fix a point <span class="math inline">\(t_0\)</span> and a point in each piece of each partition, let <span class="math inline">\(\pi_n(t)\)</span> be the fixed point of <span class="math inline">\(A_n(t)\)</span>, with <span class="math inline">\(\pi_0(t) = t_0\)</span>. The process is a sum of increments over consecutive scales, and both points of an increment lie in the piece <span class="math inline">\(A_{n-1}(t)\)</span>:</p>
+<p><span class="math display">\[
+X_t - X_{t_0} \;=\; \sum_{n \ge 1}\big(X_{\pi_n(t)} - X_{\pi_{n-1}(t)}\big), \qquad\qquad |\pi_n(t) - \pi_{n-1}(t)| \;\le\; \operatorname{diam} A_{n-1}(t).
+\]</span></p>
+<p>At scale <span class="math inline">\(n\)</span> there are at most <span class="math inline">\(2^{2^n}\cdot 2^{2^{n-1}} \le 2^{2^{n+1}}\)</span> pairs <span class="math inline">\((\pi_n(t), \pi_{n-1}(t))\)</span>. Let <span class="math inline">\(\Omega(u)\)</span> be the event that, for some <span class="math inline">\(n \ge 1\)</span>, one of them has <span class="math inline">\(|X_s - X_t| &gt; u\,2^{n/2}|s-t|\)</span>. The increments bound <a href="#eq-incr" class="quarto-xref">Equation&nbsp;10</a> with <span class="math inline">\(u\)</span> replaced by <span class="math inline">\(u\,2^{n/2}\)</span>, and a union bound over the pairs, then over <span class="math inline">\(n\)</span>, give for <span class="math inline">\(u \ge 3\)</span></p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{P}\big(\Omega(u)\big) &amp;\le \sum_{n \ge 1} 2^{2^{n+1}}\cdot 2\,e^{-u^2 2^{n}/2} \;=\; 2\sum_{n \ge 1} \exp\big(-2^n (u^2/2 - 2\log 2)\big) \\
+&amp;\le 2\sum_{n \ge 1} e^{-2^n u^2/4} \;\le\; 4\,e^{-u^2/2}.
+\end{aligned}
+\]</span></p>
+<p>Outside <span class="math inline">\(\Omega(u)\)</span>, every increment is controlled by the diameter of its piece. With <span class="math inline">\(S = \sup_t \sum_{n \ge 0} 2^{n/2}\operatorname{diam}A_n(t)\)</span>,</p>
+<p><span class="math display">\[
+\sup_t |X_t - X_{t_0}| \;\le\; \sum_{n \ge 1} u\,2^{n/2}\operatorname{diam}A_{n-1}(t) \;\le\; \sqrt2\,u\,S,
+\]</span></p>
+<p>and integrating the tail over <span class="math inline">\(u\)</span>, with <span class="math inline">\(\mathbb{E}X_{t_0} = 0\)</span>, gives</p>
+<p><span class="math display">\[
+\mathbb{E}\sup_t X_t \;\le\; \sqrt2\,S\Big(3 + \int_3^\infty 4e^{-u^2/2}\,du\Big) \;\le\; 5\,S.
+\]</span></p>
+<p>Optimising over the partitions bounds <span class="math inline">\(\mathbb{E}\sup_t X_t\)</span> by <span class="math inline">\(5\,\gamma_2(T)\)</span>, for every sub-Gaussian vector <span class="math inline">\(X\)</span> and finite <span class="math inline">\(T\)</span>, and for bounded <span class="math inline">\(T\)</span> by monotone convergence along finite subsets, since restricting the partitions to a subset does not increase the sum. This is the generic chaining bound <span class="citation" data-cites="talagrand2021 vershynin2018">(<a href="#ref-talagrand2021" role="doc-biblioref">Talagrand 2021</a>, Theorem 2.7.2; <a href="#ref-vershynin2018" role="doc-biblioref">Vershynin 2018</a>, Theorem 8.5.3)</span>. Dudley’s inequality <span class="citation" data-cites="vershynin2018">(<a href="#ref-vershynin2018" role="doc-biblioref">Vershynin 2018</a>, Theorem 8.1.3)</span> is the coarser bound in which the supremum over <span class="math inline">\(t\)</span> sits inside the sum, <span class="math inline">\(\sum_n 2^{n/2}\sup_t \operatorname{diam}A_n(t)\)</span>, which is what a single net at each scale gives.</p>
+<p><strong>The lower half.</strong> For Gaussian processes the converse holds: chaining loses nothing. In terms of measures this is Fernique’s conjecture, since <span class="math inline">\(\gamma_2\)</span> controls a majorizing measure <span class="citation" data-cites="talagrand2021">(<a href="#ref-talagrand2021" role="doc-biblioref">Talagrand 2021</a>, Proposition 3.1.4)</span>. The proof has two steps <span class="citation" data-cites="talagrand2021">(<a href="#ref-talagrand2021" role="doc-biblioref">Talagrand 2021, vol. 60, sec. 2.8</a> to 2.10)</span>. The first is a growth condition for the functional <span class="math inline">\(F(H) = \mathbb{E}\sup_{t \in H}X_t\)</span>: for every <span class="math inline">\(n \ge 1\)</span> and <span class="math inline">\(a &gt; 0\)</span>, if <span class="math inline">\(H_1, \dots, H_q\)</span> with <span class="math inline">\(q = 2^{2^n}\)</span> lie in balls <span class="math inline">\(B(t_\ell, 2a/r)\)</span> whose centres satisfy <span class="math inline">\(a \le |t_\ell - t_{\ell'}| \le 2ar\)</span> for <span class="math inline">\(\ell \ne \ell'\)</span>, then</p>
+<p><span class="math display">\[
+F\Big(\bigcup_{\ell \le q} H_\ell\Big) \;\ge\; c\,a\,2^{n/2} + \min_{\ell \le q} F(H_\ell).
+\]</span></p>
+<p>For the Gaussian functional this holds with a large enough universal constant <span class="math inline">\(r\)</span> and a universal <span class="math inline">\(c\)</span> <span class="citation" data-cites="talagrand2021">(<a href="#ref-talagrand2021" role="doc-biblioref">Talagrand 2021</a>, Definition 2.8.3 and Proposition 2.10.8)</span>. Minoration gives the gain <span class="math inline">\(a\sqrt{\log q}\)</span>, of order <span class="math inline">\(a\,2^{n/2}\)</span>, from the separated centres, and concentration keeps the suprema of the pieces within half of this gain of their means <span class="citation" data-cites="talagrand2021">(<a href="#ref-talagrand2021" role="doc-biblioref">Talagrand 2021</a>, Proposition 2.10.8)</span>. The second step is Talagrand’s partitioning theorem, which builds admissible partitions from any functional with the growth condition, by splitting each piece of <span class="math inline">\(A_n\)</span> into at most <span class="math inline">\(2^{2^n}\)</span> pieces of <span class="math inline">\(A_{n+1}\)</span> recursively <span class="citation" data-cites="talagrand2021">(<a href="#ref-talagrand2021" role="doc-biblioref">Talagrand 2021</a>, Theorem 2.9.1)</span>: <span class="math inline">\(\gamma_2(T) \le L\,(F(T) + \operatorname{diam}T)\)</span>. Since <span class="math inline">\(\mathbb{E}\max(X_s, X_t) = |s-t|/\sqrt{2\pi}\)</span> gives <span class="math inline">\(\operatorname{diam}T \le \sqrt{2\pi}\,F(T)\)</span>, this is <span class="math inline">\(\gamma_2(T) \le L\,\mathbb{E}\sup_{t \in T}\langle t, G\rangle\)</span>.</p>
+<p>Fernique’s 1974 lectures <span class="citation" data-cites="fernique1975">(<a href="#ref-fernique1975" role="doc-biblioref">Fernique 1975</a>)</span> introduced weights into chaining and conjectured that the resulting majorizing measures are sharp for every Gaussian process. Once Talagrand tried the right direct approach, which led to his paper of 1987, “it was a matter of 3 days to prove Fernique’s conjecture” <span class="citation" data-cites="talagrand2021">(<a href="#ref-talagrand2021" role="doc-biblioref">Talagrand 2021, 60:85</a>)</span>. His book is dedicated to Fernique, who “never got the recognition he deserved”.</p>
+<div class="quarto-layout-panel" data-layout="[40,60]">
+<div class="quarto-layout-row quarto-layout-valign-center">
+<div class="quarto-layout-cell" style="flex-basis: 40.0%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/talagrand_1995.jpg" class="img-fluid figure-img" alt="Portrait of Michel Talagrand."></p>
+<figcaption>Michel Talagrand, 1995. Photograph: George M. Bergman, Oberwolfach Photo Collection, <a href="http://www.gnu.org/licenses/old-licenses/fdl-1.2.html">GFDL 1.2</a>, cropped.</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 60.0%;justify-content: flex-start;">
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Theorem 2 (majorizing measure theorem; Talagrand, 1987, in the form of generic chaining)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>There is a universal constant <span class="math inline">\(L\)</span> such that, for every bounded <span class="math inline">\(T \subset \mathbb{R}^d\)</span> and standard Gaussian vector <span class="math inline">\(G\)</span>, <span id="eq-mm"><span class="math display">\[
+\frac1L\,\gamma_2(T) \;\le\; \mathbb{E}\sup_{t \in T}\langle t, G\rangle \;\le\; L\,\gamma_2(T),
+\tag{11}\]</span></span> where <span class="math inline">\(\gamma_2(T)\)</span> is the functional <a href="#eq-gamma2" class="quarto-xref">Equation&nbsp;9</a>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Theorem 2 says that the geometry of <span class="math inline">\(T\)</span> alone decides the size of a Gaussian supremum. Chaining holds for every sub-Gaussian <span class="math inline">\(X\)</span>, so the same upper bound holds for <span class="math inline">\(X\)</span>:</p>
+<p><span class="math display">\[
+\mathbb{E}\sup_{t \in T}\langle t, X\rangle \;\le\; 5\,\gamma_2(T) \;\le\; L\,\mathbb{E}\sup_{t \in T}\langle t, G\rangle.
+\]</span></p>
+<p><strong>Seminorms.</strong> A seminorm is a supremum of linear functions. Let <span class="math inline">\(T\)</span> be the set of <span class="math inline">\(t \in \mathbb{R}^d\)</span> with <span class="math inline">\(\langle t, x\rangle \le \|x\|\)</span> for all <span class="math inline">\(x\)</span>, the dual unit ball. It is bounded, since <span class="math inline">\(|\langle t, e_i\rangle| \le \|e_i\|\)</span> for each <span class="math inline">\(i\)</span> gives <span class="math inline">\(|t|^2 \le \sum_i \|e_i\|^2\)</span>, and by the Hahn–Banach theorem <span class="math inline">\(\|x\| = \sup_{t \in T}\langle t, x\rangle\)</span>. The comparison then follows from the display above applied to this <span class="math inline">\(T\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}\|X\| &amp;= \mathbb{E}\sup_{t \in T}\langle t, X\rangle &amp;&amp; \text{(supremum representation)} \\
+&amp;\le L\,\mathbb{E}\sup_{t \in T}\langle t, G\rangle &amp;&amp; \text{(chaining and Theorem 2)} \\
+&amp;= L\,\mathbb{E}\|G\|, &amp;&amp; \text{(supremum representation)}
+\end{aligned}
+\]</span></p>
+<p>whatever the dependence among the coordinates of <span class="math inline">\(X\)</span>:</p>
+<p><span id="eq-seminorm"><span class="math display">\[
+\mathbb{E}\|X\| \;\le\; L\,\mathbb{E}\|G\| \qquad\text{for every seminorm } \|\cdot\|.
+\tag{12}\]</span></span></p>
+<p>For <span class="math inline">\(m \times m\)</span> matrices, identified with <span class="math inline">\(\mathbb{R}^{m^2}\)</span> and the trace inner product, the last set of the table gives, with no assumption on how the entries of <span class="math inline">\(X\)</span> depend on each other,</p>
+<p><span class="math display">\[
+\mathbb{E}\|X\|_{\mathrm{op}} \;\le\; L\,\mathbb{E}\|G\|_{\mathrm{op}} \;\le\; 2L\sqrt{m},
+\]</span></p>
+<p>the last step being the bound on Gaussian matrices <span class="citation" data-cites="vershynin2018">(<a href="#ref-vershynin2018" role="doc-biblioref">Vershynin 2018</a>, Theorem 7.3.1)</span>.</p>
+<p><span style="color: #1a5276;"><em>Why 1987 was not enough.</em></span> For suprema, Theorem 2 and chaining already give <a href="#eq-seminorm" class="quarto-xref">Equation&nbsp;12</a>. A seminorm is homogeneous and a general convex function is not:</p>
+<p><span class="math display">\[
+\|2x\|_T \;=\; 2\,\|x\|_T, \qquad\qquad \varphi(x) \;=\; \max_{t \in T}\big(\langle t, x\rangle + b_t\big) \ \text{ with offsets } b_t \in \mathbb{R}.
+\]</span></p>
+<p>The offsets make the increments non-centred, which chaining does not handle. A form of the majorizing measure theorem for non-centred processes is, in van Handel’s words, “already implicitly contained in another, largely forgotten, part of Talagrand’s paper” <span class="citation" data-cites="vanhandel2025">(<a href="#ref-vanhandel2025" role="doc-biblioref">van Handel 2025</a>)</span>. A forgotten part of a 1987 paper is a respectable place for a theorem to wait for thirty-eight years.</p>
+</section>
+<section id="the-comparison-theorem-and-its-very-short-proof" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="the-comparison-theorem-and-its-very-short-proof">The comparison theorem and its very short proof</h2>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Theorem 3 (sub-Gaussian comparison; van Handel, 2025, in the moment generating function form of Song and Talagrand, 2026)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>There is a universal constant <span class="math inline">\(L\)</span> such that, for every sub-Gaussian <span class="math inline">\(X\)</span> in <span class="math inline">\(\mathbb{R}^d\)</span> and every convex <span class="math inline">\(\varphi\)</span> with <span class="math inline">\(\mathbb{E}\varphi(G) &lt; \infty\)</span>, <span id="eq-thm"><span class="math display">\[
+\mathbb{E}\,\varphi(X/L) \;\le\; \mathbb{E}\,\varphi(G), \qquad\text{that is,}\qquad X \preceq_{\mathrm{cx}} L\,G.
+\tag{13}\]</span></span> Universal means that <span class="math inline">\(L\)</span> depends neither on <span class="math inline">\(d\)</span> nor on <span class="math inline">\(X\)</span>.</p>
+</div>
+</div>
+<p>Symmetrization needs independent coordinates and pays a universal factor <span class="math inline">\(\sqrt{2\pi}\)</span>. Here nothing in the hypothesis mentions independence or the dimension, and one constant, universal as well, suffices. Van Handel proved it for the tail form of sub-Gaussianity, by duality from a comparison principle of Liu <span class="citation" data-cites="vanhandel2025 liu2025">(<a href="#ref-vanhandel2025" role="doc-biblioref">van Handel 2025</a>; <a href="#ref-liu2025" role="doc-biblioref">Liu 2025</a>)</span>, and Song and Talagrand give a very short proof for the form <a href="#eq-subg" class="quarto-xref">Equation&nbsp;8</a>. The theorem bounds every convex statistic of a dependent vector by the same statistic of a Gaussian one, where calculations are exact or nearly so:</p>
+<p><span class="math display">\[
+\mathbb{E}\,\varphi(X) \;\le\; \mathbb{E}\,\varphi(L\,G) \qquad\text{for } \varphi = \|\cdot\|, \ \max_i x_i, \ e^{\lambda\,\cdot}, \ \sup_{t}\big(\langle t, x\rangle + b_t\big).
+\]</span></p>
+<p>It completes a chain that starts with Hoeffding’s chord and continues with the coin applied coordinatewise:</p>
+<p><span class="math display">\[
+\begin{array}{rcl}
+X \in [-1,1], \ \text{centred} &amp; \Longrightarrow &amp; X \preceq_{\mathrm{cx}} \varepsilon \\[2pt]
+X \in [-1,1]^d, \ \text{independent centred coordinates} &amp; \Longrightarrow &amp; X \preceq_{\mathrm{cx}} \sqrt{\pi/2}\;G \\[2pt]
+X \ \text{sub-Gaussian in } \mathbb{R}^d &amp; \Longrightarrow &amp; X \preceq_{\mathrm{cx}} L\,G
+\end{array}
+\]</span></p>
+<p>Boundedness and independence are replaced by a bound on every projection. Dependence can be as strong as one likes. For a fixed vector <span class="math inline">\(v\)</span> with <span class="math inline">\(|v| \le 1\)</span>, the vector <span class="math inline">\(X = \varepsilon v\)</span> is determined by a single coin, and it is sub-Gaussian:</p>
+<p><span class="math display">\[
+\mathbb{E}\exp\langle \theta, X\rangle \;=\; \cosh\langle \theta, v\rangle \;\le\; e^{|\theta|^2/2}.
+\]</span></p>
+<p>Theorem 3 bounds every convex statistic of such an <span class="math inline">\(X\)</span>, of a vector with independent coordinates, or of any dependence in between, by the Gaussian value with one constant. By Theorem 1 the statement has an equivalent form, a coupling of <span class="math inline">\(X\)</span> and <span class="math inline">\(G\)</span> with</p>
+<p><span id="eq-conv"><span class="math display">\[
+X \;=\; L\,\mathbb{E}[G \mid X]
+\tag{14}\]</span></span></p>
+<p><span class="citation" data-cites="vanhandel2025">(<a href="#ref-vanhandel2025" role="doc-biblioref">van Handel 2025</a>)</span>. In the words of Song and Talagrand, “subgaussian vectors essentially form the convex hull of Gaussian vectors up to universal scaling constants”. The proof builds no coupling, and Strassen’s theorem provides it afterwards.</p>
+<p>Hua, Song and Tudose proved that a vector dominated by a standard Gaussian vector is a sum of three standard Gaussian vectors, not independent ones <span class="citation" data-cites="huasongtudose2026">(<a href="#ref-huasongtudose2026" role="doc-biblioref">Hua, Song, and Tudose 2026</a>)</span>. With <span class="math inline">\(L\)</span> an integer, Theorem 3 then writes every sub-Gaussian vector as a sum of <span class="math inline">\(3L\)</span> of them:</p>
+<p><span class="math display">\[
+Y \preceq_{\mathrm{cx}} G \;\Longrightarrow\; Y \overset{\mathrm{d}}{=} G_1 + G_2 + G_3, \qquad\qquad X \preceq_{\mathrm{cx}} L\,G \;\Longrightarrow\; X \overset{\mathrm{d}}{=} \sum_{i \le 3L} G_i,
+\]</span></p>
+<p>which solves Talagrand’s convexity problem on sums of large sets in Gaussian space, shown equivalent to this statement by Song <span class="citation" data-cites="song2026 talagrand1995">(<a href="#ref-song2026" role="doc-biblioref">Song 2026</a>; <a href="#ref-talagrand1995" role="doc-biblioref">Talagrand 1995</a>)</span>. According to Liu, Theorem 3 is also a main ingredient in a short proof of the Bernoulli theorem, a manuscript of 11 August 2026 produced by an internal model at OpenAI <span class="citation" data-cites="liu2025">(<a href="#ref-liu2025" role="doc-biblioref">Liu 2025</a>)</span>.</p>
+<p><span style="color: #1a5276;"><em>The idea.</em></span> The argument passes from seminorms to convex functions, each class reduced to the previous one:</p>
+<p><span class="math display">\[
+\begin{array}{rcl}
+\text{seminorms (Talagrand, 1987)} &amp;:&amp; \mathbb{E}\|X\| \le L\,\mathbb{E}\|G\| \\[2pt]
+\text{convex sets (Lemma 4)} &amp;:&amp; \mathbb{P}(G \in C) \ge \tfrac78 \;\Longrightarrow\; \mathbb{P}(X \in L\,C) \ge \tfrac12 \\[2pt]
+\text{convex functions (Theorem 3)} &amp;:&amp; \mathbb{E}\,\varphi(X/L) \le \mathbb{E}\,\varphi(G)
+\end{array}
+\]</span></p>
+<p>A seminorm has no offsets, and a symmetric convex set, the unit ball of its gauge, inherits the control. The law of large numbers does the rest: over <span class="math inline">\(M\)</span> independent copies, the sublevel set of the average of <span class="math inline">\(\varphi\)</span> just above its mean has Gaussian mass close to <span class="math inline">\(1\)</span>, where for <span class="math inline">\(M = 1\)</span> it could carry little more than half. The lemma moves this mass to <span class="math inline">\(X\)</span> at a dilation <span class="math inline">\(L\)</span> that does not depend on <span class="math inline">\(M\)</span>, and a typical point of the dilated set gives the inequality between expectations.</p>
+<p>The middle line is the lemma on which the proof rests.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Lemma 4 (key lemma; Song and Talagrand, 2026)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>There is a universal constant <span class="math inline">\(L\)</span>, independent of the dimension <span class="math inline">\(d\)</span>, such that, for every sub-Gaussian <span class="math inline">\(X\)</span> in <span class="math inline">\(\mathbb{R}^d\)</span>, every standard Gaussian vector <span class="math inline">\(G\)</span> and every Borel convex set <span class="math inline">\(C \subset \mathbb{R}^d\)</span>, <span class="math display">\[
+\mathbb{P}(G \in C) \ge \tfrac78 \qquad\Longrightarrow\qquad \mathbb{P}(X \in L\,C) \ge \tfrac12.
+\]</span></p>
+</div>
+</div>
+<div id="fig-scheme" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" alt="A convex set and its dilation." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full">
+<div aria-describedby="fig-scheme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca" class="page-columns page-full">
+<img src="images/fig4_scheme.png" class="img-fluid quarto-figure quarto-figure-center figure-img column-page" alt="A convex set and its dilation.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scheme-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: The key lemma, schematically. Left: a convex set <span class="math inline">\(C\)</span> with most of the Gaussian mass. Right: a sub-Gaussian vector <span class="math inline">\(X\)</span> puts at least half of its mass in the dilated set <span class="math inline">\(LC\)</span> (dashed: <span class="math inline">\(C\)</span>).
+</figcaption>
+</figure>
+</div>
+<p>Granting the lemma, the theorem follows from elementary probability. The order of the quantifiers carries the argument. The constant <span class="math inline">\(L\)</span> is fixed first, once and for all. Then come the dimension <span class="math inline">\(d\)</span>, the vector <span class="math inline">\(X\)</span> and the function <span class="math inline">\(\varphi\)</span>, then a number <span class="math inline">\(\delta &gt; 0\)</span>, and last the number <span class="math inline">\(M\)</span> of copies. The constant <span class="math inline">\(L\)</span> does not depend on <span class="math inline">\(\delta\)</span>, on <span class="math inline">\(M\)</span> or on the dimension <span class="math inline">\(dM\)</span> of the product space.</p>
+<p><strong>Conventions.</strong> <span class="math inline">\(L\)</span> is the constant of Lemma 4: universal, that is, independent of the dimension, of the vector and of the set. The lemma is applied in dimension <span class="math inline">\(dM\)</span> and not in dimension <span class="math inline">\(d\)</span>, so this independence is used. In the proof of the lemma, <span class="math inline">\(L = 3L_0 \ge 3\)</span> with <span class="math inline">\(L_0\)</span> the constant of <a href="#eq-seminorm" class="quarto-xref">Equation&nbsp;12</a>, and Theorem 3 is proved with this same <span class="math inline">\(L\)</span>. A convex function is a finite function <span class="math inline">\(\varphi : \mathbb{R}^d \to \mathbb{R}\)</span>, as in <a href="#eq-cx" class="quarto-xref">Equation&nbsp;1</a>. It is continuous, hence Borel. Convex sets are taken Borel, so that <span class="math inline">\(\mathbb{P}(X \in LC)\)</span> is defined, and the only set to which the lemma is applied is closed.</p>
+<p>A sub-Gaussian vector <span class="math inline">\(X\)</span> has <span class="math inline">\(\mathbb{E}e^{\langle \theta, X\rangle} &lt; \infty\)</span> for every <span class="math inline">\(\theta\)</span>. Since <span class="math inline">\(|y|^m \le m!\,(e^{y} + e^{-y})\)</span>, all its moments are finite, and in particular <span class="math inline">\(\mathbb{E}|X|^2 &lt; \infty\)</span>. Jensen’s inequality and <a href="#eq-subg" class="quarto-xref">Equation&nbsp;8</a> with <span class="math inline">\(\lambda\theta\)</span> in place of <span class="math inline">\(\theta\)</span> give, for every real <span class="math inline">\(\lambda\)</span>,</p>
+<p><span class="math display">\[
+e^{\lambda\,\mathbb{E}\langle \theta, X\rangle} \;\le\; \mathbb{E}\,e^{\lambda \langle \theta, X\rangle} \;\le\; e^{\lambda^2 |\theta|^2/2} \qquad\Longrightarrow\qquad \mathbb{E}\langle \theta, X\rangle = 0,
+\]</span></p>
+<p>by dividing by <span class="math inline">\(\lambda &gt; 0\)</span> and by <span class="math inline">\(\lambda &lt; 0\)</span> and letting <span class="math inline">\(\lambda \to 0\)</span>. Hence <span class="math inline">\(\mathbb{E}X = 0\)</span>. Centring is used only inside <a href="#eq-seminorm" class="quarto-xref">Equation&nbsp;12</a>.</p>
+<p><strong>Reduction to a finite maximum of affine functions.</strong> A convex <span class="math inline">\(\varphi : \mathbb{R}^d \to \mathbb{R}\)</span> is Lipschitz on every ball and has a subgradient <span class="math inline">\(s_q\)</span> at every point <span class="math inline">\(q\)</span>, that is, <span class="math inline">\(\varphi(y) \ge \varphi(q) + \langle s_q, y - q\rangle\)</span> for all <span class="math inline">\(y\)</span>. Put</p>
+<p><span class="math display">\[
+a_q(x) \;=\; \varphi(q) + \langle s_q, x - q\rangle, \qquad q \in \mathbb{Q}^d.
+\]</span></p>
+<p>Each <span class="math inline">\(a_q\)</span> is affine and <span class="math inline">\(a_q \le \varphi\)</span>. Fix <span class="math inline">\(x \in \mathbb{R}^d\)</span>, let <span class="math inline">\(\Lambda\)</span> be a Lipschitz constant of <span class="math inline">\(\varphi\)</span> on the ball <span class="math inline">\(B(x, 2)\)</span>, and take <span class="math inline">\(q \in \mathbb{Q}^d\)</span> with <span class="math inline">\(|q - x| \le 1\)</span>. If <span class="math inline">\(s_q \ne 0\)</span>, the subgradient inequality at <span class="math inline">\(y = q + s_q/|s_q|\)</span> gives <span class="math inline">\(|s_q| \le \varphi(y) - \varphi(q) \le \Lambda\)</span>, hence</p>
+<p><span class="math display">\[
+0 \;\le\; \varphi(x) - a_q(x) \;\le\; |\varphi(x) - \varphi(q)| + |s_q|\,|x - q| \;\le\; 2\Lambda\,|x - q|.
+\]</span></p>
+<p>Letting <span class="math inline">\(q \to x\)</span> along rational points gives <span class="math inline">\(\varphi = \sup_q a_q\)</span>, a supremum of countably many affine functions. List them as <span class="math inline">\(a_1, a_2, \dots\)</span> and put <span class="math inline">\(\varphi_k = \max(a_1, \dots, a_k)\)</span>. Then</p>
+<p><span class="math display">\[
+a_1 \;\le\; \varphi_1 \;\le\; \varphi_2 \;\le\; \dots \;\le\; \varphi, \qquad\qquad \varphi_k(x) \uparrow \varphi(x) \quad\text{for every } x,
+\]</span></p>
+<p>and each <span class="math inline">\(\varphi_k\)</span> is a finite maximum of affine functions. Suppose that <a href="#eq-thm" class="quarto-xref">Equation&nbsp;13</a> holds, with the constant <span class="math inline">\(L\)</span> of Lemma 4, for every finite maximum of affine functions. Since <span class="math inline">\(\varphi_k \le \varphi\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}\,\varphi_k(X/L) &amp;\le \mathbb{E}\,\varphi_k(G) &amp;&amp; \text{(finite maxima)} \\
+&amp;\le \mathbb{E}\,\varphi(G) &amp;&amp; (\varphi_k \le \varphi).
+\end{aligned}
+\]</span></p>
+<p>The variables <span class="math inline">\(\varphi_k(X/L) - a_1(X/L) \ge 0\)</span> increase to <span class="math inline">\(\varphi(X/L) - a_1(X/L)\)</span>, and <span class="math inline">\(a_1(X/L)\)</span> is integrable because <span class="math inline">\(X\)</span> is. Monotone convergence gives</p>
+<p><span class="math display">\[
+\mathbb{E}\,\varphi(X/L) \;=\; \lim_{k \to \infty}\mathbb{E}\,\varphi_k(X/L) \;\le\; \mathbb{E}\,\varphi(G).
+\]</span></p>
+<p>Here <span class="math inline">\(\mathbb{E}\,\varphi(X/L)\)</span> and <span class="math inline">\(\mathbb{E}\,\varphi(G)\)</span> are well defined in <span class="math inline">\((-\infty, \infty]\)</span>, because <span class="math inline">\(\varphi \ge a_1\)</span> and <span class="math inline">\(a_1(X/L)\)</span>, <span class="math inline">\(a_1(G)\)</span> are integrable, and the inequality shows that the first is finite. It remains to prove <a href="#eq-thm" class="quarto-xref">Equation&nbsp;13</a> for a finite maximum of affine functions.</p>
+<p><strong>Moments of a finite maximum.</strong> Let <span class="math inline">\(\varphi(x) = \max_{j \le m}\big(\alpha_j + \langle \beta_j, x\rangle\big)\)</span>, and put <span class="math inline">\(c_0 = \max_j |\alpha_j|\)</span> and <span class="math inline">\(c_1 = \max_j |\beta_j|\)</span>. Then</p>
+<p><span class="math display">\[
+|\varphi(x)| \;\le\; c_0 + c_1\,|x| \qquad\text{for all } x.
+\]</span></p>
+<p>The vectors <span class="math inline">\(G\)</span> and <span class="math inline">\(X\)</span> are square integrable, hence so are <span class="math inline">\(\varphi(G)\)</span> and <span class="math inline">\(\varphi(X/L)\)</span>, and the four numbers</p>
+<p><span class="math display">\[
+\mu_G = \mathbb{E}\,\varphi(G), \qquad \mu_X = \mathbb{E}\,\varphi(X/L), \qquad s_G^2 = \operatorname{Var}\varphi(G), \qquad s_X^2 = \operatorname{Var}\varphi(X/L)
+\]</span></p>
+<p>are finite. The claim is <span class="math inline">\(\mu_X \le \mu_G\)</span>.</p>
+<p><strong>Many copies.</strong> Let <span class="math inline">\(X^{(1)}, \dots, X^{(M)}\)</span> be independent copies of <span class="math inline">\(X\)</span> and <span class="math inline">\(G^{(1)}, \dots, G^{(M)}\)</span> independent copies of <span class="math inline">\(G\)</span>, and gather them,</p>
+<p><span class="math display">\[
+\bar X = \big(X^{(1)}, \dots, X^{(M)}\big), \qquad\qquad \bar G = \big(G^{(1)}, \dots, G^{(M)}\big) \qquad\text{in } \mathbb{R}^{dM}.
+\]</span></p>
+<p>For <span class="math inline">\(\bar\theta = (\theta^{(1)}, \dots, \theta^{(M)})\)</span> in <span class="math inline">\(\mathbb{R}^{dM}\)</span> and <span class="math inline">\(\langle \bar x, \bar y\rangle = \sum_{i \le M}\langle x^{(i)}, y^{(i)}\rangle\)</span>, independence gives</p>
+<p><span class="math display">\[
+\mathbb{E}\,e^{\langle \bar\theta, \bar X\rangle} \;=\; \prod_{i \le M}\mathbb{E}\,e^{\langle \theta^{(i)}, X^{(i)}\rangle} \;\le\; \prod_{i \le M} e^{|\theta^{(i)}|^2/2} \;=\; e^{|\bar\theta|^2/2}.
+\]</span></p>
+<p>So <span class="math inline">\(\bar X\)</span> is sub-Gaussian in <span class="math inline">\(\mathbb{R}^{dM}\)</span>, and <span class="math inline">\(\bar G\)</span> is a standard Gaussian vector in <span class="math inline">\(\mathbb{R}^{dM}\)</span>. The average</p>
+<p><span class="math display">\[
+\bar\varphi(\bar x) \;=\; \frac1M \sum_{i \le M} \varphi\big(x^{(i)}\big)
+\]</span></p>
+<p>is convex, because each <span class="math inline">\(\bar x \mapsto \varphi(x^{(i)})\)</span> is a convex function composed with a linear map, and continuous. The variables <span class="math inline">\(\bar\varphi(\bar G)\)</span> and <span class="math inline">\(\bar\varphi(\bar X/L)\)</span> are averages of <span class="math inline">\(M\)</span> independent copies of <span class="math inline">\(\varphi(G)\)</span> and of <span class="math inline">\(\varphi(X/L)\)</span>. Their means are <span class="math inline">\(\mu_G\)</span> and <span class="math inline">\(\mu_X\)</span>, their variances <span class="math inline">\(s_G^2/M\)</span> and <span class="math inline">\(s_X^2/M\)</span>, and Chebyshev’s inequality, the weak law of large numbers with its rate, gives</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{P}\big(\bar\varphi(\bar G) &gt; \mu_G + \delta\big) &amp;\le \mathbb{P}\big(|\bar\varphi(\bar G) - \mu_G| \ge \delta\big) \;\le\; \frac{s_G^2}{M\delta^2}, \\
+\mathbb{P}\big(\bar\varphi(\bar X/L) &lt; \mu_X - \delta\big) &amp;\le \mathbb{P}\big(|\bar\varphi(\bar X/L) - \mu_X| \ge \delta\big) \;\le\; \frac{s_X^2}{M\delta^2}.
+\end{aligned}
+\]</span></p>
+<p>Fix <span class="math inline">\(\delta &gt; 0\)</span> and an integer <span class="math inline">\(M \ge 1\)</span> with <span class="math inline">\(M \ge \max(8\,s_G^2,\ 4\,s_X^2)/\delta^2\)</span>. This <span class="math inline">\(M\)</span> depends on <span class="math inline">\(\delta\)</span>, <span class="math inline">\(\varphi\)</span>, <span class="math inline">\(X\)</span> and <span class="math inline">\(L\)</span>, and on nothing chosen later. It makes the two right sides at most <span class="math inline">\(1/8\)</span> and <span class="math inline">\(1/4\)</span>:</p>
+<p><span class="math display">\[
+\mathbb{P}\big(\bar\varphi(\bar G) \le \mu_G + \delta\big) \;\ge\; \tfrac78, \qquad\qquad \mathbb{P}\big(\bar\varphi(\bar X/L) \ge \mu_X - \delta\big) \;\ge\; \tfrac34.
+\]</span></p>
+<p>Expectations have become typical values, the integration of many small independent units of Tolstoy’s epigraph. The dimension grows to <span class="math inline">\(dM\)</span>, and this helps: <span class="math inline">\(\bar\varphi\)</span> concentrates around one value, while the constant of Lemma 4 does not see the dimension.</p>
+<p><strong>A convex set of large Gaussian mass.</strong> The sublevel set</p>
+<p><span class="math display">\[
+C_\delta \;=\; \big\{\bar x \in \mathbb{R}^{dM} : \bar\varphi(\bar x) \le \mu_G + \delta\big\}
+\]</span></p>
+<p>is convex, because <span class="math inline">\(\bar\varphi \le r\)</span> at two points implies <span class="math inline">\(\bar\varphi \le r\)</span> on the segment between them (<a href="#fig-sublevel" class="quarto-xref">Figure&nbsp;6</a>). It is closed, because <span class="math inline">\(\bar\varphi\)</span> is continuous, hence Borel. By Chebyshev’s bound for <span class="math inline">\(\bar G\)</span>,</p>
+<p><span class="math display">\[
+\mathbb{P}\big(\bar G \in C_\delta\big) \;=\; \mathbb{P}\big(\bar\varphi(\bar G) \le \mu_G + \delta\big) \;\ge\; \tfrac78.
+\]</span></p>
+<div id="fig-sublevel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A convex curve and an interval below a level." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sublevel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/fig6_sublevel.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:85.0%" alt="A convex curve and an interval below a level.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sublevel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: A convex function <span class="math inline">\(\bar\varphi\)</span> and its sublevel set <span class="math inline">\(\{\bar\varphi \le r\}\)</span>: between two points of the set, the chord stays below the level <span class="math inline">\(r\)</span>.
+</figcaption>
+</figure>
+</div>
+<p><strong>The lemma in dimension <span class="math inline">\(dM\)</span>.</strong> The hypotheses of Lemma 4 hold in <span class="math inline">\(\mathbb{R}^{dM}\)</span> for <span class="math inline">\(\bar X\)</span>, <span class="math inline">\(\bar G\)</span> and <span class="math inline">\(C_\delta\)</span>: the vector <span class="math inline">\(\bar X\)</span> is sub-Gaussian, <span class="math inline">\(\bar G\)</span> is standard Gaussian, and <span class="math inline">\(C_\delta\)</span> is a closed convex set with <span class="math inline">\(\mathbb{P}(\bar G \in C_\delta) \ge 7/8\)</span>. Hence <span class="math inline">\(\mathbb{P}(\bar X \in L\,C_\delta) \ge 1/2\)</span>. This is where the dimension-free constant is used: the dimension is <span class="math inline">\(dM\)</span>, with <span class="math inline">\(M\)</span> as large as the law of large numbers demands, and <span class="math inline">\(L\)</span> is the same constant as in dimension <span class="math inline">\(d\)</span>. Since <span class="math inline">\(L &gt; 0\)</span> and <span class="math inline">\(x \in LC\)</span> if and only if <span class="math inline">\(x/L \in C\)</span>, the two events</p>
+<p><span class="math display">\[
+\begin{aligned}
+E_1 &amp;= \{\bar X \in L\,C_\delta\} = \{\bar X/L \in C_\delta\} = \big\{\bar\varphi(\bar X/L) \le \mu_G + \delta\big\}, &amp; \mathbb{P}(E_1) &amp;\ge \tfrac12, \\
+E_2 &amp;= \big\{\bar\varphi(\bar X/L) \ge \mu_X - \delta\big\}, &amp; \mathbb{P}(E_2) &amp;\ge \tfrac34
+\end{aligned}
+\]</span></p>
+<p>concern one random variable, <span class="math inline">\(\bar\varphi(\bar X/L)\)</span>: <span class="math inline">\(E_1\)</span> bounds it above by <span class="math inline">\(\mu_G + \delta\)</span>, and <span class="math inline">\(E_2\)</span> bounds it below by <span class="math inline">\(\mu_X - \delta\)</span>.</p>
+<p><strong>The two events intersect.</strong> Since <span class="math inline">\(\mathbb{P}(E_1) + \mathbb{P}(E_2) &gt; 1\)</span>,</p>
+<p><span class="math display">\[
+\mathbb{P}(E_1 \cap E_2) \;\ge\; \mathbb{P}(E_1) + \mathbb{P}(E_2) - 1 \;\ge\; \tfrac12 + \tfrac34 - 1 \;=\; \tfrac14 \;&gt;\; 0,
+\]</span></p>
+<p>so some outcome lies in <span class="math inline">\(E_1 \cap E_2\)</span>. For <span class="math inline">\(\bar x = \bar X(\omega)\)</span> at that outcome,</p>
+<p><span class="math display">\[
+\mu_X - \delta \;\le\; \bar\varphi(\bar x/L) \;\le\; \mu_G + \delta \qquad\Longrightarrow\qquad \mu_X \;\le\; \mu_G + 2\delta.
+\]</span></p>
+<p>The numbers <span class="math inline">\(\mu_X\)</span> and <span class="math inline">\(\mu_G\)</span> depend neither on <span class="math inline">\(\delta\)</span> nor on <span class="math inline">\(M\)</span>, and <span class="math inline">\(\delta &gt; 0\)</span> is arbitrary. Letting <span class="math inline">\(\delta \to 0\)</span> gives <span class="math inline">\(\mu_X \le \mu_G\)</span>, that is <a href="#eq-thm" class="quarto-xref">Equation&nbsp;13</a> for a finite maximum of affine functions, and by the reduction for every convex <span class="math inline">\(\varphi\)</span> with <span class="math inline">\(\mathbb{E}\varphi(G) &lt; \infty\)</span>. <span class="math inline">\(\square\)</span></p>
+<p><strong>Proof of the lemma.</strong> The dimension <span class="math inline">\(d \ge 1\)</span> is arbitrary and the constant does not depend on it. The proof treats a symmetric set first, and Theorem 2 is used once, through <a href="#eq-seminorm" class="quarto-xref">Equation&nbsp;12</a>.</p>
+<p><strong>The gauge.</strong> Let <span class="math inline">\(C \subset \mathbb{R}^d\)</span> be a Borel convex set with <span class="math inline">\(C = -C\)</span> and <span class="math inline">\(\mathbb{P}(G \in C) &gt; 0\)</span>, and let</p>
+<p><span class="math display">\[
+\|x\|_C \;=\; \inf\{s &gt; 0 : x \in sC\}.
+\]</span></p>
+<p>First, <span class="math inline">\(C\)</span> contains a ball around <span class="math inline">\(0\)</span>. The law of <span class="math inline">\(G\)</span> has a density, so <span class="math inline">\(C\)</span> has positive Lebesgue measure. A convex set with empty interior lies in an affine hyperplane, because otherwise it contains <span class="math inline">\(d + 1\)</span> affinely independent points and hence a simplex with an interior point, and a hyperplane has measure zero. So <span class="math inline">\(B(x_0, \rho) \subset C\)</span> for some <span class="math inline">\(x_0\)</span> and <span class="math inline">\(\rho &gt; 0\)</span>. By symmetry <span class="math inline">\(B(-x_0, \rho) \subset C\)</span>, and for <span class="math inline">\(|y| &lt; \rho\)</span> convexity gives</p>
+<p><span class="math display">\[
+y \;=\; \tfrac12\,(x_0 + y) + \tfrac12\,(-x_0 + y) \;\in\; C,
+\]</span></p>
+<p>that is, <span class="math inline">\(B(0, \rho) \subset C\)</span>. Hence <span class="math inline">\(\|x\|_C \le |x|/\rho &lt; \infty\)</span>. Next, <span class="math inline">\(\|\cdot\|_C\)</span> is a seminorm: <span class="math inline">\(\|0\|_C = 0\)</span>, since <span class="math inline">\(0 \in sC\)</span> for every <span class="math inline">\(s &gt; 0\)</span>; <span class="math inline">\(\|\lambda x\|_C = |\lambda|\,\|x\|_C\)</span>, by symmetry of <span class="math inline">\(C\)</span> and the identity <span class="math inline">\(\lambda x \in \lambda s\,C \Leftrightarrow x \in sC\)</span> for <span class="math inline">\(\lambda &gt; 0\)</span>; and, by convexity, <span class="math inline">\(x \in sC\)</span> and <span class="math inline">\(y \in s'C\)</span> give</p>
+<p><span class="math display">\[
+x + y \;=\; (s + s')\Big(\frac{s}{s + s'}\,\frac{x}{s} + \frac{s'}{s + s'}\,\frac{y}{s'}\Big) \;\in\; (s + s')\,C,
+\]</span></p>
+<p>so <span class="math inline">\(\|x + y\|_C \le \|x\|_C + \|y\|_C\)</span>. In particular <span class="math inline">\(|\,\|x\|_C - \|y\|_C\,| \le |x - y|/\rho\)</span>, so <span class="math inline">\(\|\cdot\|_C\)</span> is continuous and <span class="math inline">\(\|X\|_C\)</span> is a random variable. Finally, for every <span class="math inline">\(s &gt; 0\)</span>,</p>
+<p><span class="math display">\[
+\{\|\cdot\|_C &lt; s\} \;\subset\; sC \;\subset\; \{\|\cdot\|_C \le s\}.
+\]</span></p>
+<p>The second inclusion is the definition. For the first, <span class="math inline">\(\|x\|_C &lt; s\)</span> gives <span class="math inline">\(s' &lt; s\)</span> with <span class="math inline">\(x \in s'C = (s'/s)\,(sC)\)</span>, and <span class="math inline">\((s'/s)\,(sC) \subset sC\)</span> because <span class="math inline">\(sC\)</span> is convex and contains <span class="math inline">\(0\)</span>.</p>
+<p><strong>Borell’s lemma.</strong> Let <span class="math inline">\(\|\cdot\|\)</span> be a seminorm on <span class="math inline">\(\mathbb{R}^d\)</span> and <span class="math inline">\(G\)</span> a standard Gaussian vector. Then</p>
+<p><span class="math display">\[
+\mathbb{P}\big(\|G\| \le 1\big) \ge \tfrac34 \qquad\Longrightarrow\qquad \mathbb{E}\|G\| \;\le\; \tfrac32.
+\]</span></p>
+<p>The proof has three parts, with <span class="math inline">\(\Psi(t) = \mathbb{P}(g &gt; t)\)</span> for a standard normal variable <span class="math inline">\(g\)</span>, and with the Lipschitz constant <span class="math inline">\(\sigma = \sup_{|h| \le 1}\|h\|\)</span>.</p>
+<p><em>The constant <span class="math inline">\(\sigma\)</span> is at most <span class="math inline">\(1\)</span>.</em> Let <span class="math inline">\(T\)</span> be the dual unit ball of <span class="math inline">\(\|\cdot\|\)</span>, so that <span class="math inline">\(\|x\| = \sup_{t \in T}\langle t, x\rangle \ge |\langle t, x\rangle|\)</span> for <span class="math inline">\(t \in T\)</span>. For <span class="math inline">\(t \in T\)</span> with <span class="math inline">\(t \ne 0\)</span>, the event <span class="math inline">\(\{\|G\| \le 1\}\)</span> lies in <span class="math inline">\(\{|\langle t, G\rangle| \le 1\}\)</span>, and <span class="math inline">\(\langle t, G\rangle\)</span> has the law of <span class="math inline">\(|t|\,g\)</span>, so</p>
+<p><span class="math display">\[
+\tfrac34 \;\le\; \mathbb{P}\big(|g| \le 1/|t|\big).
+\]</span></p>
+<p>Since <span class="math inline">\(\mathbb{P}(|g| \le 1) \approx 0.683 &lt; 3/4\)</span>, this forces <span class="math inline">\(|t| &lt; 1\)</span>. Then <span class="math inline">\(\|h\| = \sup_T\langle t, h\rangle \le |h|\)</span>, and <span class="math inline">\(\sigma \le 1\)</span>.</p>
+<p><em>Concentration.</em> Let <span class="math inline">\(A = \{\|x\| \le 1\}\)</span>, a closed set with <span class="math inline">\(\mathbb{P}(G \in A) \ge 3/4 \ge 1/2\)</span>, and let <span class="math inline">\(B\)</span> be the Euclidean unit ball. The Gaussian isoperimetric inequality of Sudakov and Tsirelson and of Borell says that for a Borel set <span class="math inline">\(A\)</span> with <span class="math inline">\(\mathbb{P}(G \in A) \ge 1/2\)</span> and every <span class="math inline">\(t &gt; 0\)</span> <span class="citation" data-cites="ledouxtalagrand1991">(<a href="#ref-ledouxtalagrand1991" role="doc-biblioref">Ledoux and Talagrand 1991</a>, Theorem 1.2)</span></p>
+<p><span class="math display">\[
+\mathbb{P}\big(G \notin A + tB\big) \;\le\; \Psi(t).
+\]</span></p>
+<p>If <span class="math inline">\(x = a + th\)</span> with <span class="math inline">\(a \in A\)</span> and <span class="math inline">\(|h| \le 1\)</span>, then <span class="math inline">\(\|x\| \le \|a\| + t\|h\| \le 1 + \sigma t\)</span>. Hence</p>
+<p><span class="math display">\[
+\mathbb{P}\big(\|G\| &gt; 1 + \sigma t\big) \;\le\; \Psi(t) \qquad\text{for } t &gt; 0.
+\]</span></p>
+<p><em>Integration.</em> If <span class="math inline">\(\sigma = 0\)</span> the seminorm vanishes and there is nothing to prove. Otherwise, with <span class="math inline">\(u = 1 + \sigma t\)</span> and <span class="math inline">\(\int_0^\infty \Psi(t)\,dt = \mathbb{E}\,g_+ = 1/\sqrt{2\pi}\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}\|G\| &amp;= \int_0^\infty \mathbb{P}\big(\|G\| &gt; u\big)\,du \;\le\; 1 + \int_1^\infty \mathbb{P}\big(\|G\| &gt; u\big)\,du \\
+&amp;= 1 + \sigma\int_0^\infty \mathbb{P}\big(\|G\| &gt; 1 + \sigma t\big)\,dt \;\le\; 1 + \frac{\sigma}{\sqrt{2\pi}} \;\le\; \frac32.
+\end{aligned}
+\]</span></p>
+<p>This is the argument that proves <span class="citation" data-cites="ledouxtalagrand1991">(<a href="#ref-ledouxtalagrand1991" role="doc-biblioref">Ledoux and Talagrand 1991</a>, Lemma 3.1)</span>, and the deviation inequality is stated right after it, in the form <span class="math inline">\(\mathbb{P}\{\|X\| &gt; s + \sigma t\} \le \Psi(\Phi^{-1}(\varepsilon) + t)\)</span> when <span class="math inline">\(\mathbb{P}\{\|X\| \le s\} \ge \varepsilon\)</span>. Their Corollary 3.2, <span class="math inline">\(\|X\|_p \le K_{p,q}\|X\|_q\)</span> for a Gaussian vector in a Banach space, gives the same conclusion through the median, with a constant that is not made explicit.</p>
+<p><strong>The symmetric case.</strong> Let <span class="math inline">\(L_0\)</span> be the constant of <a href="#eq-seminorm" class="quarto-xref">Equation&nbsp;12</a>, valid in every dimension. It satisfies <span class="math inline">\(L_0 \ge 1\)</span>, as <span class="math inline">\(X = G\)</span> shows. Let <span class="math inline">\(C\)</span> be a Borel convex set with <span class="math inline">\(C = -C\)</span> and <span class="math inline">\(\mathbb{P}(G \in C) \ge 3/4\)</span>. The gauge <span class="math inline">\(\|\cdot\|_C\)</span> is a finite seminorm, and the seminorm comparison <a href="#eq-seminorm" class="quarto-xref">Equation&nbsp;12</a> is applied in dimension <span class="math inline">\(d\)</span> to <span class="math inline">\(\|\cdot\|_C\)</span> and to <span class="math inline">\(X\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{P}\big(\|G\|_C \le 1\big) &amp;\ge \mathbb{P}(G \in C) \;\ge\; \tfrac34 &amp;&amp; \text{since } C \subset \{\|\cdot\|_C \le 1\} \\
+\mathbb{E}\|G\|_C &amp;\le \tfrac32 &amp;&amp; \text{Borell's lemma} \\
+\mathbb{E}\|X\|_C &amp;\le L_0\,\mathbb{E}\|G\|_C \;\le\; \tfrac32\,L_0 &amp;&amp; \text{seminorm comparison} \\
+\mathbb{P}\big(\|X\|_C \ge 3L_0\big) &amp;\le \frac{\mathbb{E}\|X\|_C}{3L_0} \;\le\; \frac12 &amp;&amp; \text{Markov's inequality} \\
+\mathbb{P}\big(X \in 3L_0\,C\big) &amp;\ge \mathbb{P}\big(\|X\|_C &lt; 3L_0\big) \;\ge\; \frac12 &amp;&amp; \text{since } \{\|\cdot\|_C &lt; s\} \subset sC.
+\end{aligned}
+\]</span></p>
+<p>The mean <span class="math inline">\(\mathbb{E}\|X\|_C\)</span> is finite, since <span class="math inline">\(\|x\|_C \le |x|/\rho\)</span> and <span class="math inline">\(\mathbb{E}|X| &lt; \infty\)</span>. It may vanish, for instance when <span class="math inline">\(X = 0\)</span>, which does no harm: Markov’s inequality divides by <span class="math inline">\(3L_0\)</span> and not by <span class="math inline">\(\mathbb{E}\|X\|_C\)</span>.</p>
+<p><strong>The general case.</strong> Let <span class="math inline">\(C\)</span> be a Borel convex set with <span class="math inline">\(\mathbb{P}(G \in C) \ge 7/8\)</span>, and let <span class="math inline">\(C' = C \cap (-C)\)</span>, which is convex, Borel and symmetric. Since <span class="math inline">\(-G\)</span> has the law of <span class="math inline">\(G\)</span>, <span class="math inline">\(\mathbb{P}(G \notin -C) = \mathbb{P}(-G \notin C) = \mathbb{P}(G \notin C)\)</span>, and a union bound gives</p>
+<p><span class="math display">\[
+\mathbb{P}(G \notin C') \;\le\; \mathbb{P}(G \notin C) + \mathbb{P}(G \notin -C) \;=\; 2\,\mathbb{P}(G \notin C) \;\le\; \tfrac14.
+\]</span></p>
+<p>This is why the lemma is stated at the level <span class="math inline">\(7/8\)</span>: <span class="math inline">\(C'\)</span> is symmetric with <span class="math inline">\(\mathbb{P}(G \in C') \ge 3/4\)</span>, the level that the symmetric case requires. That case gives <span class="math inline">\(\mathbb{P}(X \in 3L_0\,C') \ge 1/2\)</span>, and <span class="math inline">\(C' \subset C\)</span>. The lemma holds with <span class="math inline">\(L = 3L_0\)</span>, and <span class="math inline">\(L\)</span> depends neither on <span class="math inline">\(d\)</span>, nor on <span class="math inline">\(X\)</span>, nor on <span class="math inline">\(C\)</span>. <span class="math inline">\(\square\)</span></p>
+<p><strong>Where the depth sits.</strong> Each ingredient of the proof is used at one place, for the vector <span class="math inline">\(\bar X\)</span> and the set <span class="math inline">\(C' = C_\delta \cap (-C_\delta)\)</span> in <span class="math inline">\(\mathbb{R}^{dM}\)</span>:</p>
+<p><span class="math display">\[
+\begin{array}{rcl}
+\text{Chebyshev's inequality} &amp;:&amp; \mathbb{P}(\bar G \in C_\delta) \ge \tfrac78 \ \text{ and } \ \mathbb{P}(E_2) \ge \tfrac34 \\[2pt]
+\text{convexity} &amp;:&amp; C_\delta \text{ and } C' \text{ are convex, and the gauge of } C' \text{ is a seminorm} \\[2pt]
+\text{Gaussian concentration (Borell)} &amp;:&amp; \mathbb{E}\|\bar G\|_{C'} \le \tfrac32 \\[2pt]
+\text{Theorem 2 and chaining} &amp;:&amp; \mathbb{E}\|\bar X\|_{C'} \le L_0\,\mathbb{E}\|\bar G\|_{C'} \\[2pt]
+\text{Markov's inequality} &amp;:&amp; \mathbb{P}(\|\bar X\|_{C'} &lt; 3L_0) \ge \tfrac12
+\end{array}
+\]</span></p>
+<p>Only the fourth line is deep. It is the seminorm comparison <a href="#eq-seminorm" class="quarto-xref">Equation&nbsp;12</a>, applied once, in dimension <span class="math inline">\(dM\)</span>, with a constant that does not depend on the dimension, and this is what allows <span class="math inline">\(M\)</span> to grow. It combines chaining, which holds for every sub-Gaussian vector, with the lower half of Theorem 2, <span class="math inline">\(\gamma_2(T) \le L_2\,\mathbb{E}\sup_{t \in T}\langle t, G\rangle\)</span>, where <span class="math inline">\(L_2\)</span> is the constant of Theorem 2. Gaussian concentration is classical, and the other lines are elementary. The vector <span class="math inline">\(X\)</span> is used in two ways only: through its sub-Gaussian law, in Lemma 4, and through the finite variance of <span class="math inline">\(\varphi(X/L)\)</span>, in the law of large numbers.</p>
+<p>Van Handel’s route needs Liu’s lifting and Fernique’s theorem for stationary processes <span class="citation" data-cites="liu2025 songtalagrand2026">(<a href="#ref-liu2025" role="doc-biblioref">Liu 2025</a>; <a href="#ref-songtalagrand2026" role="doc-biblioref">Song and Talagrand 2026</a>)</span>. This route needs neither. Its hard input is Talagrand’s theorem for seminorms, and the step from seminorms to arbitrary convex functions is made by the product of independent copies and the law of large numbers. The constant is not tracked: <span class="math inline">\(L = 3L_0\)</span>, where <span class="math inline">\(L_0\)</span> is the product of the chaining constant and <span class="math inline">\(L_2\)</span>, and no numerical value is computed here. Neither paper states one <span class="citation" data-cites="vanhandel2025 songtalagrand2026">(<a href="#ref-vanhandel2025" role="doc-biblioref">van Handel 2025</a>; <a href="#ref-songtalagrand2026" role="doc-biblioref">Song and Talagrand 2026</a>)</span>.</p>
+</section>
+<section id="the-best-constant-on-the-line" class="level2">
+<h2 class="anchored" data-anchor-id="the-best-constant-on-the-line">The best constant on the line</h2>
+<p>In dimension one the best constant is known, and the stop-loss curves show why. Davis and Power determine it for the tail form, <span class="math inline">\(\mathbb{E}X = 0\)</span> and <span class="math inline">\(\mathbb{P}(|X| &gt; x) \le 2e^{-x^2/2}\)</span>, about <span class="math inline">\(2.30952\)</span> <span class="citation" data-cites="davispower2026">(<a href="#ref-davispower2026" role="doc-biblioref">Davis and Power 2026</a>)</span>. For the form used here,</p>
+<p><span class="math display">\[
+\mathbb{E}e^{\lambda X} \;\le\; e^{\lambda^2/2} \qquad\text{for all real } \lambda,
+\]</span></p>
+<p>the answer is the factor of the coin: it cannot be lowered, by <a href="#eq-sharp" class="quarto-xref">Equation&nbsp;5</a>, and it suffices. This is a theorem of Zhang <span class="citation" data-cites="zhang2026">(<a href="#ref-zhang2026" role="doc-biblioref">Zhang 2026</a>)</span>.</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Theorem 5 (sharp constant in dimension one; Zhang, 2026)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let <span class="math inline">\(X\)</span> be a real random variable with <span class="math inline">\(\mathbb{E}e^{\lambda X} \le e^{\lambda^2/2}\)</span> for all <span class="math inline">\(\lambda \in \mathbb{R}\)</span>, and let <span class="math inline">\(G\)</span> be standard Gaussian. Then <span class="math display">\[
+X \;\preceq_{\mathrm{cx}}\; \sqrt{\tfrac{\pi}{2}}\; G,
+\]</span> and <span class="math inline">\(\sqrt{\pi/2}\)</span> cannot be replaced by a smaller constant.</p>
+</div>
+</div>
+<p>Read the stop-loss curve at one threshold <span class="math inline">\(t\)</span>. There the worst case among sub-Gaussian laws is a centred two-point law, obtained from <span class="math inline">\(X\)</span> by a martingale coupling. Its upper atom is limited twice: by the moment generating function, which must stay below the Gaussian one, and by the domination of <span class="math inline">\(cG\)</span>, which asks its stop-loss line to stay under a tangent of the curve of <span class="math inline">\(cG\)</span>. The two limits coincide at the level <span class="math inline">\(1/2\)</span>, the coin. Let <span class="math inline">\(c &gt; 0\)</span> until the inequality part, where <span class="math inline">\(c = \sqrt{\pi/2}\)</span>.</p>
+<p><strong>Stop-loss functions.</strong> On the line, a convex function <span class="math inline">\(f\)</span> is the increasing limit of piecewise linear convex functions <span class="math inline">\(f_n\)</span>, the maxima of finitely many of its tangents (<a href="#fig-hinges" class="quarto-xref">Figure&nbsp;7</a>). Each <span class="math inline">\(f_n\)</span> is an affine function plus a positive combination of hinges <span class="math inline">\(x \mapsto (x - t)_+\)</span>, whose weights are the increments of the slopes:</p>
+<p><span class="math display">\[
+f_n(x) \;=\; \alpha + \beta x + \sum_k c_k\,(x - t_k)_+, \qquad c_k \ge 0.
+\]</span></p>
+<p>Recall that <span class="math inline">\(S_Z(t) = \mathbb{E}(Z - t)_+\)</span> is the stop-loss function of <span class="math inline">\(Z\)</span>, finite for integrable <span class="math inline">\(Z\)</span>. If <span class="math inline">\(\mathbb{E}X = \mathbb{E}Y\)</span> and <span class="math inline">\(S_X \le S_Y\)</span> at every threshold, then</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E} f_n(X) &amp;= \alpha + \beta\,\mathbb{E}X + \sum_k c_k\, S_X(t_k) \\
+&amp;\le \alpha + \beta\,\mathbb{E}Y + \sum_k c_k\, S_Y(t_k) \;=\; \mathbb{E} f_n(Y) \;\le\; \mathbb{E} f(Y).
+\end{aligned}
+\]</span></p>
+<p>Since <span class="math inline">\(f_n \ge f_1\)</span>, which is affine and integrable, monotone convergence gives <span class="math inline">\(\mathbb{E} f(X) = \lim_n \mathbb{E} f_n(X) \le \mathbb{E} f(Y)\)</span>. This is <a href="#eq-stoploss" class="quarto-xref">Equation&nbsp;6</a>: a hinge is the simplest convex test, and the hinges decide.</p>
+<div id="fig-hinges" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A convex curve between chords above and tangents below." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hinges-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/fig8_hinges.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:62.0%" alt="A convex curve between chords above and tangents below.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hinges-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: A convex function <span class="math inline">\(f\)</span> (black), the maximum of four of its tangents (below), and its chords through <span class="math inline">\(t_0, \dots, t_4\)</span> (above), which bound <span class="math inline">\(f\)</span> between the end points. Finer families of tangents increase to <span class="math inline">\(f\)</span>; each maximum is an affine function plus a positive combination of hinges.
+</figcaption>
+</figure>
+</div>
+<p><strong>Centring.</strong> A sub-Gaussian <span class="math inline">\(X\)</span> is integrable, since <span class="math inline">\(|x| \le e^x + e^{-x}\)</span>, and centred. Jensen gives, for every real <span class="math inline">\(\lambda\)</span>,</p>
+<p><span class="math display">\[
+e^{\lambda\,\mathbb{E}X} \;\le\; \mathbb{E}e^{\lambda X} \;\le\; e^{\lambda^2/2} \qquad\Longrightarrow\qquad \lambda\,\mathbb{E}X \;\le\; \frac{\lambda^2}{2},
+\]</span></p>
+<p>and dividing by <span class="math inline">\(\lambda &gt; 0\)</span> and by <span class="math inline">\(\lambda &lt; 0\)</span>, then letting <span class="math inline">\(\lambda \to 0\)</span>, gives <span class="math inline">\(\mathbb{E}X = 0\)</span>. Both <span class="math inline">\(X\)</span> and <span class="math inline">\(cG\)</span> are centred, so the theorem reduces to one threshold at a time:</p>
+<p><span class="math display">\[
+S_X(t) \;\le\; S_{cG}(t) \qquad\text{for every } t \in \mathbb{R}.
+\]</span></p>
+<p>If <span class="math inline">\(\mathbb{P}(X &gt; t) = 0\)</span> then <span class="math inline">\(S_X(t) = 0 \le S_{cG}(t)\)</span>. If <span class="math inline">\(\mathbb{P}(X &gt; t) = 1\)</span> then <span class="math inline">\(S_X(t) = -t \le S_{cG}(t)\)</span>, since <span class="math inline">\(S_{cG}(t) \ge \mathbb{E}(cG - t) = -t\)</span>. Otherwise let <span class="math inline">\(A = \{X &gt; t\}\)</span> and <span class="math inline">\(p = \mathbb{P}(A) \in (0, 1)\)</span>. The claim for <span class="math inline">\((X, t)\)</span> is the claim for <span class="math inline">\((-X, -t)\)</span>, because both <span class="math inline">\(X\)</span> and <span class="math inline">\(cG\)</span> are centred and</p>
+<p><span class="math display">\[
+\begin{aligned}
+S_{-X}(-t) &amp;= \mathbb{E}(t - X)_+ = S_X(t) + t, \\
+S_{cG}(-t) &amp;= S_{cG}(t) + t,
+\end{aligned}
+\]</span></p>
+<p>and <span class="math inline">\(-X\)</span> is again sub-Gaussian, with <span class="math inline">\(\mathbb{P}(-X &gt; -t) = \mathbb{P}(X &lt; t) \le 1 - p\)</span>. So after this change we may assume <span class="math inline">\(p \le 1/2\)</span>, or the threshold is trivial.</p>
+<p><strong>Two points, by conditioning.</strong> Replace <span class="math inline">\(X\)</span> by its average on <span class="math inline">\(A\)</span> and on <span class="math inline">\(A^c\)</span>:</p>
+<p><span class="math display">\[
+Y \;=\; \mathbb{E}[X \mid \mathbb{1}_A] \;=\; \begin{cases} a := \mathbb{E}[X \mid A] &amp; \text{on } A, \\ b := \mathbb{E}[X \mid A^c] &amp; \text{on } A^c, \end{cases} \qquad\qquad b \;\le\; t \;&lt;\; a.
+\]</span></p>
+<p>Since <span class="math inline">\(Y\)</span> is a function of <span class="math inline">\(\mathbb{1}_A\)</span>, the tower property gives</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}[X \mid Y] &amp;= \mathbb{E}\big[\mathbb{E}[X \mid \mathbb{1}_A] \,\big|\, Y\big] \\
+&amp;= \mathbb{E}[Y \mid Y] \;=\; Y,
+\end{aligned}
+\]</span></p>
+<p>so <span class="math inline">\((Y, X)\)</span> is a martingale coupling, and Jensen’s inequality <a href="#eq-jensen" class="quarto-xref">Equation&nbsp;2</a>, the easy half of Strassen’s theorem, gives <span class="math inline">\(Y \preceq_{\mathrm{cx}} X\)</span>. Two things follow. First, <span class="math inline">\(Y\)</span> is sub-Gaussian, because <span class="math inline">\(\mathbb{E}e^{\lambda Y} \le \mathbb{E}e^{\lambda X} \le e^{\lambda^2/2}\)</span>. Second, nothing is lost at the threshold:</p>
+<p><span class="math display">\[
+\begin{aligned}
+S_X(t) &amp;= \mathbb{E}\big[(X - t)\mathbb{1}_A\big] \;=\; p\,(a - t) &amp;&amp; \text{because } A = \{X &gt; t\}, \\
+S_Y(t) &amp;= \mathbb{E}\big[(Y - t)\mathbb{1}_A\big] \;=\; p\,(a - t) &amp;&amp; \text{because } Y = a &gt; t \text{ on } A \text{ and } Y = b \le t \text{ on } A^c.
+\end{aligned}
+\]</span></p>
+<p>So it is enough to prove <span class="math inline">\(S_Y(t) \le S_{cG}(t)\)</span> for the centred two-point law <span class="math inline">\(Y\)</span>.</p>
+<p><strong>Spread.</strong> The law of <span class="math inline">\(Y\)</span> has two atoms, <span class="math inline">\(a\)</span> with probability <span class="math inline">\(p\)</span> and <span class="math inline">\(b\)</span> with probability <span class="math inline">\(1 - p\)</span>, and the centring <span class="math inline">\(\mathbb{E}Y = 0\)</span> links them:</p>
+<p><span class="math display">\[
+p\,a + (1-p)\,b = 0 \qquad\Longrightarrow\qquad b = -\frac{p}{1-p}\,a.
+\]</span></p>
+<p>Let <span class="math inline">\(\nu = a - b\)</span> be the distance between the atoms, the spread:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\nu &amp;= a - b \;=\; a + \frac{p}{1-p}\,a \;=\; \frac{a}{1-p}, \\
+a &amp;= (1-p)\,\nu, \qquad\qquad b = -p\,\nu.
+\end{aligned}
+\]</span></p>
+<p>Thus <span class="math inline">\(Y\)</span> has the law of <span class="math inline">\(\nu(\xi - p)\)</span> for a Bernoulli variable <span class="math inline">\(\xi\)</span> of parameter <span class="math inline">\(p\)</span>, and the centred two-point laws of level <span class="math inline">\(p\)</span> form a one-parameter family indexed by the spread <span class="math inline">\(\nu &gt; 0\)</span>. The question becomes how large the spread, equivalently the upper atom <span class="math inline">\(a\)</span>, can be in the class. This is the maximal spread at the level <span class="math inline">\(p\)</span>.</p>
+<p><strong>One frequency.</strong> Put <span class="math inline">\(\beta = \log\big((1-p)/p\big)\)</span>, so that <span class="math inline">\(e^{\beta} = (1-p)/p\)</span>, with <span class="math inline">\(\beta &gt; 0\)</span> for <span class="math inline">\(p &lt; 1/2\)</span>. The moment generating function of <span class="math inline">\(Y\)</span> is explicit at the single frequency <span class="math inline">\(\lambda = 2\beta/\nu\)</span>, where the exponential tilt reverses the probabilities of the two atoms, since <span class="math inline">\(\lambda \nu = 2\beta\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mathbb{E}e^{\lambda Y} &amp;= p\,e^{2\beta(1-p)} + (1-p)\,e^{-2\beta p} \\
+&amp;= e^{-2\beta p}\big(p\,e^{2\beta} + 1 - p\big) \\
+&amp;= e^{-2\beta p}\Big(\frac{(1-p)^2}{p} + 1 - p\Big) \;=\; e^{-2\beta p}\,\frac{1-p}{p} \\
+&amp;= e^{(1-2p)\beta}.
+\end{aligned}
+\]</span></p>
+<p>If <span class="math inline">\(Y\)</span> is sub-Gaussian, this is at most <span class="math inline">\(e^{\lambda^2/2} = e^{2\beta^2/\nu^2}\)</span>, and for <span class="math inline">\(p &lt; 1/2\)</span>, where <span class="math inline">\(\beta &gt; 0\)</span> and <span class="math inline">\(1 - 2p &gt; 0\)</span>,</p>
+<p><span class="math display">\[
+\begin{aligned}
+e^{(1-2p)\beta} \le e^{2\beta^2/\nu^2} \quad&amp;\Longleftrightarrow\quad (1-2p)\,\beta \;\le\; \frac{2\beta^2}{\nu^2} \\
+&amp;\Longleftrightarrow\quad \nu^2 \;\le\; \frac{2\beta}{1-2p}.
+\end{aligned}
+\]</span></p>
+<p>For <span class="math inline">\(p = 1/2\)</span> the second-order expansion of the moment generating function at <span class="math inline">\(\lambda = 0\)</span> gives the variance bound <span class="math inline">\(\mathbb{E}Y^2 = \nu^2/4 \le 1\)</span>, that is <span class="math inline">\(\nu^2 \le 4\)</span>, the limit of the same expression. The upper atom therefore satisfies</p>
+<p><span class="math display">\[
+a \;\le\; a_{\max}(p) \;=\; (1-p)\sqrt{\frac{2\beta}{1-2p}}, \qquad\qquad a_{\max}(\tfrac12) \;=\; 1,
+\]</span></p>
+<p>The converse is the inequality of Kearns and Saul,</p>
+<p><span class="math display">\[
+\mathbb{E}e^{\lambda(\xi - p)} \;\le\; \exp\Big(\frac{1-2p}{4\beta}\,\lambda^2\Big) \qquad\text{for all } \lambda \in \mathbb{R},
+\]</span></p>
+<p>with the least possible coefficient <span class="citation" data-cites="kearnssaul1998 berendkontorovich2013">(<a href="#ref-kearnssaul1998" role="doc-biblioref">Kearns and Saul 1998</a>; <a href="#ref-berendkontorovich2013" role="doc-biblioref">Berend and Kontorovich 2013</a>)</span>. Equivalently, <span class="math inline">\((1-2p)/(2\beta)\)</span> is the best variance proxy of a Bernoulli variable of parameter <span class="math inline">\(p\)</span>, equal to <span class="math inline">\(1/4\)</span> at <span class="math inline">\(p = 1/2\)</span>, which is Hoeffding’s value. It says that <span class="math inline">\(a_{\max}(p)\)</span> is attained by a sub-Gaussian law, which makes the criterion sharp. The proof of the theorem needs only the bound <span class="math inline">\(a \le a_{\max}(p)\)</span>.</p>
+<p><strong>Tail means and a tangent.</strong> The two-point law has three regimes, and the middle one is a line of slope <span class="math inline">\(-p\)</span>:</p>
+<p><span class="math display">\[
+S_Y(t) \;=\; \begin{cases} -t &amp; t \le b, \\ p\,(a - t) &amp; b \le t \le a, \\ 0 &amp; t \ge a, \end{cases} \qquad\qquad S_Y(t) \;=\; \max\big\{-t,\ p(a - t),\ 0\big\}.
+\]</span></p>
+<p>The curve <span class="math inline">\(S_{cG}\)</span> is convex and lies above <span class="math inline">\(\max\{-t, 0\}\)</span>, since <span class="math inline">\((z)_+ \ge z\)</span> and <span class="math inline">\((z)_+ \ge 0\)</span>, and <span class="math inline">\(\mathbb{E}\,cG = 0\)</span> gives <span class="math inline">\(S_{cG}(t) \ge -t\)</span>. So only the middle line can cross it:</p>
+<p><span class="math display">\[
+S_Y \;\le\; S_{cG} \quad\Longleftrightarrow\quad p\,(a - t) \;\le\; S_{cG}(t) \quad\text{for all } t.
+\]</span></p>
+<p>A line of slope <span class="math inline">\(-p\)</span> lies below a convex curve exactly when its intercept at <span class="math inline">\(t = 0\)</span> is at most that of the tangent of slope <span class="math inline">\(-p\)</span> (<a href="#fig-maxspread" class="quarto-xref">Figure&nbsp;8</a>). With <span class="math inline">\(\gamma\)</span> and <span class="math inline">\(\Phi\)</span> the standard Gaussian density and distribution function,</p>
+<p><span class="math display">\[
+\begin{aligned}
+S_{cG}(t) &amp;= c\Big(\gamma\big(\tfrac tc\big) - \tfrac tc\,\big(1 - \Phi\big(\tfrac tc\big)\big)\Big), \\
+S_{cG}'(t) &amp;= -\big(1 - \Phi\big(\tfrac tc\big)\big),
+\end{aligned}
+\]</span></p>
+<p>so the slope is <span class="math inline">\(-p\)</span> at <span class="math inline">\(t_p = c\,x_p\)</span> with <span class="math inline">\(x_p = \Phi^{-1}(1-p)\)</span>, and the tangent there is</p>
+<p><span class="math display">\[
+\begin{aligned}
+\ell_p(t) &amp;= S_{cG}(t_p) - p\,(t - t_p) \\
+&amp;= c\big(\gamma(x_p) - p\,x_p\big) + p\,c\,x_p - p\,t \;=\; c\,\gamma(x_p) - p\,t.
+\end{aligned}
+\]</span></p>
+<p>Its intercept is <span class="math inline">\(c\,\gamma(x_p)\)</span>, and the intercept of the line <span class="math inline">\(p(a - t)\)</span> is <span class="math inline">\(p\,a\)</span>. Hence, for the centred two-point law <span class="math inline">\(Y\)</span> of level <span class="math inline">\(p\)</span>,</p>
+<p><span id="eq-tailmean"><span class="math display">\[
+Y \;\preceq_{\mathrm{cx}}\; cG \quad\Longleftrightarrow\quad p\,a \;\le\; c\,\gamma(x_p) \quad\Longleftrightarrow\quad a \;\le\; c\,e_G(p), \qquad\qquad e_G(p) \;=\; \mathbb{E}\big[G \mid G &gt; x_p\big] \;=\; \frac{\gamma(x_p)}{p}.
+\tag{15}\]</span></span></p>
+<p>A centred two-point law is dominated by <span class="math inline">\(cG\)</span> exactly when its upper atom is at most <span class="math inline">\(c\)</span> times the mean of <span class="math inline">\(G\)</span> over its upper tail of probability <span class="math inline">\(p\)</span>. Write <span class="math inline">\(c_{\mathrm{mgf}}(d)\)</span> for the least <span class="math inline">\(c\)</span> such that <span class="math inline">\(X \preceq_{\mathrm{cx}} cG\)</span> for every sub-Gaussian <span class="math inline">\(X\)</span> in <span class="math inline">\(\mathbb{R}^d\)</span>. Putting the two pieces together, <span class="math inline">\(c_{\mathrm{mgf}}(1)\)</span> is the largest ratio of the maximal spread to the Gaussian tail mean:</p>
+<p><span class="math display">\[
+c_{\mathrm{mgf}}(1) \;=\; \sup_{p \le 1/2}\ \frac{a_{\max}(p)}{e_G(p)}.
+\]</span></p>
+<div id="fig-maxspread" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tangent picture for the two-point law of maximal spread." data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-maxspread-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/fig7_maxspread.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%" alt="Tangent picture for the two-point law of maximal spread.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-maxspread-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: The curve <span class="math inline">\(t \mapsto \mathbb{E}(cG - t)_+\)</span> with <span class="math inline">\(p = 1/4\)</span>, its tangent of slope <span class="math inline">\(-p\)</span>, and the stop-loss curve of the two-point law of maximal spread, which stays just below the tangent. A larger upper atom (dotted) crosses the curve.
+</figcaption>
+</figure>
+</div>
+<p><strong>The inequality.</strong> Now take <span class="math inline">\(c = \sqrt{\pi/2}\)</span>. It remains to show that the ratio never exceeds <span class="math inline">\(c\)</span>, that is <span class="math inline">\(a_{\max}(p) \le c\,e_G(p)\)</span> for <span class="math inline">\(p \le 1/2\)</span>. Insert the two expressions, and write <span class="math inline">\(\gamma(x_p) = I(p)\)</span> with <span class="math inline">\(I(p) = \gamma(\Phi^{-1}(p))\)</span>, the Gaussian isoperimetric function (<span class="math inline">\(\gamma\)</span> is even, so <span class="math inline">\(\gamma(\Phi^{-1}(1-p)) = \gamma(\Phi^{-1}(p))\)</span>):</p>
+<p><span class="math display">\[
+\begin{aligned}
+a_{\max}(p) \le c\,e_G(p) \quad&amp;\Longleftrightarrow\quad (1-p)\sqrt{\frac{2\beta}{1-2p}} \;\le\; \sqrt{\frac{\pi}{2}}\;\frac{\gamma(x_p)}{p} \\
+&amp;\Longleftrightarrow\quad p(1-p)\sqrt{\frac{2\beta}{1-2p}} \;\le\; \sqrt{\frac{\pi}{2}}\;I(p) \\
+&amp;\Longleftrightarrow\quad I(p) \;\ge\; \frac{2}{\sqrt\pi}\; p(1-p)\sqrt{\frac{\beta}{1-2p}}.
+\end{aligned}
+\]</span></p>
+<p>The last line is an inequality of Zhang:</p>
+<div class="callout callout-style-simple callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Lemma 6 (Zhang, 2026)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>For every <span class="math inline">\(p \in (0,1)\)</span>, <span class="math display">\[
+I(p) \;\ge\; \frac{2}{\sqrt\pi}\; p(1-p)\sqrt{\frac{\log\frac{1-p}{p}}{1-2p}},
+\]</span> with equality at <span class="math inline">\(p = 1/2\)</span>, where the right side is read as its limit.</p>
+</div>
+</div>
+<p>It is an analytic inequality, proved in Zhang’s appendix by an argument he calls “purely analytical”, and we use it as a black box. At the level <span class="math inline">\(p = 1/4\)</span> it reads <span class="math inline">\(0.3136 \le 0.3178\)</span>, that is, after multiplication by <span class="math inline">\(c\)</span>, <span class="math inline">\(p\,a_{\max}(p) = 0.393 \le c\,\gamma(x_p) = 0.398\)</span>. At <span class="math inline">\(p = 1/2\)</span> both sides of the lemma equal <span class="math inline">\(1/\sqrt{2\pi}\)</span>, and <span class="math inline">\(p\,a_{\max}(p)\)</span> and <span class="math inline">\(c\,\gamma(x_p)\)</span> both equal <span class="math inline">\(1/2\)</span>: this is the coin. Conditioning, the bound on the spread and the tangent criterion now combine, for every sub-Gaussian <span class="math inline">\(X\)</span> and every <span class="math inline">\(t\)</span>:</p>
+<p><span class="math display">\[
+\begin{aligned}
+S_X(t) &amp;= S_Y(t) &amp;&amp; \text{(conditioning)} \\
+&amp;\le S_{cG}(t) &amp;&amp; \text{(tangent criterion, since } a \le a_{\max}(p) \le c\,e_G(p) \text{)} \;\; \square
+\end{aligned}
+\]</span></p>
+<p><strong>The constant cannot be lowered.</strong> The coin <span class="math inline">\(\varepsilon\)</span> is sub-Gaussian, since <span class="math inline">\(\mathbb{E}e^{\lambda\varepsilon} = \cosh\lambda \le e^{\lambda^2/2}\)</span>, and the test function <span class="math inline">\(|x|\)</span> shows that no smaller constant works:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\varepsilon \preceq_{\mathrm{cx}} c'\,G \quad&amp;\Longrightarrow\quad 1 \;=\; \mathbb{E}|\varepsilon| \;\le\; c'\,\mathbb{E}|G| \;=\; c'\sqrt{\tfrac{2}{\pi}} \\
+&amp;\Longrightarrow\quad c' \;\ge\; \sqrt{\tfrac{\pi}{2}}.
+\end{aligned}
+\]</span></p>
+<p>Together, <span class="math inline">\(c_{\mathrm{mgf}}(1) = \sqrt{\pi/2}\)</span>, attained by the coin at the level <span class="math inline">\(p = 1/2\)</span>.</p>
+<p>What decides the constant is one frequency, where the tilt reverses the probabilities of the two atoms, and one comparison between a Bernoulli cumulant and a Gaussian tail mean. The argument stops in dimension two, where convex order is no longer decided by one-dimensional stop-loss curves and the best constant is not known. The constant <span class="math inline">\(c_{\mathrm{mgf}}(d)\)</span> is nondecreasing in <span class="math inline">\(d\)</span>, by embedding, and bounded by Theorem 3. Zhang proved that it is strictly larger in dimension two, so the line is not a fair sample of the plane:</p>
+<p><span class="math display">\[
+c_{\mathrm{mgf}}(1) \;=\; \sqrt{\pi/2} \;\approx\; 1.2533 \;&lt;\; \tfrac89\sqrt{\pi\log 2} \;\approx\; 1.3117 \;\le\; c_{\mathrm{mgf}}(2) \;\le\; \sup_{d}\, c_{\mathrm{mgf}}(d) \;&lt;\; \infty.
+\]</span></p>
+<p>The same method applies to other tails. For the Laplace law <span class="math inline">\(\Lambda\)</span>, with density <span class="math inline">\(e^{-|x|}/2\)</span>, the mean over the upper tail of probability <span class="math inline">\(p \le 1/2\)</span> is <span class="math inline">\(1 + \log\big(1/(2p)\big)\)</span>, and the criterion <a href="#eq-tailmean" class="quarto-xref">Equation&nbsp;15</a> keeps its form for <span class="math inline">\(p \le 1/2\)</span>:</p>
+<p><span class="math display">\[
+Y \;\preceq_{\mathrm{cx}}\; c\,\Lambda \quad\Longleftrightarrow\quad a \;\le\; c\Big(1 + \log\frac{1}{2p}\Big).
+\]</span></p>
+<p>On the whole line the Kearns–Saul inequality decides the maximal spread, as it did here. On a window of frequencies an endpoint of the window may decide instead. In the next post I turn to the Laplace law in place of the Gaussian, and to the law that plays the part of the coin under Bernstein’s condition, the subject of our own work.</p>
+<hr>
+<p><em>Image: Hendrick Avercamp, <a href="https://www.rijksmuseum.nl/en/collection/SK-A-1718">Winter Landscape with Ice Skaters</a>, c.&nbsp;1608 (Rijksmuseum, Amsterdam; public domain). Portraits: Volker Strassen, 1979, photograph by Peter van Emde Boas, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized; Michel Talagrand, 1995, photograph by George M. Bergman, Oberwolfach Photo Collection, <a href="http://www.gnu.org/licenses/old-licenses/fdl-1.2.html">GFDL 1.2</a>, cropped. The figures and the animation are my own.</em></p>
+
+
+
+</section>
+
+<div id="quarto-appendix" class="default"><section class="quarto-appendix-contents" role="doc-bibliography" id="quarto-bibliography"><h2 class="anchored quarto-appendix-heading">References</h2><div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-berendkontorovich2013" class="csl-entry" role="listitem">
+Berend, Daniel, and Aryeh Kontorovich. 2013. <span>“On the Concentration of the Missing Mass.”</span> <em>Electronic Communications in Probability</em> 18: 1–7.
+</div>
+<div id="ref-cartierfellmeyer1964" class="csl-entry" role="listitem">
+Cartier, Pierre, J. M. G. Fell, and Paul-André Meyer. 1964. <span>“Comparaison des mesures port<span>é</span>es par un ensemble convexe compact.”</span> <em>Bulletin de la Soci<span>é</span>t<span>é</span> Math<span>é</span>matique de France</em> 92: 435–45. <a href="http://www.numdam.org/item?id=BSMF_1964__92__435_0">http://www.numdam.org/item?id=BSMF_1964__92__435_0</a>.
+</div>
+<div id="ref-davispower2026" class="csl-entry" role="listitem">
+Davis, Damek, and Sam Power. 2026. <span>“The Sharp One-Dimensional Convex Sub-<span>G</span>aussian Comparison Constant.”</span> <a href="https://arxiv.org/abs/2604.03170">https://arxiv.org/abs/2604.03170</a>.
+</div>
+<div id="ref-fernique1975" class="csl-entry" role="listitem">
+Fernique, Xavier. 1975. <span>“R<span>é</span>gularit<span>é</span> des trajectoires des fonctions al<span>é</span>atoires gaussiennes.”</span> In <em><span>É</span>cole d’<span>É</span>t<span>é</span> de Probabilit<span>é</span>s de Saint-Flour <span>IV</span>–1974</em>, 480:1–96. Lecture Notes in Mathematics. Springer. <a href="https://doi.org/10.1007/BFb0080190">https://doi.org/10.1007/BFb0080190</a>.
+</div>
+<div id="ref-hoeffding1963" class="csl-entry" role="listitem">
+Hoeffding, Wassily. 1963. <span>“Probability Inequalities for Sums of Bounded Random Variables.”</span> <em>Journal of the American Statistical Association</em> 58 (301): 13–30.
+</div>
+<div id="ref-huasongtudose2026" class="csl-entry" role="listitem">
+Hua, Dongming Merrick, Antoine Song, and Stefan Tudose. 2026. <span>“On <span>T</span>alagrand’s Convexity Conjecture.”</span> <a href="https://arxiv.org/abs/2605.10908">https://arxiv.org/abs/2605.10908</a>.
+</div>
+<div id="ref-kearnssaul1998" class="csl-entry" role="listitem">
+Kearns, Michael, and Lawrence Saul. 1998. <span>“Large Deviation Methods for Approximate Probabilistic Inference.”</span> In <em>Proceedings of the Fourteenth Conference on Uncertainty in Artificial Intelligence (UAI’98)</em>, 311–19. Madison, Wisconsin: Morgan Kaufmann.
+</div>
+<div id="ref-khribch2026envelope" class="csl-entry" role="listitem">
+Khribch, El Mahdi, and Badr-Eddine Chérief-Abdellatif. 2026a. <span>“Convex Order Under a Tail Envelope.”</span> <a href="https://arxiv.org/abs/2612.04017">https://arxiv.org/abs/2612.04017</a>.
+</div>
+<div id="ref-khribch2026bernstein" class="csl-entry" role="listitem">
+Khribch, El Mahdi, and Badr-Eddine Chérief-Abdellatif. 2026b. <span>“Convex-Order Comparison Under <span>B</span>ernstein Moment Bounds: Sharp Constants and Dimensional Obstructions.”</span> <a href="https://arxiv.org/abs/2609.02398">https://arxiv.org/abs/2609.02398</a>.
+</div>
+<div id="ref-ledouxtalagrand1991" class="csl-entry" role="listitem">
+Ledoux, Michel, and Michel Talagrand. 1991. <em>Probability in <span>B</span>anach Spaces: Isoperimetry and Processes</em>. <span class="nocase">Ergebnisse der Mathematik und ihrer Grenzgebiete, 3. Folge</span> 23. Berlin: Springer-Verlag.
+</div>
+<div id="ref-liu2025" class="csl-entry" role="listitem">
+Liu, Jingbo. 2025. <span>“Simple and Sharp Generalization Bounds via Lifting.”</span> <a href="https://arxiv.org/abs/2508.18682">https://arxiv.org/abs/2508.18682</a>.
+</div>
+<div id="ref-shakedshanthikumar2007" class="csl-entry" role="listitem">
+Shaked, Moshe, and J. George Shanthikumar. 2007. <em>Stochastic Orders</em>. Springer Series in Statistics. Springer.
+</div>
+<div id="ref-song2026" class="csl-entry" role="listitem">
+Song, Antoine. 2026. <span>“Sum of <span>G</span>aussian Vectors and Large Sets.”</span> <a href="https://arxiv.org/abs/2602.22342">https://arxiv.org/abs/2602.22342</a>.
+</div>
+<div id="ref-songtalagrand2026" class="csl-entry" role="listitem">
+Song, Antoine, and Michel Talagrand. 2026. <span>“A Very Short Proof of the Subgaussian Convex-Order Comparison Theorem.”</span> <a href="https://arxiv.org/abs/2610.07876">https://arxiv.org/abs/2610.07876</a>.
+</div>
+<div id="ref-strassen1965" class="csl-entry" role="listitem">
+Strassen, Volker. 1965. <span>“The Existence of Probability Measures with Given Marginals.”</span> <em>The Annals of Mathematical Statistics</em> 36 (2): 423–39.
+</div>
+<div id="ref-talagrand1995" class="csl-entry" role="listitem">
+Talagrand, Michel. 1995. <span>“Are All Sets of Positive Measure Essentially Convex?”</span> In <em>Geometric Aspects of Functional Analysis: Israel Seminar (<span>GAFA</span>) 1992–94</em>, 77:295–310. Operator Theory: Advances and Applications. Birkh<span>ä</span>user. <a href="https://doi.org/10.1007/978-3-0348-9090-8_25">https://doi.org/10.1007/978-3-0348-9090-8_25</a>.
+</div>
+<div id="ref-talagrand2021" class="csl-entry" role="listitem">
+Talagrand, Michel. 2021. <em>Upper and Lower Bounds for Stochastic Processes: Decomposition Theorems</em>. 2nd ed. Vol. 60. <span class="nocase">Ergebnisse der Mathematik und ihrer Grenzgebiete, 3. Folge</span>. Springer. <a href="https://doi.org/10.1007/978-3-030-82595-9">https://doi.org/10.1007/978-3-030-82595-9</a>.
+</div>
+<div id="ref-vanhandel2025" class="csl-entry" role="listitem">
+van Handel, Ramon. 2025. <span>“On the Subgaussian Comparison Theorem.”</span> <a href="https://arxiv.org/abs/2512.18588">https://arxiv.org/abs/2512.18588</a>.
+</div>
+<div id="ref-vershynin2018" class="csl-entry" role="listitem">
+Vershynin, Roman. 2018. <em>High-Dimensional Probability: An Introduction with Applications in Data Science</em>. Cambridge University Press.
+</div>
+<div id="ref-zhang2026" class="csl-entry" role="listitem">
+Zhang, Yihan. 2026. <span>“Sharp One-Dimensional Sub-<span>G</span>aussian Comparison in Convex Order.”</span> <a href="https://arxiv.org/abs/2604.26819">https://arxiv.org/abs/2604.26819</a>.
+</div>
+</div></section></div></main> <!-- /main -->
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal-init { opacity: 0; transform: translateY(14px); }
+    .reveal-in   { opacity: 1; transform: none;
+                   transition: opacity 0.6s ease, transform 0.6s ease; }
+  }
+</style>
+<script>
+  (function () {
+    var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq && mq.matches) return;                 // respect reduced-motion
+    if (!('IntersectionObserver' in window)) return;
+
+    var sel = [
+      '#quarto-document-content > *',
+      '.about-main h2', '.about-main p',
+      '.photo-frame', '.about-links', '.hero-name',
+      '.pub-item', '.talk-item', '.edu-entry',
+      '.painting-section',
+      '.quarto-listing .g-col-1', '.quarto-listing .card'
+    ].join(',');
+
+    var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+    if (!els.length) return;
+
+    // Only hide via JS, so content stays visible if scripts are disabled.
+    els.forEach(function (el) { el.classList.add('reveal-init'); });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('reveal-in');
+          e.target.classList.remove('reveal-init');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+  // Per-page mellowed, colorless painting background (uses this page's own art).
+  (function () {
+    var art = document.querySelector('.featured-painting, .painting-section img');
+    if (!art) return;
+    var src = art.currentSrc || art.getAttribute('src');
+    if (!src) return;
+    var bg = document.createElement('div');
+    bg.className = 'page-bg';
+    bg.style.backgroundImage = 'url("' + src + '")';
+    document.body.insertBefore(bg, document.body.firstChild);
+  })();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/mehdi-khribch\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<input type="hidden" id="giscus-base-theme" value="light">
+<input type="hidden" id="giscus-alt-theme" value="light">
+<script>
+  function loadGiscus() {
+    // Function to get the theme based on body class
+    const getTheme = () => {
+      let baseTheme = document.getElementById('giscus-base-theme').value;
+      let altTheme = document.getElementById('giscus-alt-theme').value;
+      return document.body.classList.contains('quarto-dark') ? altTheme : baseTheme;
+    };
+    const script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    script.async = true;
+    script.dataset.repo = "mehdi-khribch/mehdi-khribch.github.io";
+    script.dataset.repoId = "R_kgDOI6ZiGA";
+    script.dataset.category = "Comments";
+    script.dataset.categoryId = "DIC_kwDOI6ZiGM4C4uew";
+    script.dataset.mapping = "pathname";
+    script.dataset.reactionsEnabled = "1";
+    script.dataset.emitMetadata = "0";
+    script.dataset.inputPosition = "top";
+    script.dataset.theme = getTheme();
+    script.dataset.lang = "en";
+    script.crossOrigin = "anonymous";
+    // Append the script to the desired div instead of at the end of the body
+    document.getElementById("quarto-content").appendChild(script);
+  }
+  loadGiscus();
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Mehdi Khribch</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
