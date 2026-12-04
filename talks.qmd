@@ -10,7 +10,7 @@ resources:
 :::
 
 ::: {.talk-item}
-**PizzMa** --- Invited Talk\
+**Pizzama** --- Invited Talk\
 7 December 2026, Orsay
 :::
 
