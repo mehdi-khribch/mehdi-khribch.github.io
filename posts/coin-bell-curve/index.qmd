@@ -412,7 +412,10 @@ $$
 [Sums.]{.runin} For each $i$, Theorem 1 gives a pair $(X_i', Y_i')$ with the laws of $X_i$ and $Y_i$ and $\mathbb{E}[Y_i' \mid X_i'] = X_i'$. Take the $n$ pairs independent. Condition first on $X_i'$ and on all the other pairs: they are independent of $(X_i', Y_i')$ and tell nothing about $Y_i'$ [@williams1991], so the conditional mean stays $X_i'$. Since $X_1', \dots, X_n'$ are among the variables conditioned on, the tower property then gives
 
 $$
-\mathbb{E}\big[Y_i' \mid X_1', \dots, X_n'\big] \;=\; \mathbb{E}\Big[\,\mathbb{E}\big[Y_i' \mid X_i', (X_j', Y_j')_{j \ne i}\big] \,\Big|\, X_1', \dots, X_n'\Big] \;=\; \mathbb{E}\big[X_i' \mid X_1', \dots, X_n'\big] \;=\; X_i'.
+\begin{aligned}
+\mathbb{E}\big[Y_i' \mid X_1', \dots, X_n'\big] \;&=\; \mathbb{E}\Big[\,\mathbb{E}\big[Y_i' \mid X_i', (X_j', Y_j')_{j \ne i}\big] \,\Big|\, X_1', \dots, X_n'\Big] \\
+&=\; \mathbb{E}\big[X_i' \mid X_1', \dots, X_n'\big] \;=\; X_i'.
+\end{aligned}
 $$
 
 For the stacked vectors $X' = (X_1', \dots, X_n')$ and $Y' = (Y_1', \dots, Y_n')$, which have the laws of $(X_1, \dots, X_n)$ and $(Y_1, \dots, Y_n)$ by independence, this says
