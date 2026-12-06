@@ -25,7 +25,7 @@ Cervantes’ text and Menard’s are verbally identical, but the second is almos
 [Jorge Luis Borges, *Pierre Menard, Author of the Quixote*, translated by James E. Irby]{.attribution}
 :::
 
-Over the past months I have been learning about convex order, a very rich and exciting topic, and with Badr I have been exploring what can be said with it [@khribch2026bernstein; @khribch2026envelope]. I thought it would be of interest to give some account of it through a series of posts, starting with this one.
+Over the past months I have been learning about convex order, a surprisingly rich topic, and with Badr I have been exploring what can be said with it [@khribch2026bernstein; @khribch2026envelope]. A few posts will give some account of it, starting with this one.
 
 A function $f : \mathbb{R}^d \to \mathbb{R}$ is *convex* if its graph lies below each of its chords, that is,
 
@@ -238,7 +238,7 @@ $$
 X \;\le_{\mathrm{cx}}\; c_G\, G.
 $$
 
-Song and Talagrand [-@songtalagrand2026] then found a very short proof. With Badr we ask the same question for Bernstein's moment condition, and for a general tail, with the Gaussian replaced by laws adapted to them. The Gaussian case is the model for both.
+Song and Talagrand [-@songtalagrand2026] then found a very short proof. With Badr we ask the same question for Bernstein's moment condition and for a general tail, with laws adapted to them in place of the Gaussian, which remains the model.
 
 The simplest sub-Gaussian variable is a fair coin $\varepsilon = \pm 1$, called a *Rademacher variable*. A sum $\sum_i \varepsilon_i x_i$ of independent coins with fixed vector coefficients is a *Rademacher sum*, and a family of such sums indexed by a set, whose supremum we study, is a *Bernoulli process*. Rademacher sums are the building block of Ledoux and Talagrand's theory [@ledouxtalagrand1991]. Symmetrisation, which subtracts an independent copy and inserts random signs, reduces sums of independent centred vectors to them. Talagrand's Bernoulli conjecture, proved by Bednorz and Latała, describes the size of Bernoulli processes through a Gaussian part and a part of small $\ell^1$ norm.
 
@@ -414,7 +414,7 @@ $$
 \mathbb{E}\,\Big\|\sum_{i=1}^{N} X_i\Big\|^p \;\le\; (2\pi)^{p/2}\, \mathbb{E}\,\Big\|\sum_{i=1}^{N} g_i X_i\Big\|^p, \qquad \sum_{i=1}^{N} g_i X_i \;\Big|\; X_1, \dots, X_N \;\sim\; \mathcal{N}\Big(0, \sum_{i=1}^{N} X_i X_i^{\top}\Big).
 $$
 
-Independence was used at every step: couplings built coordinate by coordinate combine into one coupling of the whole vector. A sub-Gaussian vector [-@eq-subg] with dependent coordinates offers no such coupling, and the comparison then rests on Talagrand's theory of suprema.
+Independence was used at every step: couplings built coordinate by coordinate combine into one coupling of the whole vector. A sub-Gaussian vector [-@eq-subg] with dependent coordinates offers no such coupling.
 
 ## Suprema of sub-Gaussian vectors
 
@@ -758,7 +758,7 @@ $$ {#eq-chain}
 
 Dudley's bound is, up to constants, the weaker one in which the supremum over $t$ is taken inside the sum over $n$, and the shrinking points show what this costs.
 
-[The converse for $G$.]{.runin} I do not prove this half. The idea is that for $G$ the union bound of chaining is sharp. At one scale it is Sudakov's minoration: a set $H$ of $N$ points at mutual distance at least $\eta$ gives
+[The converse for $G$.]{.runin} I do not prove this half, which is the hard one. The idea is that for $G$ the union bound of chaining is sharp. At one scale it is Sudakov's minoration: a set $H$ of $N$ points at mutual distance at least $\eta$ gives
 
 $$
 \mathbb{E}\max_{t \in H}\langle t, G\rangle \;\ge\; \frac{\eta}{L}\sqrt{\log N},
@@ -823,17 +823,17 @@ The Frobenius norm alone gives $m$, since every entry has variance at most one b
 ```
 
 
-[Why 1987 was not enough.]{.runin} A general convex function is a supremum of affine functions, such as
+[Why 1987 was not enough.]{.runin} A convex function is a supremum of affine functions, such as
 
 $$
 f(x) \;=\; \max_{t \in T}\big(\langle t, x\rangle + b_t\big), \qquad T \text{ finite},\ b_t \in \mathbb{R},
 $$
 
-and its offsets break homogeneity: $f(2x)$ and $2f(x)$ differ in general, and $\gamma_2(T)$ depends on the geometry of $T$ but not on the offsets. In van Handel's words, a form of the majorizing measure theorem for such non-centred Gaussian processes is "already implicitly contained in another, largely forgotten, part of Talagrand's paper" [@vanhandel2025]. Borges's Pierre Menard sets out to write *Don Quixote*, not to copy it, and arrives word for word at chapters that Cervantes had written three centuries earlier. The majorizing measure theorem for $\langle t, G\rangle + b_t$, which van Handel needed, had been written, implicitly, in 1987. Song and Talagrand now rewrite van Handel's theorem without non-centred processes: they reach every convex function from [-@eq-seminorm] alone, through convex sets and the law of large numbers. Talagrand, at least, has the excuse of being Cervantes.
+and the offsets break homogeneity: $f(2x)$ and $2f(x)$ differ in general, and $\gamma_2(T)$ sees the geometry of $T$ but not the offsets. In van Handel's words, a form of the majorizing measure theorem for such non-centred Gaussian processes is "already implicitly contained in another, largely forgotten, part of Talagrand's paper" [@vanhandel2025]. Borges's Pierre Menard sets out to write *Don Quixote*, not to copy it, and arrives word for word at chapters Cervantes had written three centuries before. The majorizing measure theorem for $\langle t, G\rangle + b_t$ that van Handel needed was written, implicitly, in 1987. Song and Talagrand now prove van Handel's theorem without non-centred processes: [-@eq-seminorm] alone, with convex sets and the law of large numbers, reaches every convex function. Talagrand, at least, has the excuse of being Cervantes.
 
 ## The comparison theorem
 
-The seminorm comparison [-@eq-seminorm] holds for every seminorm, in every dimension, with one constant $L_0$. Song and Talagrand extend it to every convex function, which gives van Handel's theorem: the coin comparison [-@eq-coinorder] for every sub-Gaussian vector at once, whatever the dependence between its coordinates, with one universal stretch of the Gaussian.
+The seminorm comparison [-@eq-seminorm] holds in every dimension with one constant $L_0$. Song and Talagrand extend it to every convex function, and this gives van Handel's theorem: the coin comparison [-@eq-coinorder] for every sub-Gaussian vector, whatever the dependence between its coordinates, at the price of one universal stretch of the Gaussian.
 
 ### Stretching the Gaussian
 
