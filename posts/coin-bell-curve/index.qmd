@@ -121,7 +121,7 @@ We follow Song and Talagrand's proof of van Handel's theorem, then find the best
 
 ![Hendrick Avercamp, *Winter Landscape with Ice Skaters*, c. 1608. Rijksmuseum, Amsterdam.](images/avercamp-winter-landscape.jpg){fig-align="center" width="85%" fig-alt="Skaters on a frozen canal."}
 
-## Convex order and Strassen's theorem
+## Convex order as a martingale coupling: Strassen's theorem
 
 We fix the Gaussian notation, with $I_d$ the identity matrix:
 
@@ -191,7 +191,7 @@ Coordinate by coordinate, it makes every vector with independent centred coordin
 
 A centred variable in $[-1,1]$ is below a coin in convex order. An unbounded sub-Gaussian variable is below no coin, so a Gaussian must take the coin's place, and the coin itself must first fit below a Gaussian.
 
-## Rademacher and Gaussian sums
+## The coin inside the Gaussian: Rademacher against Gaussian sums
 
 The coin and $g$ are both centred with variance one, and two convex tests point in opposite directions:
 
@@ -279,7 +279,7 @@ $$
 
 Independence carried every step: couplings built coordinate by coordinate combine into one coupling of the whole vector. For a sub-Gaussian vector [-@eq-subg] with dependent coordinates no such coupling is in sight, and we turn to Talagrand.
 
-## Talagrand's suprema
+## Comparing suprema of sub-Gaussian and Gaussian vectors
 
 Suprema already appear in the coin comparison [-@eq-rademacher]: a norm of a Rademacher sum is the supremum of a family of Rademacher sums indexed by $t$, a Bernoulli process,
 
@@ -307,7 +307,7 @@ $$
 \mathbb{E}\langle \theta, X\rangle \;=\; 0, \qquad\qquad \operatorname{Var}\langle \theta, X\rangle \;\le\; |\theta|^2 \qquad\text{for all } \theta \in \mathbb{R}^d.
 $$
 
-### Suprema, seminorms and homogeneity
+### Seminorms are suprema of linear functions
 
 For a nonempty bounded set $T \subset \mathbb{R}^d$ of directions, the supremum of linear functions $\|x\|_T = \sup_{t \in T}\langle t, x\rangle$ is finite, and
 
@@ -360,7 +360,7 @@ $$
 
 We write $X_t = \langle t, X\rangle$, so that $\|X\|_T = \sup_{t \in T} X_t$. Homogeneity is what Talagrand's theory exploits: the increments $X_s - X_t = \langle s - t, X\rangle$ are again projections, with Gaussian tails at the scale $|s - t|$ ([-@eq-incr] below), so the Euclidean geometry of $T$ decides the size of the supremum. An offset, as in the affine function $\langle t, x\rangle + b_t$, would shift each increment by $b_s - b_t$, which $|s - t|$ does not take into account. Offsets are the obstacle that Song and Talagrand go around.
 
-### Counting points, then weighting them
+### From counting points to weighting them
 
 [A union bound.]{.runin} Let $T$ have $N \ge 2$ points of length at most one. Jensen's inequality, the bound of a maximum by a sum, and [-@eq-subg] give, for every $\lambda > 0$,
 
@@ -432,7 +432,7 @@ $$
 
 Talagrand wrote this functional in terms of partitions [@talagrand2021, Section 3.1]: roughly, at most $2^{2^n}$ disjoint balls can have mass at least $2^{-2^n}$, each costs about $\sqrt{\log 2^{2^n}} \asymp 2^{n/2}$ in the integral, and these balls become the pieces of the $n$-th partition.
 
-### Admissible partitions
+### Admissible partitions and Talagrand's functional
 
 An *admissible sequence* is an increasing sequence $(A_n)_{n \ge 0}$ of partitions of $T$, each piece of $A_{n+1}$ inside a piece of $A_n$, with
 
@@ -491,7 +491,7 @@ $$
 
 Hence $\gamma_2(T) < 17$, and chaining [-@eq-chain] below bounds the expected supremum by $85$ for every $d$: a poor constant next to $2.5$, but one that does not grow.
 
-### Chaining and its converse
+### Chaining, and why Gaussian suprema match it
 
 [Chaining.]{.runin} We fix $t_0$ in $T$, choose a point in each piece of each $A_n$, and write $\pi_n(t)$ for the point chosen in $A_n(t)$, with $\pi_0(t) = t_0$. Both $\pi_n(t)$ and $\pi_{n-1}(t)$ lie in $A_{n-1}(t)$, and the process telescopes:
 
@@ -562,7 +562,7 @@ where $\gamma_2(T)$ is the functional [-@eq-gamma2] [@talagrand1987; @talagrand2
 
 The geometry of $T$ alone thus decides the size of a Gaussian supremum. The upper half is chaining [-@eq-chain] for $G$, and we use only the lower bound of Theorem 2, which is used through [-@eq-seminorm].
 
-### The seminorm comparison
+### Expected seminorms: sub-Gaussian against Gaussian
 
 For a seminorm $\|\cdot\|$ with dual unit ball $T$,
 
@@ -591,11 +591,11 @@ $$
 
 and its offsets break homogeneity: $f(2x)$ and $2f(x)$ differ in general, and $\gamma_2(T)$ depends on the geometry of $T$ but not on the offsets. In van Handel's words, a form of the majorizing measure theorem for such non-centred Gaussian processes is "already implicitly contained in another, largely forgotten, part of Talagrand's paper" [@vanhandel2025]. Borges's Pierre Menard sets out to write *Don Quixote*, not to copy it, and arrives word for word at chapters that Cervantes had written three centuries earlier. The majorizing measure theorem for $\langle t, G\rangle + b_t$, which van Handel needed, had been written, implicitly, in 1987. Now Song and Talagrand rewrite van Handel's theorem, avoiding non-centred processes altogether: they reach every convex function from [-@eq-seminorm] alone, through convex sets and the law of large numbers. Talagrand, at least, has the excuse of being Cervantes.
 
-## The comparison theorem and its very short proof
+## The sub-Gaussian comparison theorem and its very short proof
 
 The seminorm comparison [-@eq-seminorm] holds for every seminorm, in every dimension, with one constant $L_0$. Song and Talagrand carry it to every convex function, and what comes out is van Handel's theorem: the coin comparison [-@eq-coinorder] for every sub-Gaussian vector at once, whatever the dependence between its coordinates, at the price of one universal stretch of the Gaussian.
 
-### The theorem
+### Statement: domination by a stretched Gaussian
 
 ::: {.callout-note appearance="simple" icon=false}
 ## Theorem 3 (sub-Gaussian comparison; van Handel, 2025; Song and Talagrand, 2026)
@@ -640,7 +640,7 @@ $$
 
 and each $c_G\,G_j$ is $G_j$ added to itself $c_G$ times, so every sub-Gaussian vector is a sum of $3c_G$ standard Gaussian vectors. Song had shown that such a decomposition, with a universal number of summands, is equivalent to Talagrand's convexity problem, whether sets of positive Gaussian measure become essentially convex once we add a few copies of them together [@talagrand1995; @song2026]. The problem is therefore solved. The coin returns in the second application: the 2026 revision of Liu's paper reports that Theorem 3 is a main ingredient in a short proof of the Bernoulli theorem of Bednorz and Latała, generated by an internal model at OpenAI [@liu2025].
 
-### From seminorms to convex functions
+### From seminorms to convex functions by averaging copies
 
 [The route.]{.runin} The proof has three steps, [-@eq-seminorm], Lemma 4 below and Theorem 3, each reduced to the one before:
 
@@ -763,7 +763,7 @@ $$
 
 The means depend neither on $\delta$ nor on $M$, so letting $\delta \to 0$ gives $m_X \le m_G$, which is [-@eq-thm] for finite maxima, and by [-@eq-finmax] for every convex $f$. $\square$
 
-### Proof of Lemma 4
+### Proof of Lemma 4: a set of large Gaussian mass catches X
 
 For a symmetric set we pass to its gauge, a seminorm: Borell's lemma bounds its Gaussian mean, [-@eq-seminorm] moves the bound to $X$, and Markov's inequality returns to the set. A general set reduces to its symmetric part. Nothing depends on the dimension $d$.
 
@@ -861,7 +861,7 @@ The level $7/8$ is chosen so that $C'$ still has Gaussian mass at least $3/4$. $
 
 In dimension one we can do better than a universal constant.
 
-## The best constant on the line
+## The best constant on the line: the coin is the worst case
 
 On the line the constant of Theorem 3 can be named, and no sub-Gaussian law needs more stretching than a fair coin. For each dimension $d$, let $c_{\mathrm{mgf}}(d)$ be the smallest $c$ such that
 
@@ -869,7 +869,7 @@ $$
 X \;\le_{\mathrm{cx}}\; c\,G \qquad\text{for every sub-Gaussian } X \text{ in } \mathbb{R}^d,
 $$
 
-so that Theorem 3 reads $c_{\mathrm{mgf}}(d) \le c_G$. The coin is sub-Gaussian, since $\cosh\lambda \le e^{\lambda^2/2}$, so [-@eq-sharp] gives $c_{\mathrm{mgf}}(1) \ge \sqrt{\pi/2}$, and Zhang proved equality [@zhang2026]. For the tail definition of the section on Talagrand's suprema, Davis and Power found the best constant on the line, about $2.30952$ [@davispower2026].
+so that Theorem 3 reads $c_{\mathrm{mgf}}(d) \le c_G$. The coin is sub-Gaussian, since $\cosh\lambda \le e^{\lambda^2/2}$, so [-@eq-sharp] gives $c_{\mathrm{mgf}}(1) \ge \sqrt{\pi/2}$, and Zhang proved equality [@zhang2026]. For the tail definition of sub-Gaussianity used for suprema, Davis and Power found the best constant on the line, about $2.30952$ [@davispower2026].
 
 ::: {.callout-note appearance="simple" icon=false}
 ## Theorem 5 (sharp constant in dimension one; Zhang, 2026)
