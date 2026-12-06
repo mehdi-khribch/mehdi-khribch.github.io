@@ -18,15 +18,16 @@ jobs:
       - name: Check for new blog posts
         id: check
         run: |
-          # Check if any posts/ files changed in the triggering commit
-          CHANGED=$(git diff --name-only HEAD~1 HEAD -- 'posts/*/index.qmd' 2>/dev/null || echo "")
+          # Notify only when a post is ADDED in the triggering commit (diff-filter=A).
+          # Edits to an existing post, however large, never send an email.
+          CHANGED=$(git diff --diff-filter=A --name-only HEAD~1 HEAD -- 'posts/*/index.qmd' 2>/dev/null || echo "")
           if [ -z "$CHANGED" ]; then
-            echo "No new blog posts detected."
+            echo "No new blog posts detected (edits to existing posts do not notify)."
             echo "has_new_post=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
-          echo "Changed post files: $CHANGED"
+          echo "New post files: $CHANGED"
           echo "has_new_post=true" >> "$GITHUB_OUTPUT"
 
           # Extract the first changed post directory
