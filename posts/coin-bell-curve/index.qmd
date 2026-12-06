@@ -584,16 +584,13 @@ $$
 \varepsilon \le_{\mathrm{cx}} c\,g \quad\Longrightarrow\quad 1 = \mathbb{E}|\varepsilon| \;\le\; \mathbb{E}|c\,g| = c\sqrt{\frac{2}{\pi}} \quad\Longrightarrow\quad c \ge \sqrt{\frac{\pi}{2}}.
 $$ {#eq-sharp}
 
-The coupling works one coordinate at a time. Let $g_1, \dots, g_N$ be independent standard Gaussian variables, with $\varepsilon_i = \operatorname{sgn} g_i$. The vector of signs is independent of the vector of sizes, so [-@eq-coin] holds in each coordinate given all the signs, and [-@eq-jensen] gives
+Let $g_1, \dots, g_N$ be independent standard Gaussian variables and $\varepsilon_1, \dots, \varepsilon_N$ independent fair coins. The coin comparison [-@eq-coinorder] holds in each coordinate, so stability under sums, with $X_i = \varepsilon_i$ and $Y_i = \sqrt{\pi/2}\,g_i$, gives
 
 $$
-\begin{aligned}
-\mathbb{E}\Big[\sqrt{\frac{\pi}{2}}\,(g_1, \dots, g_N) \,\Big|\, \varepsilon_1, \dots, \varepsilon_N\Big] &= (\varepsilon_1, \dots, \varepsilon_N), \\
-(\varepsilon_1, \dots, \varepsilon_N) &\le_{\mathrm{cx}} \sqrt{\frac{\pi}{2}}\,(g_1, \dots, g_N).
-\end{aligned}
+(\varepsilon_1, \dots, \varepsilon_N) \;\le_{\mathrm{cx}}\; \sqrt{\frac{\pi}{2}}\,(g_1, \dots, g_N),
 $$ {#eq-coinvec}
 
-A linear map preserves the coupling, so for vectors $x_1, \dots, x_N$ in $\mathbb{R}^d$,
+and, with the vectors $x_1, \dots, x_N$ of $\mathbb{R}^d$ as coefficients,
 
 $$
 \sum_{i=1}^{N} \varepsilon_i x_i \;\le_{\mathrm{cx}}\; \sqrt{\frac{\pi}{2}} \sum_{i=1}^{N} g_i x_i.
