@@ -2133,13 +2133,19 @@ $$
 S_X(t) \;\le\; S_{cg}(t) \qquad\text{for every sub-Gaussian } X \text{ and } t \in \mathbb{R}.
 $$ {#eq-target}
 
-[Two points.]{.runin} At a threshold $t_1$, the quantity $S_X(t_1)$ depends only on the event
+[Two points.]{.runin} At a threshold $t_1$, the stop-loss function sees only the event that $X$ exceeds it. Write
 
 $$
-A \;=\; \{X > t_1\},
+A \;=\; \{X > t_1\}, \qquad\qquad p \;=\; \mathbb{P}(A), \qquad\qquad a \;=\; \mathbb{E}[X \mid A],
 $$
 
-through its mass $p$ and the mean of $X$ on it. Reflecting $X$ if necessary, we may assume $0 < p \le 1/2$, the case $p = 0$ being trivial. Averaging $X$ over $A$ and over its complement gives a centred law with two atoms,
+for this event, its mass, and the mean of $X$ on it. Since $(X - t_1)_+ = (X - t_1)\,\mathbb{1}_A$,
+
+$$
+S_X(t_1) \;=\; \mathbb{E}\big[(X - t_1)\,\mathbb{1}_A\big] \;=\; p\,(a - t_1).
+$$
+
+The threshold thus knows $X$ only through the pair $(p, a)$: how much mass lies above $t_1$, and where it sits on average. How the mass is spread above and below does not matter at $t_1$, so we may replace $X$ by its average on each side, a variable with two values that spreads less and has the same stop-loss value at $t_1$. Reflecting $X$ if necessary, we may assume $0 < p \le 1/2$, the case $p = 0$ being trivial. Averaging $X$ over $A$ and over its complement gives a centred law with two atoms,
 
 $$
 Y \;\overset{\mathrm{d}}{=}\; \nu\,(\xi - p), \qquad a \;=\; (1-p)\,\nu \;>\; t_1 \;\ge\; b \;=\; -p\,\nu,
@@ -2233,17 +2239,29 @@ The bound is attained: Kearns and Saul found the best sub-Gaussian coefficient o
 <details class="unroll"><summary data-kind="Proof"><span class="t">Where the bound on the upper atom comes from</span><span class="credit">Kearns and Saul (1998)</span></summary>
 ```
 
-One frequency is enough to bound the spread: the frequency at which the law of $Y$ reweighted by $e^{\lambda Y}$ gives the upper atom the mass $1-p$ and the lower atom the mass $p$, so that the moment generating function has a closed form. For $p < 1/2$ this frequency and the log-odds are
+[The frequency.]{.runin} To bound the spread $\nu = a - b$, the hypothesis at one frequency is enough, chosen so that the moment generating function has a closed form. Reweighting the law of $Y$ by $e^{\lambda Y}$ gives the upper and the lower atom the masses
 
 $$
-\lambda \;=\; \frac{2\vartheta}{\nu}, \qquad \vartheta \;=\; \log\frac{1-p}{p} \;>\; 0, \qquad p\,e^{\vartheta} \;=\; 1 - p,
+q_a \;=\; \frac{p\,e^{\lambda a}}{\mathbb{E}e^{\lambda Y}}, \qquad\qquad q_b \;=\; \frac{(1-p)\,e^{\lambda b}}{\mathbb{E}e^{\lambda Y}},
 $$
 
-and since
+and we choose $\lambda$ so that the two masses are exchanged, $q_a = 1 - p$ and $q_b = p$. Their ratio fixes it, for $p < 1/2$:
+
+$$
+\begin{aligned}
+\frac{q_a}{q_b} \;=\; \frac{p}{1-p}\,e^{\lambda\nu} \;=\; \frac{1-p}{p}
+\quad&\Longleftrightarrow\quad e^{\lambda\nu} \;=\; \Big(\frac{1-p}{p}\Big)^{2} \\
+&\Longleftrightarrow\quad \lambda \;=\; \frac{2\vartheta}{\nu}, \qquad \vartheta \;=\; \log\frac{1-p}{p} \;>\; 0,
+\end{aligned}
+$$
+
+so that $p\,e^{\vartheta} = 1 - p$. Since $a = (1-p)\,\nu$ and $b = -p\,\nu$,
 
 $$
 \lambda a \;=\; 2\vartheta(1-p) \qquad\text{and}\qquad \lambda b \;=\; -2\vartheta p,
 $$
+
+and the moment generating function is
 
 $$
 \mathbb{E}e^{\lambda Y} \;=\; e^{-2\vartheta p}\big(p\,e^{2\vartheta} + 1 - p\big) \;\overset{(a)}{=}\; e^{-2\vartheta p}\big((1-p)\,e^{\vartheta} + p\,e^{\vartheta}\big) \;=\; e^{(1-2p)\vartheta},
