@@ -2090,22 +2090,22 @@ $$
 S_X(t) \;\le\; S_{cg}(t) \qquad\text{for every sub-Gaussian } X \text{ and } t \in \mathbb{R}.
 $$ {#eq-target}
 
-[Two points.]{.runin} At a threshold $t$, the quantity $S_X(t)$ depends only on the event
+[Two points.]{.runin} At a threshold $t_1$, the quantity $S_X(t_1)$ depends only on the event
 
 $$
-A \;=\; \{X > t\},
+A \;=\; \{X > t_1\},
 $$
 
 through its mass $p$ and the mean of $X$ on it. Reflecting $X$ if necessary, we may assume $0 < p \le 1/2$, the case $p = 0$ being trivial. Averaging $X$ over $A$ and over its complement gives a centred law with two atoms,
 
 $$
-Y \;\overset{\mathrm{d}}{=}\; \nu\,(\xi - p), \qquad a \;=\; (1-p)\,\nu \;>\; t \;\ge\; b \;=\; -p\,\nu,
+Y \;\overset{\mathrm{d}}{=}\; \nu\,(\xi - p), \qquad a \;=\; (1-p)\,\nu \;>\; t_1 \;\ge\; b \;=\; -p\,\nu,
 $$
 
-where $\xi$ is a Bernoulli variable of parameter $p$ and $a$ and $b$ are the upper and the lower atom. This $Y$ satisfies $Y \le_{\mathrm{cx}} X$, hence is sub-Gaussian, and $S_Y(t) = S_X(t)$. It remains to prove
+where $\xi$ is a Bernoulli variable of parameter $p$ and $a$ and $b$ are the upper and the lower atom. This $Y$ satisfies $Y \le_{\mathrm{cx}} X$, hence is sub-Gaussian, and $S_Y(t_1) = S_X(t_1)$. It remains to prove
 
 $$
-S_Y(t) \;\le\; S_{cg}(t).
+S_Y(t_1) \;\le\; S_{cg}(t_1).
 $$
 
 ```{=html}
@@ -2115,34 +2115,34 @@ $$
 [Reflection.]{.runin} The problem is symmetric under the change of sign of $x$: $-X$ satisfies the hypothesis whenever $X$ does, and $-cg$ has the law of $cg$. For a centred variable $Z$, a hinge and its mirror image differ by an affine term,
 
 $$
-S_{-Z}(-t) \;=\; \mathbb{E}(t - Z)_+ \;=\; S_Z(t) + t, \qquad \mathbb{E}Z = 0.
+S_{-Z}(-t_1) \;=\; \mathbb{E}(t_1 - Z)_+ \;=\; S_Z(t_1) + t_1, \qquad \mathbb{E}Z = 0.
 $$
 
-Applied to $Z = X$ and $Z = cg$, this adds the same $t$ to both sides of ([-@eq-target]), so ([-@eq-target]) for $(X, t)$ is ([-@eq-target]) for $(-X, -t)$. Reflection turns the mass above the threshold into the mass below it,
+Applied to $Z = X$ and $Z = cg$, this adds the same $t_1$ to both sides of ([-@eq-target]), so ([-@eq-target]) for $(X, t_1)$ is ([-@eq-target]) for $(-X, -t_1)$. Reflection turns the mass above the threshold into the mass below it,
 
 $$
-\mathbb{P}(-X > -t) \;=\; \mathbb{P}(X < t) \;\le\; 1 - \mathbb{P}(X > t),
+\mathbb{P}(-X > -t_1) \;=\; \mathbb{P}(X < t_1) \;\le\; 1 - \mathbb{P}(X > t_1),
 $$
 
 so one of the two pairs has mass at most $1/2$ above its threshold. We fix that pair for the rest of the proof:
 
 $$
-A \;=\; \{X > t\}, \qquad\qquad 0 \;<\; p \;=\; \mathbb{P}(A) \;\le\; \frac{1}{2},
+A \;=\; \{X > t_1\}, \qquad\qquad 0 \;<\; p \;=\; \mathbb{P}(A) \;\le\; \frac{1}{2},
 $$
 
 the case $p = 0$ being trivial, since then
 
 $$
-S_X(t) \;=\; 0 \;\le\; S_{cg}(t).
+S_X(t_1) \;=\; 0 \;\le\; S_{cg}(t_1).
 $$
 
-[Two points, by conditioning.]{.runin} At the threshold, $S_X(t)$ sees only the mass $p$ above $t$ and the mean of $X$ there, so we may average $X$ on each side of $t$ and compute with two atoms:
+[Two points, by conditioning.]{.runin} At the threshold, $S_X(t_1)$ sees only the mass $p$ above $t_1$ and the mean of $X$ there, so we may average $X$ on each side of $t_1$ and compute with two atoms:
 
 $$
-Y \;=\; \mathbb{E}[X \mid \mathbb{1}_A] \;=\; \begin{cases} a = \mathbb{E}[X \mid A] & \text{on } A, \\ b = \mathbb{E}[X \mid A^{\mathrm{c}}] & \text{on } A^{\mathrm{c}}, \end{cases} \qquad\qquad b \;\le\; t \;<\; a,
+Y \;=\; \mathbb{E}[X \mid \mathbb{1}_A] \;=\; \begin{cases} a = \mathbb{E}[X \mid A] & \text{on } A, \\ b = \mathbb{E}[X \mid A^{\mathrm{c}}] & \text{on } A^{\mathrm{c}}, \end{cases} \qquad\qquad b \;\le\; t_1 \;<\; a,
 $$
 
-since $X > t$ on $A$ and $X \le t$ off it, two events of positive probability. Conditioning reduces spread: $Y = \mathbb{E}[X \mid \mathbb{1}_A]$ is a conditional average of $X$, so
+since $X > t_1$ on $A$ and $X \le t_1$ off it, two events of positive probability. Conditioning reduces spread: $Y = \mathbb{E}[X \mid \mathbb{1}_A]$ is a conditional average of $X$, so
 
 $$
 Y \;\le_{\mathrm{cx}}\; X.
@@ -2154,10 +2154,10 @@ $$
 \mathbb{E}e^{\lambda Y} \;\le\; \mathbb{E}e^{\lambda X} \;\le\; e^{\lambda^2/2} \qquad\text{for every } \lambda \in \mathbb{R}.
 $$
 
-At the threshold nothing is lost, since $X$ and $Y$ both exceed $t$ exactly on $A$, where $Y$ equals $a$, the mean of $X$ on $A$:
+At the threshold nothing is lost, since $X$ and $Y$ both exceed $t_1$ exactly on $A$, where $Y$ equals $a$, the mean of $X$ on $A$:
 
 $$
-S_Y(t) \;=\; p\,(a - t) \;=\; \mathbb{E}\big[(X - t)\,\mathbb{1}_A\big] \;=\; S_X(t).
+S_Y(t_1) \;=\; p\,(a - t_1) \;=\; \mathbb{E}\big[(X - t_1)\,\mathbb{1}_A\big] \;=\; S_X(t_1).
 $$
 
 The variable $Y$ is centred like $X$, so its spread
@@ -2363,7 +2363,7 @@ $$
 By ([-@eq-amax]) and [Lemma 6](#lemma-zhang), then by the conditioning step and the test ([-@eq-tailmean]),
 
 $$
-a \;\le\; a_{\max}(p) \;\le\; c\,e_g(p), \qquad\qquad S_X(t) \;=\; S_Y(t) \;\le\; S_{cg}(t).
+a \;\le\; a_{\max}(p) \;\le\; c\,e_g(p), \qquad\qquad S_X(t_1) \;=\; S_Y(t_1) \;\le\; S_{cg}(t_1).
 $$
 
 The reflection covers the thresholds with more than half the mass above, so ([-@eq-target]) holds, and ([-@eq-stoploss]) gives
