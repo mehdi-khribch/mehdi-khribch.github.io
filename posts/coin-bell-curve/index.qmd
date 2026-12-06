@@ -1,6 +1,6 @@
 ---
 title: "Pierre Menard, Author of the Comparison Theorem"
-subtitle: "Convex order, Strassen's theorem, and the very short proof that sub-Gaussian vectors are averages of stretched Gaussian ones"
+subtitle: "Convex order, Strassen's theorem, and the very short proof that sub-Gaussian vectors are conditional averages of stretched Gaussian vectors"
 description: "The coin inside the Gaussian, Talagrand's suprema, and the sub-Gaussian comparison theorem."
 date: "2026-12-04"
 image: images/avercamp-winter-landscape.jpg
@@ -27,7 +27,7 @@ Cervantes’ text and Menard’s are verbally identical, but the second is almos
 
 Over the past months I have been learning about convex order, a very rich and exciting topic, and with Badr I have been exploring what can be said with it [@khribch2026bernstein; @khribch2026envelope]. I thought it would be of interest to give some account of it through a series of posts, starting with this one.
 
-A function $f : \mathbb{R}^d \to \mathbb{R}$ is *convex* when every chord of its graph lies above the graph:
+A function $f : \mathbb{R}^d \to \mathbb{R}$ is *convex* if its graph lies below each of its chords, that is,
 
 $$
 f\big(\lambda x + (1-\lambda)\,y\big) \;\le\; \lambda f(x) + (1-\lambda) f(y) \qquad (x, y \in \mathbb{R}^d,\ 0 \le \lambda \le 1).
@@ -39,13 +39,13 @@ $$
 f(b) \;\le\; f(a) + \frac{f(c) - f(a)}{c - a}\,(b - a),
 $$
 
-and this holds for all $a < b < c$ exactly when the slopes of chords increase with their endpoints:
+and, for all $a < b < c$, this is equivalent to the slope of a chord increasing with each of its endpoints:
 
 $$
 \frac{f(b) - f(a)}{b - a} \;\le\; \frac{f(c) - f(a)}{c - a} \;\le\; \frac{f(c) - f(b)}{c - b}.
 $$
 
-Fix $a$ and let $b$ decrease to $a$. The first slope decreases, and it stays above the slope of every chord that ends at $a$ from the left, so the right derivative exists and gives a tangent:
+Fix $a$ and let $b$ decrease to $a$. The slope of the chord from $a$ to $b$ decreases, and it is bounded below by the slope of any chord ending at $a$ from the left. It therefore has a limit, the right derivative, and the tangent it defines lies below the graph:
 
 $$
 \begin{aligned}
@@ -54,9 +54,9 @@ f(b) &\ge f(a) + f'_+(a)\,(b - a) \qquad\text{for every } b.
 \end{aligned}
 $$
 
-![A convex function and three points $a < b < c$. Between $a$ and $c$ the graph lies below the chord from $a$ to $c$. That chord has a larger slope than the chord from $a$ to $b$, and the tangent at $a$, of slope $f'_+(a)$ (dashed), has a smaller slope than both: it is the limit of the chords from $a$ as the other endpoint decreases to $a$.](images/fig10_chords.png){#fig-chords width="62%" fig-align="center" fig-alt="A convex curve with two chords from the same point, the second steeper, and a tangent at that point flatter than both."}
+![A convex function, three points $a < b < c$, and the chords from $a$. The chord from $a$ to $c$ lies above the graph and has a larger slope than the chord from $a$ to $b$. The tangent at $a$ (dashed), of slope $f'_+(a)$, is the limit of the chords from $a$ as the other endpoint decreases to $a$, and its slope is smaller than both.](images/fig10_chords.png){#fig-chords width="62%" fig-align="center" fig-alt="A convex curve with two chords from the same point, the second steeper, and a tangent at that point flatter than both."}
 
-In $\mathbb{R}^d$ the same holds along every line, with the right derivative in the direction $v$,
+In $\mathbb{R}^d$ the same holds along every line. The right derivative in the direction $v$ gives the tangent inequality:
 
 $$
 f'_+(x; v) \;=\; \lim_{t \downarrow 0}\, \frac{f(x + tv) - f(x)}{t}, \qquad\qquad f(y) \;\ge\; f(x) + f'_+(x; y - x).
@@ -66,19 +66,19 @@ Convexity is also equivalent to each of the following:
 
 ![](images/fig11_characterizations.png){fig-align="center" width="80%" fig-alt="Four equivalent descriptions of a convex function f. Epigraph: the set of pairs (x, r) with f(x) at most r is convex. Tangents: f(x) is the supremum over q of f(q) plus the inner product of a slope s_q with x minus q. Jensen: f of the expectation of X is at most the expectation of f(X), for every integrable X. Curvature: the second derivative is nonnegative, the Hessian is positive semidefinite in dimension d, when f is twice differentiable."}
 
-The sublevel sets $\{f \le r\}$ of a convex function are convex, and convexity is preserved by maxima, by nonnegative combinations, by composition $f(Ax + b)$ with an affine map, and by $x \mapsto \psi(\|x\|)$ for a norm $\|\cdot\|$ and a convex nondecreasing $\psi$.
+Convexity is preserved by maxima, by nonnegative combinations, by composition $f(Ax + b)$ with an affine map, and by $x \mapsto \psi(\|x\|)$ for a norm $\|\cdot\|$ and a convex nondecreasing $\psi$. The sublevel sets $\{f \le r\}$ of a convex function are convex.
 
 Two random vectors can share a mean and still spread differently around it, like $X$ and $Y$ in @fig-convex. A convex function charges more for distant values than it saves on nearby ones, so convex order compares spread by asking every convex function at once.
 
-![Two laws with the same mean, $X = \pm 1$ and $Y = \pm 2$, each sign with probability $1/2$, and a convex function $f$. The expectation $\mathbb{E}f$ is the height of the midpoint of the chord between the values of $f$ at the two atoms. The farther the atoms lie from the mean, the higher the midpoint: here $f(0) \le \mathbb{E}f(X) \le \mathbb{E}f(Y)$, and convex order asks for such inequalities for every convex $f$.](images/fig9_convex.png){#fig-convex width="62%" fig-align="center" fig-alt="A convex curve with two chords, a short one and a long one, whose midpoints above the common mean rise with the length of the chord."}
+![Two laws with the same mean, $X = \pm 1$ and $Y = \pm 2$, each sign with probability $1/2$, and a convex function $f$. The expectation $\mathbb{E}f$ is the height of the midpoint of the chord joining the two points of the graph above the atoms. The farther the atoms lie from the mean, the higher the midpoint: here $f(0) \le \mathbb{E}f(X) \le \mathbb{E}f(Y)$, and convex order asks for such inequalities for every convex $f$.](images/fig9_convex.png){#fig-convex width="62%" fig-align="center" fig-alt="A convex curve with two chords, a short one and a long one, whose midpoints above the common mean rise with the length of the chord."}
 
-For integrable random vectors $X$ and $Y$ in $\mathbb{R}^d$, and convex functions finite on $\mathbb{R}^d$ (conventions that hold throughout), we write [@shakedshanthikumar2007]
+Throughout, random vectors are integrable and convex functions are finite on $\mathbb{R}^d$. We say that $X$ is smaller than $Y$ in the *convex order* [@shakedshanthikumar2007], and write
 
 $$
 X \le_{\mathrm{cx}} Y \quad\Longleftrightarrow\quad \mathbb{E} f(X) \le \mathbb{E} f(Y) \quad\text{for every convex } f : \mathbb{R}^d \to \mathbb{R}.
 $$ {#eq-cx}
 
-Both sides lie in $(-\infty, +\infty]$, since a convex function lies above an affine one. The tests $\pm\langle u, x\rangle$ fix the mean, and the other tests measure spread:
+Both sides lie in $(-\infty, +\infty]$, since a convex function is bounded below by an affine one. The affine tests $\pm\langle u, x\rangle$ force the means to agree, and the other tests measure spread:
 
 $$
 \begin{array}{rcl}
@@ -90,9 +90,9 @@ f(x) = (\langle u, x\rangle - t)_+ & \Longrightarrow & \mathbb{E}(\langle u, X\r
 \end{array}
 $$
 
-where $|\cdot|$ is always the Euclidean norm, $\|\cdot\|$ any norm, and $(x)_+ = \max(x, 0)$; the exponential tests compare moment generating functions. For instance, if $X \le_{\mathrm{cx}} g$ with $g$ a standard Gaussian variable, then $X$ is centred, has variance at most one, and, by Markov's inequality applied to $e^{\lambda X}$, satisfies $\mathbb{P}(X > t) \le e^{-t^2/2}$ for $t > 0$.
+where $|\cdot|$ is always the Euclidean norm, $\|\cdot\|$ any norm, and $(x)_+ = \max(x, 0)$; the exponential tests compare moment generating functions. For instance, if $X \le_{\mathrm{cx}} g$ with $g$ a standard Gaussian variable, then $X$ is centred and has variance at most one. Markov's inequality applied to $e^{\lambda X}$ also gives $\mathbb{P}(X > t) \le e^{-t^2/2}$ for $t > 0$.
 
-The reference is the Gaussian, the limit of sums of many small independent pieces. We call a random vector $X$ in $\mathbb{R}^d$ *sub-Gaussian* when each of its projections has a moment generating function below the Gaussian one:
+The reference law is the Gaussian, the limit of sums of many small independent terms. We call a random vector $X$ in $\mathbb{R}^d$ *sub-Gaussian* when each of its projections has a moment generating function below the Gaussian one:
 
 $$
 \mathbb{E}\, e^{\langle \theta, X\rangle} \;\le\; \mathbb{E}\, e^{\langle \theta, G\rangle} \;=\; e^{|\theta|^2/2} \qquad\text{for all } \theta \in \mathbb{R}^d, \qquad G \sim \mathcal{N}(0, I_d).
@@ -104,13 +104,13 @@ $$
 X \;\le_{\mathrm{cx}}\; c_G\, G.
 $$
 
-Song and Talagrand [-@songtalagrand2026] then found a very short proof. With Badr we ask the same question with the Gaussian replaced by laws adapted to Bernstein's moment condition or to a general tail; the Gaussian case comes first.
+Song and Talagrand [-@songtalagrand2026] then found a very short proof. With Badr we ask the same question for Bernstein's moment condition, and for a general tail, with the Gaussian replaced by laws adapted to them. The Gaussian case is the model for both.
 
-The simplest sub-Gaussian variable is a fair coin $\varepsilon = \pm 1$, called a *Rademacher variable*. A sum $\sum_i \varepsilon_i x_i$ of independent coins with fixed vector coefficients is a *Rademacher sum*, and a family of such sums indexed by a set, whose supremum we study, is a *Bernoulli process*. They are the building block of Ledoux and Talagrand's theory [@ledouxtalagrand1991]: symmetrisation, which subtracts an independent copy and inserts random signs, reduces sums of independent centred vectors to them, and Talagrand's Bernoulli conjecture, proved by Bednorz and Latała, describes the size of Bernoulli processes through a Gaussian part and a part of small $\ell^1$ norm.
+The simplest sub-Gaussian variable is a fair coin $\varepsilon = \pm 1$, called a *Rademacher variable*. A sum $\sum_i \varepsilon_i x_i$ of independent coins with fixed vector coefficients is a *Rademacher sum*, and a family of such sums indexed by a set, whose supremum we study, is a *Bernoulli process*. Rademacher sums are the building block of Ledoux and Talagrand's theory [@ledouxtalagrand1991]. Symmetrisation, which subtracts an independent copy and inserts random signs, reduces sums of independent centred vectors to them. Talagrand's Bernoulli conjecture, proved by Bednorz and Latała, describes the size of Bernoulli processes through a Gaussian part and a part of small $\ell^1$ norm.
 
-Gaussian sums dominate Rademacher sums, but the proof leans on independence. A sub-Gaussian vector controls only its projections, its coordinates may depend on each other in any way, and the comparison then needs Talagrand's theory of suprema, since a convex function is a supremum of affine ones.
+Gaussian sums, stretched by $\sqrt{\pi/2}$, dominate Rademacher sums, but the proof uses independence. For a sub-Gaussian vector only the projections are controlled, and the coordinates may depend on each other in any way. The comparison then needs Talagrand's theory of suprema, since a convex function is a supremum of affine functions.
 
-We follow Song and Talagrand's proof of van Handel's theorem, then find the best constant on the line, which Zhang showed is $\sqrt{\pi/2}$, the factor of the coin.
+Song and Talagrand's proof of van Handel's theorem is short enough to write out. On the line the best constant is $\sqrt{\pi/2}$, the factor of the coin, as Zhang showed, and we prove that too.
 
 ![Hendrick Avercamp, *Winter Landscape with Ice Skaters*, c. 1608. Rijksmuseum, Amsterdam.](images/avercamp-winter-landscape.jpg){fig-align="center" width="85%" fig-alt="Skaters on a frozen canal."}
 
@@ -154,15 +154,15 @@ For measures on a compact convex metrisable set the theorem is due to Cartier, F
 :::
 :::
 
-By Strassen's theorem, a comparison $X \le_{\mathrm{cx}} Y$ amounts to a martingale coupling of $X$ and $Y$, and one coupling serves every convex statistic at once. It is also stable under the operations we need: a linear map $A$ preserves it,
+By Strassen's theorem, $X \le_{\mathrm{cx}} Y$ means that $X$ and $Y$ admit a martingale coupling, and one coupling serves every convex statistic. Convex order is also stable under the operations we need: a linear map $A$ preserves it,
 
 $$
 \mathbb{E}[AY \mid AX] \;=\; \mathbb{E}\big[\,\mathbb{E}[AY \mid X] \,\big|\, AX\big] \;=\; AX,
 $$
 
-independent couplings combine into one coupling of the whole vector, and extra information does no harm: if $\mathbb{E}[Y \mid X, Z] = X$, then $\mathbb{E}[Y \mid X] = X$ by the tower property. Our proofs use only the easy half [-@eq-jensen]; the converse is for reading results as couplings.
+independent couplings combine into one coupling of the whole vector, and extra information does no harm: if $\mathbb{E}[Y \mid X, Z] = X$, then $\mathbb{E}[Y \mid X] = X$ by the tower property. The proofs use only the easy half [-@eq-jensen]; the converse lets us read each result as a coupling.
 
-In Hoeffding's lemma we can write the coupling down. Let $X$ take values in $[-1, 1]$ with $\mathbb{E}X = 0$, and given $X$ draw a sign $\varepsilon$ with
+The first example is Hoeffding's lemma, where the coupling can be written down. Let $X$ take values in $[-1, 1]$ with $\mathbb{E}X = 0$, and given $X$ draw a sign $\varepsilon$ with
 
 $$
 \mathbb{P}(\varepsilon = 1 \mid X) = \frac{1 + X}{2}, \qquad\text{so that}\qquad \mathbb{E}[\varepsilon \mid X] = X, \qquad \mathbb{P}(\varepsilon = 1) = \frac{1}{2}.
@@ -182,7 +182,7 @@ $$
 
 Coordinate by coordinate, it makes every vector with independent centred coordinates in $[-1,1]$ sub-Gaussian, the coin included.
 
-A centred variable in $[-1,1]$ is below a coin in convex order. An unbounded sub-Gaussian variable is below no coin, so a Gaussian must take the coin's place, and the coin itself must first fit below a Gaussian.
+A centred variable in $[-1,1]$ is dominated by a coin in convex order. No coin dominates an unbounded sub-Gaussian variable, so a Gaussian has to take the coin's place, and the coin must first be compared with a Gaussian.
 
 ## The coin inside the Gaussian
 
@@ -195,7 +195,7 @@ $$
 \end{aligned}
 $$
 
-The first test rules out $g \le_{\mathrm{cx}} \varepsilon$, the second $\varepsilon \le_{\mathrm{cx}} g$. A multiple of $g$ does dominate the coin. Since $g$ and $-g$ have the same law, $\varepsilon = \operatorname{sgn} g$ is a fair coin independent of the size $|g|$, and $g = \varepsilon|g|$. Averaging out the size leaves the sign:
+The first test rules out $g \le_{\mathrm{cx}} \varepsilon$, the second $\varepsilon \le_{\mathrm{cx}} g$. A multiple of $g$ does dominate the coin, because a Gaussian is a coin times an independent size. Since $g$ and $-g$ have the same law, $\varepsilon = \operatorname{sgn} g$ is a fair coin independent of the size $|g|$, and $g = \varepsilon|g|$. Averaging over the size leaves the sign:
 
 $$
 \mathbb{E}\Big[\sqrt{\frac{\pi}{2}}\,g \,\Big|\, \varepsilon\Big] \;=\; \sqrt{\frac{\pi}{2}}\;\varepsilon\;\mathbb{E}|g| \;=\; \varepsilon,
@@ -207,9 +207,9 @@ $$
 \varepsilon \;\le_{\mathrm{cx}}\; \sqrt{\frac{\pi}{2}}\; g, \qquad\qquad \sqrt{\frac{\pi}{2}} \approx 1.2533.
 $$ {#eq-coinorder}
 
-In @fig-coupling the law of the stretched Gaussian is cut at $0$: each half has mass one half and mean equal to its sign. @fig-anim shows the points moving.
+Cut the law of the stretched Gaussian at $0$ (@fig-coupling): each half has mass one half and mean equal to its sign, and replacing each half by its mean gives the coin. @fig-anim shows the points moving.
 
-![The sign coupling. Cut the law of $\sqrt{\pi/2}\,g$ at $0$: each half carries mass $1/2$, and its mean is $+1$ on the right and $-1$ on the left.](images/fig1_coupling.png){#fig-coupling width="62%" fig-align="center" fig-alt="A bell curve split at zero."}
+![The sign coupling: the law of $\sqrt{\pi/2}\,g$ cut at $0$. Each half has mass $1/2$ and mean $+1$ on the right, $-1$ on the left.](images/fig1_coupling.png){#fig-coupling width="62%" fig-align="center" fig-alt="A bell curve split at zero."}
 
 ![The same coupling in motion. Each point of $\sqrt{\pi/2}\,g$ moves to its sign; the centre of mass of each half never moves.](images/anim_coupling.gif){#fig-anim width="62%" fig-align="center" fig-alt="Points move to plus or minus one."}
 
@@ -219,7 +219,7 @@ $$
 \varepsilon \le_{\mathrm{cx}} c\,g \quad\Longrightarrow\quad 1 = \mathbb{E}|\varepsilon| \;\le\; \mathbb{E}|c\,g| = c\sqrt{\frac{2}{\pi}} \quad\Longrightarrow\quad c \ge \sqrt{\frac{\pi}{2}}.
 $$ {#eq-sharp}
 
-The coupling works coordinate by coordinate. For independent standard Gaussian variables $g_1, \dots, g_N$ with signs $\varepsilon_i = \operatorname{sgn} g_i$, the vector of signs is independent of the vector of sizes, so [-@eq-coin] holds in each coordinate given all the signs, and [-@eq-jensen] gives
+The coupling works one coordinate at a time. Let $g_1, \dots, g_N$ be independent standard Gaussian variables, with signs $\varepsilon_i = \operatorname{sgn} g_i$. The vector of signs is independent of the vector of sizes, so [-@eq-coin] holds in each coordinate given all the signs, and [-@eq-jensen] gives
 
 $$
 \begin{aligned}
@@ -234,7 +234,7 @@ $$
 \sum_{i=1}^{N} \varepsilon_i x_i \;\le_{\mathrm{cx}}\; \sqrt{\frac{\pi}{2}} \sum_{i=1}^{N} g_i x_i.
 $$ {#eq-rademacher}
 
-Gaussian sums dominate Rademacher sums, for every convex function of the sum.
+Thus, up to the factor $\sqrt{\pi/2}$, Gaussian sums dominate Rademacher sums for every convex function of the sum.
 
 Symmetrisation carries this to sums of independent vectors [@ledouxtalagrand1991, Lemma 6.3]: subtract an independent copy, which makes the sum symmetric, and insert random signs. Precisely, let $\|\cdot\|$ be a norm, $\psi : \mathbb{R}_+ \to \mathbb{R}$ convex and nondecreasing, $X_1, \dots, X_N$ independent, integrable and centred, $X_1', \dots, X_N'$ an independent copy, and $g_1, \dots, g_N$ independent standard Gaussian variables, independent of the $X_i$ and $X_i'$, with $\varepsilon_i = \operatorname{sgn} g_i$. Then
 
@@ -262,31 +262,31 @@ $$
 \mathbb{E}\, \psi\Big(\Big\|\sum_{i=1}^{N} \varepsilon_i (X_i - X_i')\Big\|\Big) \;\le\; \mathbb{E}\,\psi(U + U') \;\le\; \frac{1}{2}\,\mathbb{E}\,\psi(2U) + \frac{1}{2}\,\mathbb{E}\,\psi(2U') \;=\; \mathbb{E}\,\psi(2U).
 $$
 
-[(c) The coin, given the $X_i$.]{.runin} Given the $X_i$, apply [-@eq-rademacher] to the convex function $y \mapsto \psi(2\|y\|)$, with $2\sqrt{\pi/2} = \sqrt{2\pi}$. A comparison of second moments, or of one norm, would cover one such function; convex order covers them all.
+[(c) The coin, given the $X_i$.]{.runin} Given the $X_i$, apply [-@eq-rademacher] to the convex function $y \mapsto \psi(2\|y\|)$, with $2\sqrt{\pi/2} = \sqrt{2\pi}$.
 
-With $\psi(r) = r^p$, $p \ge 1$, independent sums inherit Gaussian moments:
+With $\psi(r) = r^p$, $p \ge 1$, the moments of an independent sum are bounded by Gaussian moments:
 
 $$
 \mathbb{E}\,\Big\|\sum_{i=1}^{N} X_i\Big\|^p \;\le\; (2\pi)^{p/2}\, \mathbb{E}\,\Big\|\sum_{i=1}^{N} g_i X_i\Big\|^p, \qquad \sum_{i=1}^{N} g_i X_i \;\Big|\; X_1, \dots, X_N \;\sim\; \mathcal{N}\Big(0, \sum_{i=1}^{N} X_i X_i^{\top}\Big).
 $$
 
-Independence carried every step: couplings built coordinate by coordinate combine into one coupling of the whole vector. For a sub-Gaussian vector [-@eq-subg] with dependent coordinates no such coupling is in sight, and we turn to Talagrand.
+Independence was used at every step: couplings built coordinate by coordinate combine into one coupling of the whole vector. A sub-Gaussian vector [-@eq-subg] with dependent coordinates offers no such coupling, and the comparison then rests on Talagrand's theory of suprema.
 
 ## Suprema of sub-Gaussian vectors
 
-Suprema already appear in the coin comparison [-@eq-rademacher]: a norm of a Rademacher sum is the supremum of a family of Rademacher sums indexed by $t$, a Bernoulli process,
+A norm of a Rademacher sum is already a supremum, as in the coin comparison [-@eq-rademacher]: it is the supremum over $t$ of a family of Rademacher sums, a Bernoulli process,
 
 $$
 \Big\|\sum_{i=1}^{N} \varepsilon_i x_i\Big\| \;=\; \sup_{t \in T}\ \sum_{i=1}^{N} \varepsilon_i\,\langle t, x_i\rangle,
 $$
 
-where $T$ is the dual unit ball of the norm, described in [-@eq-dual] below. Learning theory calls the expected supremum of such a family a *Rademacher complexity*, and a *Gaussian complexity* when the signs are replaced by Gaussian variables. For sub-Gaussian vectors, the comparison of such suprema with Gaussian ones is the one deep input of Song and Talagrand's proof of van Handel's theorem: there is a universal constant $L_0$ such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$,
+where $T$ is the dual unit ball of the norm, described in [-@eq-dual]. Learning theory calls the expected supremum of such a family a *Rademacher complexity*, and a *Gaussian complexity* when the signs are replaced by Gaussian variables. Song and Talagrand's proof of van Handel's theorem rests on one deep input, a comparison of suprema of sub-Gaussian vectors with Gaussian ones: there is a universal constant $L_0$ such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$,
 
 $$
 \mathbb{E}\|X\| \;\le\; L_0\,\mathbb{E}\|G\| \qquad\text{for every seminorm } \|\cdot\| \text{ on } \mathbb{R}^d.
 $$ {#eq-seminorm}
 
-Talagrand's theory proves it in two halves: chaining, which approximates each point of the dual unit ball by a chain of ever closer points, bounds $\mathbb{E}\|X\|$ above by a functional $\gamma_2$ of that ball alone, and the majorizing measure theorem bounds $\mathbb{E}\|G\|$ below by the same functional.
+Talagrand's theory proves it in two halves. Chaining, which approximates each point of the dual unit ball by a chain of ever closer points, bounds $\mathbb{E}\|X\|$ above by a functional $\gamma_2$ of that ball alone. The majorizing measure theorem bounds $\mathbb{E}\|G\|$ below by the same functional.
 
 [Sub-Gaussian vectors.]{.runin} Van Handel uses an alternative definition [@vanhandel2025], centred vectors with Gaussian tails,
 
@@ -302,7 +302,7 @@ $$
 
 ### Seminorms as suprema
 
-For a nonempty bounded set $T \subset \mathbb{R}^d$ of directions, the supremum of linear functions $\|x\|_T = \sup_{t \in T}\langle t, x\rangle$ is finite, and
+For a nonempty bounded set $T \subset \mathbb{R}^d$ of directions, we write $\|x\|_T = \sup_{t \in T}\langle t, x\rangle$. It is finite, and
 
 $$
 \begin{aligned}
@@ -332,13 +332,13 @@ $$
 \ell(\lambda x_0) \;=\; \lambda\,\|x_0\| \;\le\; |\lambda|\,\|x_0\| \;=\; \|\lambda x_0\| \qquad (\lambda \in \mathbb{R}),
 $$
 
-and the Hahn--Banach theorem, which in finite dimension amounts to the supporting hyperplane theorem for the unit ball, extends $\ell$ to a linear function on $\mathbb{R}^d$ still dominated by $\|\cdot\|$. This extension is $\langle t, \cdot\rangle$ for some $t$, which lies in $T$ by domination and has $\langle t, x_0\rangle = \|x_0\|$. Hence
+and the Hahn--Banach theorem extends $\ell$ to a linear function on $\mathbb{R}^d$ still dominated by $\|\cdot\|$. This extension is $\langle t, \cdot\rangle$ for some $t$, which lies in $T$ by domination and has $\langle t, x_0\rangle = \|x_0\|$. Hence
 
 $$
 \|x\| \;=\; \sup_{t \in T}\langle t, x\rangle \qquad\text{for every } x \in \mathbb{R}^d.
 $$ {#eq-dual}
 
-In pictures, the unit ball of the seminorm is convex and symmetric, it is the intersection of the half-spaces $\langle t, x\rangle \le 1$ over $t$ in $T$, and the $t$ that attain equality in [-@eq-dual] give its supporting hyperplanes. @fig-dictionary draws four examples in the plane, with $S^1$ the unit circle:
+Geometrically, the unit ball of the seminorm is convex and symmetric. It is the intersection of the half-spaces $\langle t, x\rangle \le 1$ over $t$ in $T$, and the $t$ that attain equality in [-@eq-dual] give its supporting hyperplanes. @fig-dictionary shows four examples in the plane, with $S^1$ the unit circle:
 
 $$
 \begin{array}{rclcrcl}
@@ -349,9 +349,9 @@ T &=& \{\pm u\} &:& \|x\|_T &=& |\langle u, x\rangle|.
 \end{array}
 $$
 
-![Top: four sets $T$ of directions in the plane. Bottom: the unit balls of $\|x\|_T = \max_{t \in T}\langle t, x\rangle$, a square, a disc, a diamond and, for $\pm u$, a slab around the line where the seminorm vanishes, cropped by the dotted frame. Each direction in $T$ adds a face.](images/fig5_dictionary.png){#fig-dictionary .column-page fig-align="center" fig-alt="Four index sets and the unit balls of their seminorms."}
+![Top: four sets $T$ of directions in the plane. Bottom: the unit balls of $\|x\|_T = \max_{t \in T}\langle t, x\rangle$, a square, a disc, a diamond and, for $\pm u$, a slab around the line where the seminorm vanishes, cropped by the dotted frame.](images/fig5_dictionary.png){#fig-dictionary .column-page fig-align="center" fig-alt="Four index sets and the unit balls of their seminorms."}
 
-We write $X_t = \langle t, X\rangle$, so that $\|X\|_T = \sup_{t \in T} X_t$. Homogeneity is what Talagrand's theory exploits: the increments $X_s - X_t = \langle s - t, X\rangle$ are again projections, with Gaussian tails at the scale $|s - t|$ ([-@eq-incr] below), so the Euclidean geometry of $T$ decides the size of the supremum. An offset, as in the affine function $\langle t, x\rangle + b_t$, would shift each increment by $b_s - b_t$, which $|s - t|$ does not take into account. Offsets are the obstacle that Song and Talagrand go around.
+We write $X_t = \langle t, X\rangle$, so that $\|X\|_T = \sup_{t \in T} X_t$. Talagrand's theory rests on homogeneity: the increments $X_s - X_t = \langle s - t, X\rangle$ are again projections, with Gaussian tails at the scale $|s - t|$ ([-@eq-incr]), so the Euclidean geometry of $T$ decides the size of the supremum. An offset, as in the affine function $\langle t, x\rangle + b_t$, would shift each increment by $b_s - b_t$, which $|s - t|$ does not control. Offsets are the obstacle that Song and Talagrand avoid.
 
 ### From counting to weighting
 
@@ -367,7 +367,7 @@ $$
 \mathbb{E}\max_{t \in T} \langle t, X\rangle \;\le\; \frac{\log N}{\lambda} + \frac{\lambda}{2} \;=\; \sqrt{2\log N}.
 $$
 
-It is asymptotically sharp for $G$ and $N$ basis vectors, and does not take the lengths of the points into account.
+It is asymptotically sharp for $G$ and $N$ basis vectors, but it ignores the lengths of the points.
 
 [Points that shrink.]{.runin} Counting gives too large a bound for the points
 
@@ -375,7 +375,7 @@ $$
 T \;=\; \Big\{\, t_i = \frac{e_i}{\sqrt{\log(i+1)}} \;:\; i \ge 1 \,\Big\} \subset \ell^2,
 $$
 
-in the space $\ell^2$ of square-summable sequences; for $X$ in $\mathbb{R}^d$ we keep the first $d$ points. Counting them costs a factor of order $\sqrt{\log d}$, yet the later points are short, so we give each point a share of the failure probability that matches its length. Chernoff's bound, Markov's inequality for $e^{\lambda\langle u, X\rangle}$ followed by [-@eq-subg] and the choice $\lambda = s/|u|^2$,
+in the space $\ell^2$ of square-summable sequences; for $X$ in $\mathbb{R}^d$ we keep the first $d$ points. Counting them costs a factor of order $\sqrt{\log d}$, yet the later points are short, so each gets a share of the failure probability that matches its length. Chernoff's bound, Markov's inequality for $e^{\lambda\langle u, X\rangle}$ followed by [-@eq-subg] and the choice $\lambda = s/|u|^2$,
 
 $$
 \mathbb{P}\big(\langle u, X\rangle > s\big) \;\le\; \inf_{\lambda > 0}\, e^{-\lambda s + \lambda^2 |u|^2/2} \;=\; e^{-s^2/(2|u|^2)},
@@ -403,7 +403,7 @@ $$
 \mathbb{E}\max_{1 \le i \le d} X_{t_i} \;\le\; 2 + 3\int_2^\infty 2^{-x^2/2}\,dx \;<\; 2.5.
 $$
 
-[One covering per scale is not enough.]{.runin} Dudley's entropy bound, which we state without proof and do not use later, covers $T$ at every scale $\rho > 0$ by the least number $N(T,\rho)$ of Euclidean balls of radius $\rho$, and pays [@vershynin2018, Theorem 8.1.3]
+[One covering per scale is not enough.]{.runin} Dudley's entropy bound (stated without proof) covers $T$ at every scale $\rho > 0$ by the least number $N(T,\rho)$ of Euclidean balls of radius $\rho$ and gives [@vershynin2018, Theorem 8.1.3]
 
 $$
 \mathbb{E}\sup_{t \in T}\langle t, X\rangle \;\le\; L\int_0^\infty \sqrt{\log N(T,\rho)}\,d\rho,
@@ -461,7 +461,7 @@ A_n &= \big\{\{t_i\} : t_i \in \mathcal{S}_k,\ k \le n-3\big\} \\
 \end{aligned}
 $$
 
-From $A_n$ to $A_{n+1}$, the shell $\mathcal{S}_{n-2}$ breaks into singletons and the shells with $2^n \le k < 2^{n+1}$ leave the last piece. The singletons are the $t_i$ with $i + 1 < e^{2^{n-2}}$, so that
+From $A_n$ to $A_{n+1}$, the shell $\mathcal{S}_{n-2}$ is cut into singletons and the shells with $2^n \le k < 2^{n+1}$ are separated from the last piece. The singletons are the $t_i$ with $i + 1 < e^{2^{n-2}}$, so that
 
 $$
 \operatorname{card} A_n \;\le\; e^{2^{n-2}} + 2^n + 1 \;\le\; 2^{2^n}, \qquad n \ge 3.
@@ -482,11 +482,11 @@ $$
 \end{aligned}
 $$
 
-Hence $\gamma_2(T) < 17$, and chaining [-@eq-chain] below bounds the expected supremum by $85$ for every $d$: a poor constant next to $2.5$, but one that does not grow.
+Hence $\gamma_2(T) < 17$, and chaining [-@eq-chain] bounds the expected supremum by $85$ for every $d$: a poor constant next to $2.5$, but one that does not grow.
 
 ### Chaining and its converse
 
-[Chaining.]{.runin} We fix $t_0$ in $T$, choose a point in each piece of each $A_n$, and write $\pi_n(t)$ for the point chosen in $A_n(t)$, with $\pi_0(t) = t_0$. Both $\pi_n(t)$ and $\pi_{n-1}(t)$ lie in $A_{n-1}(t)$, and the process telescopes:
+[Chaining.]{.runin} The idea is to write $X_t - X_{t_0}$ as a sum of increments along steps of decreasing length, and to control each scale by a union bound. We fix $t_0$ in $T$, choose a point in each piece of each $A_n$, and write $\pi_n(t)$ for the point chosen in $A_n(t)$, with $\pi_0(t) = t_0$. Both $\pi_n(t)$ and $\pi_{n-1}(t)$ lie in $A_{n-1}(t)$, and the process telescopes:
 
 $$
 X_t - X_{t_0} \;=\; \sum_{n=1}^{\infty}\big(X_{\pi_n(t)} - X_{\pi_{n-1}(t)}\big), \qquad\qquad |\pi_n(t) - \pi_{n-1}(t)| \;\le\; \operatorname{diam} A_{n-1}(t),
@@ -530,7 +530,7 @@ $$ {#eq-chain}
 
 Dudley's bound is, up to constants, the weaker one in which the supremum over $t$ is taken inside the sum over $n$, and the shrinking points show what this costs.
 
-[The converse for $G$.]{.runin} I will not go into the details of Talagrand's proof; the idea is that for $G$ the union bound of chaining is sharp. At one scale, this is Sudakov's minoration: a set $H$ of $N$ points at mutual distance at least $\eta$ gives
+[The converse for $G$.]{.runin} I do not prove this half. The idea is that for $G$ the union bound of chaining is sharp. At one scale it is Sudakov's minoration: a set $H$ of $N$ points at mutual distance at least $\eta$ gives
 
 $$
 \mathbb{E}\max_{t \in H}\langle t, G\rangle \;\ge\; \frac{\eta}{L}\sqrt{\log N},
@@ -553,11 +553,11 @@ where $\gamma_2(T)$ is the functional [-@eq-gamma2] [@talagrand1987; @talagrand2
 :::
 :::
 
-The geometry of $T$ alone thus decides the size of a Gaussian supremum. The upper half is chaining [-@eq-chain] for $G$, and we use only the lower bound of Theorem 2, which is used through [-@eq-seminorm].
+The geometry of $T$ alone thus decides the size of a Gaussian supremum. The upper half is chaining [-@eq-chain] applied to $G$; the proof of [-@eq-seminorm] uses the lower bound only.
 
 ### Comparing seminorms
 
-For a seminorm $\|\cdot\|$ with dual unit ball $T$,
+Both expectations are controlled by $\gamma_2(T)$, from above for $X$ and from below for $G$, and this gives the comparison. For a seminorm $\|\cdot\|$ with dual unit ball $T$,
 
 $$
 \begin{aligned}
@@ -582,11 +582,11 @@ $$
 f(x) \;=\; \max_{t \in T}\big(\langle t, x\rangle + b_t\big), \qquad T \text{ finite},\ b_t \in \mathbb{R},
 $$
 
-and its offsets break homogeneity: $f(2x)$ and $2f(x)$ differ in general, and $\gamma_2(T)$ depends on the geometry of $T$ but not on the offsets. In van Handel's words, a form of the majorizing measure theorem for such non-centred Gaussian processes is "already implicitly contained in another, largely forgotten, part of Talagrand's paper" [@vanhandel2025]. Borges's Pierre Menard sets out to write *Don Quixote*, not to copy it, and arrives word for word at chapters that Cervantes had written three centuries earlier. The majorizing measure theorem for $\langle t, G\rangle + b_t$, which van Handel needed, had been written, implicitly, in 1987. Now Song and Talagrand rewrite van Handel's theorem, avoiding non-centred processes altogether: they reach every convex function from [-@eq-seminorm] alone, through convex sets and the law of large numbers. Talagrand, at least, has the excuse of being Cervantes.
+and its offsets break homogeneity: $f(2x)$ and $2f(x)$ differ in general, and $\gamma_2(T)$ depends on the geometry of $T$ but not on the offsets. In van Handel's words, a form of the majorizing measure theorem for such non-centred Gaussian processes is "already implicitly contained in another, largely forgotten, part of Talagrand's paper" [@vanhandel2025]. Borges's Pierre Menard sets out to write *Don Quixote*, not to copy it, and arrives word for word at chapters that Cervantes had written three centuries earlier. The majorizing measure theorem for $\langle t, G\rangle + b_t$, which van Handel needed, had been written, implicitly, in 1987. Song and Talagrand now rewrite van Handel's theorem without non-centred processes: they reach every convex function from [-@eq-seminorm] alone, through convex sets and the law of large numbers. Talagrand, at least, has the excuse of being Cervantes.
 
 ## The comparison theorem
 
-The seminorm comparison [-@eq-seminorm] holds for every seminorm, in every dimension, with one constant $L_0$. Song and Talagrand carry it to every convex function, and what comes out is van Handel's theorem: the coin comparison [-@eq-coinorder] for every sub-Gaussian vector at once, whatever the dependence between its coordinates, at the price of one universal stretch of the Gaussian.
+The seminorm comparison [-@eq-seminorm] holds for every seminorm, in every dimension, with one constant $L_0$. Song and Talagrand extend it to every convex function, which gives van Handel's theorem: the coin comparison [-@eq-coinorder] for every sub-Gaussian vector at once, whatever the dependence between its coordinates, with one universal stretch of the Gaussian.
 
 ### Stretching the Gaussian
 
@@ -631,11 +631,11 @@ $$
 \frac{X}{c_G} \;\overset{\mathrm{d}}{=}\; G_1 + G_2 + G_3 \qquad\Longrightarrow\qquad X \;\overset{\mathrm{d}}{=}\; \sum_{j=1}^{3} c_G\, G_j,
 $$
 
-and each $c_G\,G_j$ is $G_j$ added to itself $c_G$ times, so every sub-Gaussian vector is a sum of $3c_G$ standard Gaussian vectors. Song had shown that such a decomposition, with a universal number of summands, is equivalent to Talagrand's convexity problem, whether sets of positive Gaussian measure become essentially convex once we add a few copies of them together [@talagrand1995; @song2026]. The problem is therefore solved. The coin returns in the second application: the 2026 revision of Liu's paper reports that Theorem 3 is a main ingredient in a short proof of the Bernoulli theorem of Bednorz and Latała, generated by an internal model at OpenAI [@liu2025].
+and each $c_G\,G_j$ is $G_j$ added to itself $c_G$ times, so every sub-Gaussian vector is a sum of $3c_G$ standard Gaussian vectors. Song had shown that such a decomposition, with a universal number of summands, is equivalent to Talagrand's convexity problem, whether sets of positive Gaussian measure become essentially convex once we add a few copies of them together [@talagrand1995; @song2026]. Talagrand's convexity problem is therefore solved. In the second application, the 2026 revision of Liu's paper reports that Theorem 3 is a main ingredient in a short proof of the Bernoulli theorem of Bednorz and Latała, generated by an internal model at OpenAI [@liu2025].
 
 ### From seminorms to convex functions
 
-[The route.]{.runin} The proof has three steps, [-@eq-seminorm], Lemma 4 below and Theorem 3, each reduced to the one before:
+[The route.]{.runin} The proof has three steps, [-@eq-seminorm], Lemma 4 and Theorem 3, each deduced from the one before:
 
 $$
 \begin{aligned}
@@ -645,7 +645,7 @@ $$
 \end{aligned}
 $$
 
-A symmetric convex set is, up to its boundary, the unit ball of a seminorm, its gauge, so the first step controls it, and a general convex set reduces to its symmetric part. A convex function is not a set, but its sublevel sets are convex. One value of $f(G)$ may exceed its mean with substantial probability; the average of $f$ over $M$ independent copies rarely exceeds it by more than $\delta$, so its sublevel set just above the mean holds most of the Gaussian mass. Lemma 4 moves that mass to $X$ at a dilation $c_G$ that does not see $M$, and one typical point of the dilated set compares the expectations.
+A symmetric convex set is, up to its boundary, the unit ball of a seminorm, its gauge, so the first step controls it, and a general convex set reduces to its symmetric part. A convex function is not a set, but its sublevel sets are convex. A single value of $f(G)$ may exceed its mean with substantial probability, but the average of $f$ over $M$ independent copies rarely exceeds the mean by more than $\delta$. Hence the sublevel set of this average, just above the mean, holds most of the Gaussian mass. Lemma 4 then says that $X$ lies in the set dilated by $c_G$, a factor that does not depend on $M$, with probability at least one half, and a typical point of the dilated set compares the expectations.
 
 ::: {.callout-note appearance="simple" icon=false}
 ## Lemma 4 (Song and Talagrand, 2026)
@@ -655,13 +655,13 @@ $$
 $$
 :::
 
-@fig-scheme draws the statement. The set may be thin in some directions and long in others, and $X$ may put much of its mass outside it, as the four clusters on the right do; one stretch, the same for every set and every dimension, catches at least half the mass of $X$.
+In @fig-scheme the set may be thin in some directions and long in others, and $X$ may put much of its mass outside it, as the four clusters on the right do. One stretch, the same for every set and every dimension, still contains at least half the mass of $X$.
 
-![Lemma 4 in a picture. Left: a convex set $C$ holding at least $7/8$ of the Gaussian mass. Right: the same set stretched by $c_G$ (dashed: $C$ itself); a sub-Gaussian vector $X$ lands in the stretched set with probability at least one half.](images/fig4_scheme.png){#fig-scheme .column-page fig-align="center" fig-alt="A convex set and its dilation."}
+![Lemma 4. Left: a convex set $C$ with at least $7/8$ of the Gaussian mass. Right: the set stretched by $c_G$ ($C$ itself dashed); a sub-Gaussian vector $X$ falls in the stretched set with probability at least one half.](images/fig4_scheme.png){#fig-scheme .column-page fig-align="center" fig-alt="A convex set and its dilation."}
 
-[Order of the quantifiers.]{.runin} In the proof of Theorem 3, the constant $c_G$ is that of Lemma 4, fixed before everything else; its proof gives $c_G = 3L_0 = 15L_2$. Then come $d$, $X$ and $f$, then $\delta > 0$, and last the number $M$ of copies. Lemma 4 is applied in dimension $dM$, so its independence of the dimension is what lets $M$ grow.
+[Order of the quantifiers.]{.runin} In the proof of Theorem 3, $c_G$ is the constant of Lemma 4, fixed first. Then come $d$, $X$ and $f$, then $\delta > 0$, and last the number $M$ of copies. Lemma 4 is applied in dimension $dM$, so its independence of the dimension is what lets $M$ grow.
 
-[Reduction to finite maxima.]{.runin} Let $f$ be convex on $\mathbb{R}^d$. At each $q \in \mathbb{Q}^d$ it has a subgradient $s_q$, so the tangent
+[Reduction to finite maxima.]{.runin} A convex function is the limit of finite maxima of its tangents, so it suffices to prove [-@eq-thm] for those. Let $f$ be convex on $\mathbb{R}^d$. At each $q \in \mathbb{Q}^d$ it has a subgradient $s_q$, so the tangent
 
 $$
 a_q(x) \;=\; f(q) + \langle s_q, x - q\rangle
@@ -682,7 +682,7 @@ $$
 \mathbb{E}\,f(X) \;=\; \lim_{k \to \infty}\mathbb{E}\,f_k(X) \;\le\; \lim_{k \to \infty}\mathbb{E}\,f_k(Y) \;=\; \mathbb{E}\,f(Y).
 $$ {#eq-finmax}
 
-Convex order is decided by finite maxima of affine functions, on the line as in $\mathbb{R}^d$, and it remains to prove [-@eq-thm] for them.
+Convex order is decided by finite maxima of affine functions, and it remains to prove [-@eq-thm] for them.
 
 [Many copies.]{.runin} Let $f$ be a finite maximum of affine functions,
 
@@ -723,7 +723,7 @@ $$
 \end{aligned}
 $$
 
-once $M\delta^2 \ge \max(8\,v_G, 4\,v_X)$, which fixes $M$. Averaging over $M$ copies has turned expectations into typical values.
+once $M\delta^2 \ge \max(8\,v_G, 4\,v_X)$, which fixes $M$.
 
 [A convex set of large Gaussian mass.]{.runin} The sublevel set
 
@@ -731,7 +731,7 @@ $$
 C_\delta \;=\; \big\{\bar x \in \mathbb{R}^{dM} : \bar f(\bar x) \le m_G + \delta\big\}
 $$
 
-is closed, since $\bar f$ is continuous, and convex: between two points where $\bar f$ is at most a level $r$, its graph lies below the chord, and the chord below $r$ (@fig-sublevel). By the choice of $M$,
+is closed, since $\bar f$ is continuous, and convex (@fig-sublevel). By the choice of $M$,
 
 $$
 \gamma_{dM}(C_\delta) \;=\; \mathbb{P}\big(\bar f(\bar G) \le m_G + \delta\big) \;\ge\; \frac78.
@@ -758,7 +758,7 @@ The means depend neither on $\delta$ nor on $M$, so letting $\delta \to 0$ gives
 
 ### A convex set that catches X
 
-For a symmetric set we pass to its gauge, a seminorm: Borell's lemma bounds its Gaussian mean, [-@eq-seminorm] moves the bound to $X$, and Markov's inequality returns to the set. A general set reduces to its symmetric part. Nothing depends on the dimension $d$.
+For a symmetric set we pass to its gauge, a seminorm: Borell's lemma bounds the Gaussian mean of the gauge, [-@eq-seminorm] transfers the bound to $X$, and Markov's inequality turns it back into a statement about the set. A general set reduces to its symmetric part. Nothing depends on the dimension $d$.
 
 [The gauge.]{.runin} Let $C \subset \mathbb{R}^d$ be convex, with $C = -C$ and $\gamma_d(C) > 0$, and let
 
@@ -804,7 +804,7 @@ $$
 
 The probability that $|g| \le 1$ is about $0.683$, less than $3/4$, so $|t| < 1$ for every such $t$, and $\sigma \le 1$.
 
-The Gaussian isoperimetric inequality of Sudakov and Tsirelson and of Borell says that, among sets of a given Gaussian measure, half-spaces gain the least mass when thickened by a distance $\tau$. We admit it in the case we need [@ledouxtalagrand1991, Theorem 1.2]: a set $A$ of Gaussian mass at least one half, thickened by $\tau$, misses $G$ with probability at most $\bar\Phi(\tau)$, as a half-space of mass one half does. Take for $A$ the set where $\|x\| \le 1$, of mass at least $3/4$, and let $B$ be the Euclidean unit ball. A point $x + \tau h$ with $x \in A$ and $|h| \le 1$ has seminorm at most $1 + \sigma\tau$, so
+The Gaussian isoperimetric inequality of Sudakov and Tsirelson and of Borell says that, among sets of a given Gaussian measure, half-spaces gain the least mass when thickened by a distance $\tau$. We admit it in the case we need [@ledouxtalagrand1991, Theorem 1.2]: a set $A$ of Gaussian mass at least one half, thickened by $\tau$, fails to contain $G$ with probability at most $\bar\Phi(\tau)$, as a half-space of mass one half does. Take $A = \{\|x\| \le 1\}$, of mass at least $3/4$, and let $B$ be the Euclidean unit ball. A point $x + \tau h$ with $x \in A$ and $|h| \le 1$ has seminorm at most $1 + \sigma\tau$, so
 
 $$
 \mathbb{P}\big(\|G\| > 1 + \sigma\tau\big) \;\le\; \mathbb{P}\big(G \notin A + \tau B\big) \;\le\; \bar\Phi(\tau), \qquad \tau > 0.
@@ -822,7 +822,7 @@ $$
 \end{aligned}
 $$
 
-where (a) bounds the probability by one for $u \le 1$ and substitutes $u = 1 + \sigma\tau$ beyond, (b) is the tail bound above, (c) integrates the tail of $g_+$, whose mean is $\phi(0)$, and (d) uses $\sigma \le 1$ and $\phi(0) \approx 0.399$. This is the argument of [@ledouxtalagrand1991, Lemma 3.1].
+where (a) bounds the probability by one for $u \le 1$ and substitutes $u = 1 + \sigma\tau$ beyond, (b) is the isoperimetric bound, (c) integrates the tail of $g_+$, whose mean is $\phi(0)$, and (d) uses $\sigma \le 1$ and $\phi(0) \approx 0.399$. This is the argument of [@ledouxtalagrand1991, Lemma 3.1].
 
 [The symmetric case.]{.runin} Let $C$ be convex, with $C = -C$ and $\gamma_d(C) \ge 3/4$. Then
 
@@ -834,7 +834,7 @@ $$
 \end{aligned}
 $$
 
-where (a) holds because $C$ lies in the unit ball of its gauge, (b) is [-@eq-seminorm] for the gauge, (c) is Borell's lemma, which applies by the first line, (d) is the first inclusion above, and (e) is Markov's inequality.
+where (a) holds because $C$ lies in the unit ball of its gauge, (b) is [-@eq-seminorm] for the gauge, (c) is Borell's lemma, which applies by the first line, (d) is the gauge inclusion $\{\|\cdot\|_C < s\} \subset sC$, and (e) is Markov's inequality.
 
 [The general case.]{.runin} Let $C$ be convex with $\gamma_d(C) \ge 7/8$. Then $C' = C \cap (-C)$ is convex and symmetric, and since $\gamma_d(-C) = \gamma_d(C)$, a union bound gives
 
@@ -850,19 +850,19 @@ $$
 
 The level $7/8$ is chosen so that $C'$ still has Gaussian mass at least $3/4$. $\square$
 
-[Where the depth sits.]{.runin} In the proof of Theorem 3 all of this happens once, for the vector $\bar X$ of copies and the set $C_\delta \cap (-C_\delta)$ in $\mathbb{R}^{dM}$. Isoperimetry is used only against a half-space of mass one half; the rest is Chebyshev, Markov and convexity, around one application of [-@eq-seminorm] with a constant free of the dimension. Liu's principle, behind van Handel's proof, rests on a lifting argument and on Fernique's work on stationary Gaussian processes [@liu2025; @songtalagrand2026]. This route needs neither.
+[Where the depth sits.]{.runin} In the proof of Theorem 3, [-@eq-seminorm] is applied once, with a constant free of the dimension, to the vector $\bar X$ of copies and the set $C_\delta \cap (-C_\delta)$ in $\mathbb{R}^{dM}$. Isoperimetry is used only against a half-space of mass one half; the rest is Chebyshev, Markov and convexity. Liu's principle, behind van Handel's proof, rests on a lifting argument and on Fernique's work on stationary Gaussian processes [@liu2025; @songtalagrand2026]. This route needs neither.
 
 In dimension one we can do better than a universal constant.
 
 ## The best constant on the line
 
-On the line the constant of Theorem 3 can be named, and no sub-Gaussian law needs more stretching than a fair coin. For each dimension $d$, let $c_{\mathrm{mgf}}(d)$ be the smallest $c$ such that
+On the line the best constant in Theorem 3 is $\sqrt{\pi/2}$, the factor of the coin: no sub-Gaussian variable needs more stretching than a fair coin. For each dimension $d$, let $c_{\mathrm{mgf}}(d)$ be the smallest $c$ such that
 
 $$
 X \;\le_{\mathrm{cx}}\; c\,G \qquad\text{for every sub-Gaussian } X \text{ in } \mathbb{R}^d,
 $$
 
-so that Theorem 3 reads $c_{\mathrm{mgf}}(d) \le c_G$. The coin is sub-Gaussian, since $\cosh\lambda \le e^{\lambda^2/2}$, so [-@eq-sharp] gives $c_{\mathrm{mgf}}(1) \ge \sqrt{\pi/2}$, and Zhang proved equality [@zhang2026]. For the tail definition of sub-Gaussianity used for suprema, Davis and Power found the best constant on the line, about $2.30952$ [@davispower2026].
+so that Theorem 3 reads $c_{\mathrm{mgf}}(d) \le c_G$. The coin is sub-Gaussian, since $\cosh\lambda \le e^{\lambda^2/2}$, so [-@eq-sharp] gives $c_{\mathrm{mgf}}(1) \ge \sqrt{\pi/2}$, and Zhang proved equality [@zhang2026]. For van Handel's tail definition, Davis and Power found the corresponding best constant on the line, about $2.30952$ [@davispower2026].
 
 ::: {.callout-note appearance="simple" icon=false}
 ## Theorem 5 (sharp constant in dimension one; Zhang, 2026)
@@ -873,9 +873,9 @@ $$
 and no smaller constant works.
 :::
 
-Zhang's proof fixes a threshold, moves $X$ down to a law with two atoms, and compares two limits on the upper atom: the moment generating function bounds it, and domination by a stretched Gaussian allows it up to a tangent. We prove every step but one analytic inequality of Zhang, Lemma 6 below, which we admit.
+Zhang's proof fixes a threshold, moves $X$ down in convex order to a law with two atoms, and compares two bounds on the upper atom: sub-Gaussianity bounds it from above, and domination by a stretched Gaussian allows it up to a tangent. The best constant is the largest ratio of the two. We prove every step except one analytic inequality of Zhang, Lemma 6, which we admit.
 
-On the line, convex order reduces to one family of tests, the hinges $x \mapsto (x - t)_+$. We write the *stop-loss function* of an integrable variable $X$ as
+On the line, convex order reduces to one family of tests, the hinges $x \mapsto (x - t)_+$. The *stop-loss function* of an integrable variable $X$ is
 
 $$
 S_X(t) \;=\; \mathbb{E}(X - t)_+, \qquad t \in \mathbb{R},
@@ -887,7 +887,7 @@ $$
 X \le_{\mathrm{cx}} Y \quad\Longleftrightarrow\quad \mathbb{E}X = \mathbb{E}Y \quad\text{and}\quad S_X(t) \le S_Y(t) \quad\text{for every } t \in \mathbb{R}.
 $$ {#eq-stoploss}
 
-@fig-stoploss shows the criterion at work on the coin. The curve of the stretched Gaussian stays above the coin's, with equality at $t = 0$, where
+@fig-stoploss applies the criterion to the coin. The curve of the stretched Gaussian stays above the coin's, with equality at $t = 0$, where
 
 $$
 S_\varepsilon(0) \;=\; \frac{1}{2} \;=\; S_{\sqrt{\pi/2}\,g}(0), \qquad\qquad S_g(0) \;=\; \phi(0) \;=\; \frac{1}{\sqrt{2\pi}} \;\approx\; 0.399 \;<\; \frac{1}{2},
@@ -895,7 +895,7 @@ $$
 
 and this is [-@eq-sharp] again, since a centred $X$ has $\mathbb{E}|X| = 2\,S_X(0)$.
 
-![Stop-loss curves of the coin, of $g$ (dashed) and of $\sqrt{\pi/2}\,g$. The stretched Gaussian's curve stays above the coin's, with equality at $t = 0$; the curve of $g$ lies below it there.](images/fig2_stoploss.png){#fig-stoploss width="62%" fig-align="center" fig-alt="Three decreasing stop-loss curves meeting at t equal to zero."}
+![Stop-loss curves of the coin, of $g$ (dashed) and of $\sqrt{\pi/2}\,g$. The stretched Gaussian's curve stays above the coin's, with equality at $t = 0$, where the curve of $g$ lies below both.](images/fig2_stoploss.png){#fig-stoploss width="62%" fig-align="center" fig-alt="Three decreasing stop-loss curves meeting at t equal to zero."}
 
 [Hinges.]{.runin} One direction of [-@eq-stoploss] is the hinge test itself; we prove the other. By [-@eq-finmax] it suffices to test a maximum $f_n$ of $n$ tangents of a convex $f$, and such a maximum is an affine function plus one hinge per corner, weighted by the jump of the slope (@fig-hinges):
 
@@ -912,9 +912,9 @@ $$
 \end{aligned}
 $$
 
-![Hinges build convex functions. Below the convex function $f$ (black), the maximum of four of its tangents (blue): an affine function plus a hinge at each corner. The red chords above it are hinges too, but approach $f$ only between $t_0$ and $t_4$.](images/fig8_hinges.png){#fig-hinges width="62%" fig-align="center" fig-alt="A convex curve between chords above and tangents below."}
+![A convex function $f$ (black) and, below it, the maximum of four of its tangents (blue): an affine function plus a hinge at each corner. The red chords above $f$ are hinges too, but they approach $f$ only between $t_0$ and $t_4$.](images/fig8_hinges.png){#fig-hinges width="62%" fig-align="center" fig-alt="A convex curve between chords above and tangents below."}
 
-[One threshold at a time.]{.runin} By the hinges, Theorem 5 is one scalar inequality per threshold. We keep the scale $c > 0$ free until the last step. Both $X$ and $cg$ are centred, $X$ because Jensen's inequality and the hypothesis give $\lambda\,\mathbb{E}X \le \lambda^2/2$ for every real $\lambda$, so Theorem 5 follows from
+[One threshold at a time.]{.runin} By the hinges, Theorem 5 is one scalar inequality per threshold. We keep the scale $c > 0$ free until the last step. Both $X$ and $cg$ are centred: for $X$, Jensen's inequality and the hypothesis give $\lambda\,\mathbb{E}X \le \lambda^2/2$ for every real $\lambda$. By [-@eq-stoploss], Theorem 5 therefore follows from
 
 $$
 S_X(t) \;\le\; S_{cg}(t) \qquad\text{for every sub-Gaussian } X \text{ and } t \in \mathbb{R}.
@@ -946,7 +946,7 @@ $$
 Y \;=\; \mathbb{E}[X \mid \mathbb{1}_A] \;=\; \begin{cases} a = \mathbb{E}[X \mid A] & \text{on } A, \\ b = \mathbb{E}[X \mid A^{\mathrm{c}}] & \text{on } A^{\mathrm{c}}, \end{cases} \qquad\qquad b \;\le\; t \;<\; a,
 $$
 
-since $X > t$ on $A$ and $X \le t$ off it, two events of positive probability. Conditioning is a martingale coupling: as $a \ne b$, the variable $Y$ carries the same information as $\mathbb{1}_A$, so $\mathbb{E}[X \mid Y] = Y$, and the easy half of Strassen's theorem, [-@eq-jensen], gives $Y \le_{\mathrm{cx}} X$. One coupling settles every convex test at once, and the exponential tests make $Y$ sub-Gaussian without any computation:
+since $X > t$ on $A$ and $X \le t$ off it, two events of positive probability. Conditioning is a martingale coupling: as $a \ne b$, the variable $Y$ carries the same information as $\mathbb{1}_A$, so $\mathbb{E}[X \mid Y] = Y$, and the easy half of Strassen's theorem, [-@eq-jensen], gives $Y \le_{\mathrm{cx}} X$. In particular the exponential tests apply, so $Y$ is sub-Gaussian without any computation:
 
 $$
 \mathbb{E}e^{\lambda Y} \;\le\; \mathbb{E}e^{\lambda X} \;\le\; e^{\lambda^2/2} \qquad\text{for every } \lambda \in \mathbb{R}.
@@ -966,7 +966,7 @@ $$
 
 where $\xi$ is a Bernoulli variable of parameter $p$. It remains to prove $S_Y(t) \le S_{cg}(t)$.
 
-[One frequency.]{.runin} Sub-Gaussianity bounds the spread, and one frequency gives the bound: the one for which the law reweighted by $e^{\lambda Y}$ gives the two atoms the masses $1-p$ and $p$, so that the moment generating function has a closed form. For $p < 1/2$ this frequency and the log-odds are
+[One frequency.]{.runin} Sub-Gaussianity bounds the spread, and one frequency is enough: the frequency at which the law of $Y$ reweighted by $e^{\lambda Y}$ gives the upper atom the mass $1-p$ and the lower atom the mass $p$, so that the moment generating function has a closed form. For $p < 1/2$ this frequency and the log-odds are
 
 $$
 \lambda \;=\; \frac{2\vartheta}{\nu}, \qquad \vartheta \;=\; \log\frac{1-p}{p} \;>\; 0, \qquad p\,e^{\vartheta} \;=\; 1 - p,
@@ -1004,7 +1004,7 @@ $$
 
 and replacing $\lambda$ by $\nu\lambda$, with $\nu$ the largest spread this bound allows, turns the right side into $e^{\lambda^2/2}$. So the two-point law with upper atom $a_{\max}(p)$ is sub-Gaussian; at $p = 1/2$ it is the coin.
 
-[A tangent.]{.runin} Domination by $cg$ allows the upper atom up to a tangent. By [-@eq-stoploss], $Y \le_{\mathrm{cx}} cg$ exactly when $S_Y(s) \le S_{cg}(s)$ at every running threshold $s$, and $S_Y$ is the maximum of three affine functions, its pieces on $s \le b$, on $b \le s \le a$ and on $s \ge a$:
+[A tangent.]{.runin} Domination by $cg$ bounds the upper atom, because the middle piece of $S_Y$ is a line of slope $-p$ and must stay below the convex curve $S_{cg}$. By [-@eq-stoploss], $Y \le_{\mathrm{cx}} cg$ exactly when $S_Y(s) \le S_{cg}(s)$ at every threshold $s$, and $S_Y$ is the maximum of three affine functions, its pieces on $s \le b$, on $b \le s \le a$ and on $s \ge a$:
 
 $$
 S_Y(s) \;=\; \max\big\{-s,\ p\,(a - s),\ 0\big\}, \qquad s \in \mathbb{R}.
@@ -1028,9 +1028,9 @@ e_g(p) \;&=\; \mathbb{E}\big[g \mid g > x_p\big] \;=\; \frac{\phi(x_p)}{p}.
 \end{aligned}
 $$ {#eq-tailmean}
 
-@fig-maxspread runs the test at $p = 1/4$.
+@fig-maxspread shows the test at $p = 1/4$.
 
-![The tangent test at $p = 1/4$, with $c = \sqrt{\pi/2}$, against the running threshold. Blue: the stop-loss curve of $c\,g$. Dashed: its tangent of slope $-1/4$, at the dot $c\,x_p \approx 0.85$. Red: the stop-loss curve of the two-point law with the largest sub-Gaussian upper atom, $a_{\max}(1/4) \approx 1.57$, whose middle piece runs just under the tangent. Dotted: a larger upper atom, whose middle piece crosses the blue curve.](images/fig7_maxspread.png){#fig-maxspread width="62%" fig-align="center" fig-alt="Tangent picture for the two-point law of maximal spread."}
+![The tangent test at $p = 1/4$, with $c = \sqrt{\pi/2}$, as a function of the threshold $s$. Blue: the stop-loss curve of $c\,g$. Dashed: its tangent of slope $-1/4$, at the dot $c\,x_p \approx 0.85$. Red: the stop-loss curve of the two-point law with the largest sub-Gaussian upper atom, $a_{\max}(1/4) \approx 1.57$, whose middle piece runs just under the tangent. Dotted: a larger upper atom, whose middle piece crosses the blue curve.](images/fig7_maxspread.png){#fig-maxspread width="62%" fig-align="center" fig-alt="Tangent picture for the two-point law of maximal spread."}
 
 [One supremum.]{.runin} The bound [-@eq-amax] is attained and the test [-@eq-tailmean] is an equivalence, so the best constant on the line is exactly
 
@@ -1038,7 +1038,7 @@ $$
 c_{\mathrm{mgf}}(1) \;=\; \sup_{0 < p \le 1/2}\ \frac{a_{\max}(p)}{e_g(p)}:
 $$
 
-for $c$ at least the supremum every two-point law of the proof passes the test, and for $c$ below the ratio at some $p$ the extremal law at that $p$ fails it. At $p = 1/2$ the ratio is that of the coin, and it remains to prove that no other level does worse:
+for $c$ at least the supremum every two-point law passes the test, and for $c$ below the ratio at some $p$ the extremal law at that $p$ fails it. At $p = 1/2$ the ratio is that of the coin, and it remains to prove that no other level does worse:
 
 $$
 \frac{a_{\max}(1/2)}{e_g(1/2)} \;=\; \frac{1}{\mathbb{E}|g|} \;=\; \sqrt{\frac{\pi}{2}}, \qquad\qquad a_{\max}(p) \;\le\; \sqrt{\frac{\pi}{2}}\; e_g(p) \quad\text{for } 0 < p \le \frac{1}{2}.
@@ -1069,21 +1069,21 @@ $$
 
 The reflection covers the thresholds with more than half the mass above, so [-@eq-target] holds, the hinges give $X \le_{\mathrm{cx}} \sqrt{\pi/2}\,g$, and [-@eq-sharp] shows that no smaller constant works. $\square$
 
-Read through Strassen's theorem, Theorem 5 is a statement about couplings: every sub-Gaussian real variable $X$ can be realised with a standard Gaussian variable $g$ so that
+By Strassen's theorem, Theorem 5 says that every sub-Gaussian real variable $X$ can be realised with a standard Gaussian variable $g$ so that
 
 $$
 X \;=\; \sqrt{\frac{\pi}{2}}\;\mathbb{E}[g \mid X].
 $$
 
-The proof uses two couplings. The first is built by hand: conditioning on the side of the threshold, a martingale coupling that moves $X$ down to two points and turns every convex test into one inequality between numbers. The second is the coupling above, and it is not built at all; Theorem 1 provides it. For the coin it is the sign coupling [-@eq-coin], and there it is extremal: the coin puts mass $1/2$ above $0$, where Lemma 6 is an equality and the curves of @fig-stoploss touch.
+The proof uses two couplings. The first is built by hand: conditioning on the side of the threshold, a martingale coupling that moves $X$ down to two points and turns every convex test into one inequality between numbers. The second is the coupling $X = \sqrt{\pi/2}\,\mathbb{E}[g \mid X]$ just displayed, and it is not built at all; Theorem 1 provides it. For the coin it is the sign coupling [-@eq-coin], and there it is extremal: the coin puts mass $1/2$ above $0$, where Lemma 6 is an equality and the curves of @fig-stoploss coincide at $0$.
 
-On the line two facts help: hinges decide convex order, and two-point laws are the worst case at each threshold. The plane has neither property, and the constant changes. Zhang proved that $c_{\mathrm{mgf}}$ jumps between the line and the plane, and left its value in the plane open; it cannot decrease with $d$, since $X \mapsto (X, 0)$ sends sub-Gaussian vectors of $\mathbb{R}^d$ to sub-Gaussian vectors of $\mathbb{R}^{d+1}$ and a comparison with $cG$ restricts to the first $d$ coordinates:
+On the line two facts help: hinges decide convex order, and two-point laws are the worst case at each threshold. Neither is available in the plane, and the constant changes. Zhang proved that $c_{\mathrm{mgf}}$ is strictly larger in the plane than on the line, and left its value in the plane open; it cannot decrease with $d$, since $X \mapsto (X, 0)$ sends sub-Gaussian vectors of $\mathbb{R}^d$ to sub-Gaussian vectors of $\mathbb{R}^{d+1}$ and a comparison with $cG$ restricts to the first $d$ coordinates:
 
 $$
 c_{\mathrm{mgf}}(1) \;=\; \sqrt{\frac{\pi}{2}} \;\approx\; 1.2533 \;<\; \frac{8}{9}\sqrt{\pi\log 2} \;\approx\; 1.3117 \;\le\; c_{\mathrm{mgf}}(2) \;\le\; \sup_{d \ge 1}\, c_{\mathrm{mgf}}(d) \;\le\; c_G.
 $$
 
-On the line the method does not need the Gaussian: $g$ is used in the tangent step only through the means of its upper tails, and any symmetric centred law with a continuous distribution function can take its place. The Laplace law $\Lambda$ is symmetric with $\mathbb{P}(\Lambda > x) = e^{-x}/2$ for $x \ge 0$, so its upper tail of mass $p \le 1/2$ starts at $\log(1/(2p))$ and, by memorylessness, has mean one more, and [-@eq-tailmean] becomes
+On the line the method does not need the Gaussian: the tangent step uses $g$ only through the means of its upper tails, and any symmetric law with a continuous distribution function can take its place. The Laplace law $\Lambda$ is symmetric with $\mathbb{P}(\Lambda > x) = e^{-x}/2$ for $x \ge 0$, so its upper tail of mass $p \le 1/2$ starts at $\log(1/(2p))$ and, by memorylessness, has mean one more, and [-@eq-tailmean] becomes
 
 $$
 Y \;\le_{\mathrm{cx}}\; c\,\Lambda \quad\Longleftrightarrow\quad a \;\le\; c\Big(1 + \log\frac{1}{2p}\Big).
@@ -1098,7 +1098,7 @@ $$
 \end{aligned}
 $$
 
-for a centred $X$, and an endpoint of the window may decide instead. In the next post I turn to the Laplace law in place of the Gaussian, and to the law that plays the part of the coin under Bernstein's condition, the subject of my work with Badr [@khribch2026bernstein]. Pierre Menard would write that post without opening Talagrand, and find it there afterwards.
+for a centred $X$, and an endpoint of the window may decide instead. The Laplace law in place of the Gaussian, and the law that plays the part of the coin under Bernstein's condition, are the subject of my work with Badr [@khribch2026bernstein], and I will come back to them. Pierre Menard would write the Bernstein version without opening Talagrand, and find it there afterwards.
 
 ---
 
