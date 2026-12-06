@@ -2048,22 +2048,63 @@ $$
 
 The first two inequalities say that the means agree.
 
-[Piecewise linear functions.]{.runin} For sufficiency, assume that the means agree and that $S_X$ lies below $S_Y$. We start with a convex function $g$ that is piecewise linear, with kinks $t_1 < \dots < t_k$. Its slope is some number $b$ to the left of $t_1$, of any sign, and at each kink $t_j$ the slope increases by a positive jump $w_j$. Hence
+[Piecewise linear convex functions.]{.runin} For sufficiency, assume that the means agree and that $S_X$ lies below $S_Y$. Let $g$ be a convex function that is piecewise linear, with finitely many pieces. Its *kinks* $t_1 < \dots < t_k$ are the points where the slope changes. Write $b_0$ for the slope to the left of $t_1$, and $b_j$ for the slope between $t_j$ and $t_{j+1}$, with $t_{k+1} = +\infty$ (@fig-kinks).
+
+![A convex piecewise linear function $g$ with three kinks and slopes $b_0 < b_1 < b_2 < b_3$ (top). It is its leftmost line $a + b\,x$ plus the hinges $w_j (x - t_j)_+$ with $w_j = b_j - b_{j-1} > 0$, drawn separately (bottom); the gap between $g$ and the dashed line is their sum.](images/fig12_kinks.png){#fig-kinks width="80%" fig-align="center" fig-alt="A convex piecewise linear curve with three kinks, its leftmost line dashed, and the three hinge functions below."}
+
+[The jumps are positive.]{.runin} Take a point $a'$ just to the left of a kink $t_j$ and a point $c$ just to the right, each in the adjacent piece. The chord slopes of a convex function increase, and the chords from $a'$ to $t_j$ and from $t_j$ to $c$ have the slopes of the two pieces, so
 
 $$
-g(x) \;=\; a + b\,x + \sum_{j=1}^{k} w_j\,(x - t_j)_+ ,
+b_{j-1} \;=\; \frac{g(t_j) - g(a')}{t_j - a'} \;\le\; \frac{g(c) - g(t_j)}{c - t_j} \;=\; b_j .
 $$
 
-where $a + b\,x$ is the leftmost line. Indeed, both sides are continuous, they coincide to the left of $t_1$, and after the $j$-th kink both have the slope $b + w_1 + \dots + w_j$. Taking expectations, the means agree, the weights $w_j$ are positive and $S_X$ lies below $S_Y$, so
+At a kink the two slopes differ, so the inequality is strict and the jump
 
 $$
-\mathbb{E}g(X) \;=\; a + b\,\mathbb{E}X + \sum_{j=1}^{k} w_j\,S_X(t_j) \;\le\; a + b\,\mathbb{E}Y + \sum_{j=1}^{k} w_j\,S_Y(t_j) \;=\; \mathbb{E}g(Y).
+w_j \;=\; b_j - b_{j-1} \;>\; 0 .
 $$
 
-[Every convex function.]{.runin} By ([-@eq-finmax]), which rests on monotone convergence for the nondecreasing maxima of finitely many tangents, convex order is decided by piecewise linear convex functions, and the display above is the inequality for each of them. So
+Only the jumps need a sign: the first slope $b_0 = b$ and the first intercept $a$ may be positive, zero or negative.
+
+[Affine plus hinges.]{.runin} Let $a + b\,x$ be the line of $g$ to the left of $t_1$ and put
 
 $$
-\mathbb{E}f(X) \;\le\; \mathbb{E}f(Y) \qquad\text{for every convex } f. \qquad\square
+h(x) \;=\; a + b\,x + \sum_{j=1}^{k} w_j\,(x - t_j)_+ .
+$$
+
+Then $h = g$. To the left of $t_1$ every hinge vanishes and both equal $a + b\,x$. Between $t_j$ and $t_{j+1}$ the function $h$ is affine, with slope
+
+$$
+b + w_1 + \dots + w_j \;=\; b + (b_1 - b_0) + \dots + (b_j - b_{j-1}) \;=\; b_j ,
+$$
+
+the slope of $g$. Two continuous functions that are equal at $t_j$ and affine with the same slope on $[t_j, t_{j+1}]$ are equal on it, so induction on $j$ gives $h = g$.
+
+[The comparison.]{.runin} The expectation of a hinge is the stop-loss function, and the means agree, so
+
+$$
+\mathbb{E}g(X) \;=\; a + b\,\mathbb{E}X + \sum_{j=1}^{k} w_j\,S_X(t_j) \;\le\; a + b\,\mathbb{E}Y + \sum_{j=1}^{k} w_j\,S_Y(t_j) \;=\; \mathbb{E}g(Y),
+$$
+
+because $w_j > 0$ and $S_X \le S_Y$.
+
+[Every convex function.]{.runin} A convex function $f$ is an increasing limit of piecewise linear convex functions. List its tangents at the rational points as $a_1, a_2, \dots$, and put
+
+$$
+f_n \;=\; \max(a_1, \dots, a_n).
+$$
+
+Each $f_n$ is convex, as a maximum of affine functions, and piecewise linear: the set where $a_i$ is the largest is an interval, the intersection of the half-lines $\{a_i \ge a_{i'}\}$, so $\mathbb{R}$ is covered by at most $n$ intervals on each of which $f_n$ is affine. The tangents lie below $f$, adding a tangent can only raise the maximum, and the tangents at the rational points have supremum $f$ ([-@eq-finmax]), so
+
+$$
+f_1 \;\le\; f_2 \;\le\; \dots, \qquad\qquad f_n(x) \;\uparrow\; f(x) \quad\text{for every } x .
+$$
+
+The differences $f_n - f_1$ are nonnegative and nondecreasing, and $\mathbb{E}f_1(X)$ is finite, since $f_1$ is affine and $X$ is integrable. By monotone convergence, $\mathbb{E}f_n(X) \uparrow \mathbb{E}f(X)$, in $(-\infty, +\infty]$, and likewise for $Y$. The comparison above for each $f_n$ then gives
+
+$$
+\mathbb{E}f(X) \;=\; \lim_{n \to \infty}\mathbb{E}f_n(X) \;\le\; \lim_{n \to \infty}\mathbb{E}f_n(Y) \;=\; \mathbb{E}f(Y)
+\qquad\text{for every convex } f. \qquad\square
 $$
 
 [A remark on the stop-loss function.]{.runin} The identity
