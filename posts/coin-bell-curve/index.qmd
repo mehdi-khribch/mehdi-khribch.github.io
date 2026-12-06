@@ -409,13 +409,25 @@ $$
 \mathbb{E} f(AX) \;=\; \mathbb{E}\,(f \circ A)(X) \;\le\; \mathbb{E}\,(f \circ A)(Y) \;=\; \mathbb{E} f(AY).
 $$
 
-[Sums.]{.runin} For each $i$, Theorem 1 gives a pair $(X_i', Y_i')$ with the laws of $X_i$ and $Y_i$ and $\mathbb{E}[Y_i' \mid X_i'] = X_i'$. Take the $n$ pairs independent. The other pairs tell nothing about $Y_i'$ [@williams1991], so that
+[Sums.]{.runin} For each $i$, Theorem 1 gives a pair $(X_i', Y_i')$ with the laws of $X_i$ and $Y_i$ and $\mathbb{E}[Y_i' \mid X_i'] = X_i'$. Take the $n$ pairs independent. Condition first on $X_i'$ and on all the other pairs: they are independent of $(X_i', Y_i')$ and tell nothing about $Y_i'$ [@williams1991], so the conditional mean stays $X_i'$. Since $X_1', \dots, X_n'$ are among the variables conditioned on, the tower property then gives
 
 $$
-\mathbb{E}\big[Y_i' \mid X_1', \dots, X_n'\big] \;=\; \mathbb{E}\big[Y_i' \mid X_i'\big] \;=\; X_i'.
+\mathbb{E}\big[Y_i' \mid X_1', \dots, X_n'\big] \;=\; \mathbb{E}\Big[\,\mathbb{E}\big[Y_i' \mid X_i', (X_j', Y_j')_{j \ne i}\big] \,\Big|\, X_1', \dots, X_n'\Big] \;=\; \mathbb{E}\big[X_i' \mid X_1', \dots, X_n'\big] \;=\; X_i'.
 $$
 
-This says that the stacked vectors $(X_1', \dots, X_n')$ and $(Y_1', \dots, Y_n')$ form a martingale coupling, so they are ordered by Theorem 1. The combination $A_1 X_1 + \dots + A_n X_n$ is the image of the stacked vector under the matrix with blocks $A_1, \dots, A_n$, and multiplication gives the second order; real coefficients are the case $A_i = a_i I$.
+For the stacked vectors $X' = (X_1', \dots, X_n')$ and $Y' = (Y_1', \dots, Y_n')$, which have the laws of $(X_1, \dots, X_n)$ and $(Y_1, \dots, Y_n)$ by independence, this says
+
+$$
+\mathbb{E}\big[Y' \mid X'\big] \;=\; X',
+$$
+
+so $X' \le_{\mathrm{cx}} Y'$ by Theorem 1. For the combination, let $A = (A_1 \;\cdots\; A_n)$ be the block matrix with $A X' = A_1 X_1' + \dots + A_n X_n'$. Multiplication gives
+
+$$
+A_1 X_1 + \dots + A_n X_n \;\overset{\mathrm{d}}{=}\; A X' \;\le_{\mathrm{cx}}\; A Y' \;\overset{\mathrm{d}}{=}\; A_1 Y_1 + \dots + A_n Y_n,
+$$
+
+and real coefficients are the case $A_i = a_i I$.
 
 [Conditioning.]{.runin} Here $\mathbb{E}[Y \mid \mathcal{G}]$ is the conditional expectation of $Y$ given the information in $\mathcal{G}$. If $f$ is convex, Jensen's inequality for conditional expectations, $f(\mathbb{E}[Y \mid \mathcal{G}]) \le \mathbb{E}[f(Y) \mid \mathcal{G}]$, becomes on taking expectations
 
