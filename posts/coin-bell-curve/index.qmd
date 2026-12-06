@@ -158,7 +158,7 @@ $$
 ```
 
 
-![A convex function, three points $a < b < c$, and the chords from $a$. The chord from $a$ to $c$ lies above the graph and has a larger slope than the chord from $a$ to $b$. The tangent at $a$ (dashed), of slope $f'_+(a)$, is the limit of the chords from $a$ as the other endpoint decreases to $a$, and its slope is smaller than both.](images/fig10_chords.png){#fig-chords width="62%" fig-align="center" fig-alt="A convex curve with two chords from the same point, the second steeper, and a tangent at that point flatter than both."}
+![Three points $a < b < c$ and the chords from $a$: the longer chord is steeper. The tangent at $a$ (dashed), of slope $f'_+(a)$, is the limit of the chords as the endpoint decreases to $a$, and is flatter than both.](images/fig10_chords.png){#fig-chords width="62%" fig-align="center" fig-alt="A convex curve with two chords from the same point, the second steeper, and a tangent at that point flatter than both."}
 
 In $\mathbb{R}^d$ the same holds along every line. The right derivative in the direction $v$ gives the tangent inequality:
 
@@ -273,7 +273,7 @@ Convexity is preserved by maxima, by nonnegative combinations, by composition of
 
 Two random vectors can share a mean and still spread differently around it, like $X$ and $Y$ in @fig-convex. A convex function charges more for distant values than it saves on nearby ones, so convex order compares spread by asking every convex function at once.
 
-![Two laws with the same mean, $X = \pm 1$ and $Y = \pm 2$, each sign with probability $1/2$, and a convex function $f$. The expectation $\mathbb{E}f$ is the height of the midpoint of the chord joining the two points of the graph above the atoms. The farther the atoms lie from the mean, the higher the midpoint: here $f(0) \le \mathbb{E}f(X) \le \mathbb{E}f(Y)$, and convex order asks for such inequalities for every convex $f$.](images/fig9_convex.png){#fig-convex width="62%" fig-align="center" fig-alt="A convex curve with two chords, a short one and a long one, whose midpoints above the common mean rise with the length of the chord."}
+![The laws $X = \pm 1$ and $Y = \pm 2$, each sign with probability $1/2$. The expectation $\mathbb{E}f$ is the height of the chord's midpoint above the mean, and it rises with the spread: $f(0) \le \mathbb{E}f(X) \le \mathbb{E}f(Y)$.](images/fig9_convex.png){#fig-convex width="62%" fig-align="center" fig-alt="A convex curve with two chords, a short one and a long one, whose midpoints above the common mean rise with the length of the chord."}
 
 Throughout, random vectors are integrable and convex functions are finite on $\mathbb{R}^d$. For a set $C$ and a number $s > 0$ we write $sC$ for the set of all $sx$ with $x$ in $C$, and $A + B$ for the set of all $x + y$ with $x$ in $A$ and $y$ in $B$. We say that $X$ is smaller than $Y$ in the *convex order* [@shakedshanthikumar2007], and write
 
@@ -368,13 +368,16 @@ For measures on a compact convex metrisable set the theorem is due to Cartier, F
 :::
 :::
 
-Only the laws matter for convex order, so the coupling lives between copies of $X$ and $Y$. Picture it as follows: start from $X$ and spread each value $x$ out into a small cloud of points whose centre of mass is still $x$. In @fig-convex, with $X = \pm 1$ and $Y = \pm 2$, the atom $1$ goes to $2$ with probability $3/4$ and to $-2$ with probability $1/4$, and the atom $-1$ does the opposite:
+Only the laws matter, so the coupling joins copies of $X$ and $Y$; picture it as spreading each value $x$ of $X$ into a cloud of points with centre of mass $x$. In @fig-convex, with $X = \pm 1$ and $Y = \pm 2$, the atom $1$ goes to $2$ with probability $3/4$ and to $-2$ with probability $1/4$, and $-1$ does the opposite, so that
 
 $$
-\mathbb{E}[Y' \mid X' = 1] = \frac{3}{4}\cdot 2 + \frac{1}{4}\cdot(-2) = 1, \qquad \mathbb{E}[Y' \mid X' = -1] = \frac{1}{4}\cdot 2 + \frac{3}{4}\cdot(-2) = -1.
+\begin{aligned}
+\mathbb{E}[Y' \mid X' = \pm 1] &= \frac{3}{4}\,(\pm 2) + \frac{1}{4}\,(\mp 2) = \pm 1, \\
+\mathbb{P}(Y' = 2) &= \frac{1}{2}\cdot\frac{3}{4} + \frac{1}{2}\cdot\frac{1}{4} = \frac{1}{2}.
+\end{aligned}
 $$
 
-Averaging over the two atoms of $X$ returns the fair choice between $2$ and $-2$, the law of $Y$. Spreading each point around its centre of mass cannot lower the expectation of a convex function, by Jensen's inequality [-@eq-jensen]. Strassen's theorem is the converse: when every convex function ranks $X$ below $Y$, a spreading of this kind produces $Y$ from $X$.
+Spreading a point around its centre of mass cannot lower the expectation of a convex function, by Jensen's inequality [-@eq-jensen], and Strassen's theorem is the converse: if every convex function ranks $X$ below $Y$, such a spreading produces $Y$ from $X$.
 
 By Strassen's theorem, $X \le_{\mathrm{cx}} Y$ means that $X$ and $Y$ admit a martingale coupling, and one coupling serves every convex statistic. This makes the order easy to calculate with. It is stable under multiplication: for every matrix $A$, in particular for every real number,
 
@@ -388,139 +391,51 @@ $$
 (X_1, \dots, X_n) \;\le_{\mathrm{cx}}\; (Y_1, \dots, Y_n), \qquad\qquad X_1 + \dots + X_n \;\le_{\mathrm{cx}}\; Y_1 + \dots + Y_n.
 $$
 
-Both follow by composing couplings, with a matrix in the first case and coordinate by coordinate in the second. Extra information does no harm either: if
-
-$$
-\mathbb{E}[Y \mid X, Z] \;=\; X, \qquad\text{then}\qquad \mathbb{E}[Y \mid X] \;=\; X
-$$
-
-by the tower property. Conditioning reduces spread: for an integrable $Y$ and sub-σ-algebras $\mathcal{G} \subset \mathcal{H}$,
+Conditioning reduces spread: for an integrable $Y$ and sub-σ-algebras $\mathcal{G} \subset \mathcal{H}$,
 
 $$
 \mathbb{E}[Y \mid \mathcal{G}] \;\le_{\mathrm{cx}}\; \mathbb{E}[Y \mid \mathcal{H}] \;\le_{\mathrm{cx}}\; Y,
 $$
 
-so that, by Strassen's theorem, $X \le_{\mathrm{cx}} Y$ exactly when $X$ has the law of a conditional average $\mathbb{E}[Y' \mid \mathcal{G}]$ of some copy $Y'$ of $Y$. Each statement can be checked on the convex tests, and Strassen's theorem reads it as a coupling.
+so that, by Strassen's theorem, $X \le_{\mathrm{cx}} Y$ exactly when $X$ has the law of a conditional average $\mathbb{E}[Y' \mid \mathcal{G}]$ of some copy $Y'$ of $Y$.
 
 ```{=html}
-<details class="unroll"><summary data-kind="Proof"><span class="t">Stability under multiplication and sums, conditioning, and the σ-algebras</span><span class="credit">standard properties of conditional expectation, Williams (1991), Chapter 9</span></summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">Multiplication, sums and conditioning, by coupling</span><span class="credit">Jensen's inequality, the tower property and independence, Williams (1991), Chapter 9</span></summary>
 ```
 
-[Conditional expectation.]{.runin} Let $(\Omega, \mathcal{F}, \mathbb{P})$ be the probability space and $Y$ an integrable random vector. For a sub-σ-algebra $\mathcal{G}$ of $\mathcal{F}$, the conditional expectation $\mathbb{E}[Y \mid \mathcal{G}]$ [@williams1991] is the integrable, $\mathcal{G}$-measurable random vector, unique almost surely, such that
-
-$$
-\mathbb{E}\big[Y\,\mathbb{1}_A\big] \;=\; \mathbb{E}\Big[\,\mathbb{E}[Y \mid \mathcal{G}]\;\mathbb{1}_A\Big] \qquad\text{for every } A \in \mathcal{G}.
-$$
-
-Conditioning on random vectors means conditioning on the σ-algebras they generate,
-
-$$
-\begin{gathered}
-\mathbb{E}[Y \mid X] \;=\; \mathbb{E}\big[Y \mid \sigma(X)\big], \qquad \sigma(X) \;=\; \Big\{\{X \in B\} \;:\; B \text{ a Borel set}\Big\}, \\[2pt]
-\sigma(X, Z) \;=\; \sigma\big((X, Z)\big).
-\end{gathered}
-$$
-
-The σ-algebra $\sigma(X)$ is the information carried by $X$: an event belongs to it when $X$ tells whether the event occurred. If $W$ is a function of $X$, then every event told by $W$ is told by $X$:
-
-$$
-\sigma(W) \;\subset\; \sigma(X), \qquad\text{and in particular}\qquad \sigma(X) \;\subset\; \sigma(X, Z).
-$$
-
-[(a) Multiplication.]{.runin} Let $A$ be a matrix, possibly a real number times the identity, and suppose that $\mathbb{E}[Y \mid X] = X$. Conditional expectation is linear, so it commutes with $A$:
-
-$$
-\mathbb{E}\big[AY \mid \sigma(X)\big] \;=\; A\,\mathbb{E}\big[Y \mid \sigma(X)\big] \;=\; AX.
-$$
-
-Now $AX$ is a function of $X$, so $\sigma(AX) \subset \sigma(X)$, and every event $B$ of $\sigma(AX)$ is also an event of $\sigma(X)$. The defining property for $\sigma(X)$ therefore gives
-
-$$
-\mathbb{E}\big[AY\,\mathbb{1}_B\big] \;=\; \mathbb{E}\Big[\,\mathbb{E}\big[AY \mid \sigma(X)\big]\,\mathbb{1}_B\Big] \;=\; \mathbb{E}\big[AX\,\mathbb{1}_B\big] \qquad\text{for every } B \in \sigma(AX).
-$$
-
-Since $AX$ is $\sigma(AX)$-measurable, the defining property for $\sigma(AX)$ identifies it:
-
-$$
-\mathbb{E}\big[AY \mid AX\big] \;=\; AX.
-$$
-
-The same conclusion follows from the tests directly, without a coupling: if $f$ is convex, so is $f \circ A$, and
+[Multiplication.]{.runin} If $f$ is convex, so is $f \circ A$, and $X \le_{\mathrm{cx}} Y$ gives
 
 $$
 \mathbb{E} f(AX) \;=\; \mathbb{E}\,(f \circ A)(X) \;\le\; \mathbb{E}\,(f \circ A)(Y) \;=\; \mathbb{E} f(AY).
 $$
 
-[(b) Sums.]{.runin} For each $i$, Theorem 1 gives a pair of vectors with the laws of $X_i$ and $Y_i$ and conditional mean $X_i$. Take the pairs independent, so that $(X_1, Y_1), \dots, (X_n, Y_n)$ are independent pairs with $\mathbb{E}[Y_i \mid X_i] = X_i$, and set
+[Sums.]{.runin} For each $i$, Theorem 1 gives a pair $(X_i', Y_i')$ with the laws of $X_i$ and $Y_i$ and $\mathbb{E}[Y_i' \mid X_i'] = X_i'$. Take the $n$ pairs independent. The other pairs tell nothing about $Y_i'$ [@williams1991], so that
 
 $$
-X \;=\; (X_1, \dots, X_n), \qquad Y \;=\; (Y_1, \dots, Y_n).
+\mathbb{E}\big[Y_i' \mid X_1', \dots, X_n'\big] \;=\; \mathbb{E}\big[Y_i' \mid X_i'\big] \;=\; X_i'.
 $$
 
-It suffices to show that $\mathbb{E}[Y_i \mid \sigma(X)] = X_i$ for each $i$. Fix $i$ and write $W$ for the vector of the other $X_j$. The events
+This says that the stacked vectors $(X_1', \dots, X_n')$ and $(Y_1', \dots, Y_n')$ form a martingale coupling, so they are ordered by Theorem 1. The sum is the image of the stacked vector under a matrix, and multiplication gives the second order.
+
+[Conditioning.]{.runin} Here $\mathbb{E}[Y \mid \mathcal{G}]$ is the conditional expectation of $Y$ given the information in $\mathcal{G}$. If $f$ is convex, Jensen's inequality for conditional expectations, $f(\mathbb{E}[Y \mid \mathcal{G}]) \le \mathbb{E}[f(Y) \mid \mathcal{G}]$, becomes on taking expectations
 
 $$
-\{X_i \in B\} \cap \{W \in C\}, \qquad B \text{ and } C \text{ Borel sets},
+\mathbb{E} f\big(\mathbb{E}[Y \mid \mathcal{G}]\big) \;\le\; \mathbb{E} f(Y),
 $$
 
-are stable under intersection and generate $\sigma(X)$. For such an event, the independence of $(X_i, Y_i)$ and $W$ is used for the first and last equalities, and the property $\mathbb{E}[Y_i \mid X_i] = X_i$, tested on the event $\{X_i \in B\}$ of $\sigma(X_i)$, for the middle one:
+that is, $\mathbb{E}[Y \mid \mathcal{G}] \le_{\mathrm{cx}} Y$. By the tower property, for $\mathcal{G} \subset \mathcal{H}$,
 
 $$
-\begin{aligned}
-\mathbb{E}\Big[Y_i\,\mathbb{1}_{\{X_i \in B\}}\,\mathbb{1}_{\{W \in C\}}\Big] \;&=\; \mathbb{E}\Big[Y_i\,\mathbb{1}_{\{X_i \in B\}}\Big]\,\mathbb{P}(W \in C) \\
-&=\; \mathbb{E}\Big[X_i\,\mathbb{1}_{\{X_i \in B\}}\Big]\,\mathbb{P}(W \in C) \\
-&=\; \mathbb{E}\Big[X_i\,\mathbb{1}_{\{X_i \in B\}}\,\mathbb{1}_{\{W \in C\}}\Big].
-\end{aligned}
+\mathbb{E}[Y \mid \mathcal{G}] \;=\; \mathbb{E}\Big[\,\mathbb{E}[Y \mid \mathcal{H}] \;\Big|\; \mathcal{G}\Big],
 $$
 
-The events $A$ for which
-
-$$
-\mathbb{E}\big[Y_i\,\mathbb{1}_A\big] \;=\; \mathbb{E}\big[X_i\,\mathbb{1}_A\big]
-$$
-
-holds contain the whole space and are closed under proper differences and increasing unions, by linearity and dominated convergence, since $Y_i$ and $X_i$ are integrable. By Dynkin's π–λ theorem they therefore include every event of $\sigma(X)$. As $X_i$ is $\sigma(X)$-measurable, the defining property gives $\mathbb{E}[Y_i \mid \sigma(X)] = X_i$, and stacking the coordinates gives $\mathbb{E}[Y \mid X] = X$. Since the $X_i$ are independent, the stacked vector $X$ has the law of $(X_1, \dots, X_n)$, and likewise $Y$, so the first statement holds by Jensen's inequality [-@eq-jensen]. The sum is the image of the stacked vector under the matrix that adds the $n$ blocks, so (a) gives the second statement.
-
-[(c) Extra information.]{.runin} Suppose that $\mathbb{E}[Y \mid \sigma(X, Z)] = X$. Every event $A$ of $\sigma(X)$ is an event of $\sigma(X, Z)$, so the defining property for $\sigma(X, Z)$ gives
-
-$$
-\mathbb{E}\big[Y\,\mathbb{1}_A\big] \;=\; \mathbb{E}\Big[\,\mathbb{E}\big[Y \mid \sigma(X, Z)\big]\,\mathbb{1}_A\Big] \;=\; \mathbb{E}\big[X\,\mathbb{1}_A\big] \qquad\text{for every } A \in \sigma(X).
-$$
-
-Since $X$ is $\sigma(X)$-measurable, the defining property for $\sigma(X)$ identifies it, $\mathbb{E}[Y \mid X] = X$. This is the tower property: conditioning first on more information and then on less is the same as conditioning on less.
-
-[(d) Conditioning reduces spread.]{.runin} Let $\mathcal{G} \subset \mathcal{H}$ be sub-σ-algebras, and write
-
-$$
-Y_{\mathcal{G}} \;=\; \mathbb{E}[Y \mid \mathcal{G}], \qquad Y_{\mathcal{H}} \;=\; \mathbb{E}[Y \mid \mathcal{H}].
-$$
-
-Every event $A$ of $\mathcal{G}$ is an event of $\mathcal{H}$, so the defining property applied twice gives
-
-$$
-\mathbb{E}\big[Y_{\mathcal{H}}\,\mathbb{1}_A\big] \;=\; \mathbb{E}\big[Y\,\mathbb{1}_A\big] \;=\; \mathbb{E}\big[Y_{\mathcal{G}}\,\mathbb{1}_A\big] \qquad\text{for every } A \in \mathcal{G},
-$$
-
-that is, $\mathbb{E}[Y_{\mathcal{H}} \mid \mathcal{G}] = Y_{\mathcal{G}}$. Since $\sigma(Y_{\mathcal{G}}) \subset \mathcal{G}$, the argument of (c) applies, with $\mathcal{G}$ in the place of $\sigma(X, Z)$:
-
-$$
-\mathbb{E}\big[Y_{\mathcal{H}} \mid Y_{\mathcal{G}}\big] \;=\; \mathbb{E}\Big[\,\mathbb{E}\big[Y_{\mathcal{H}} \mid \mathcal{G}\big] \,\Big|\, Y_{\mathcal{G}}\Big] \;=\; \mathbb{E}\big[Y_{\mathcal{G}} \mid Y_{\mathcal{G}}\big] \;=\; Y_{\mathcal{G}}.
-$$
-
-So $(Y_{\mathcal{G}}, Y_{\mathcal{H}})$ is a martingale coupling, and Jensen's inequality [-@eq-jensen] gives the first order. The second is the same argument with $\mathcal{H}$ and $\sigma(Y_{\mathcal{H}}) \subset \mathcal{H}$:
-
-$$
-\mathbb{E}\big[Y \mid Y_{\mathcal{H}}\big] \;=\; \mathbb{E}\Big[\,\mathbb{E}\big[Y \mid \mathcal{H}\big] \,\Big|\, Y_{\mathcal{H}}\Big] \;=\; Y_{\mathcal{H}}.
-$$
-
-Conversely, if $X \le_{\mathrm{cx}} Y$, Theorem 1 gives a copy $Y'$ of $Y$ and a copy $X'$ of $X$ with $X' = \mathbb{E}[Y' \mid X']$, a conditional average of $Y'$ given the σ-algebra $\sigma(X')$.
+so the same inequality, applied to the vector $\mathbb{E}[Y \mid \mathcal{H}]$, gives $\mathbb{E}[Y \mid \mathcal{G}] \le_{\mathrm{cx}} \mathbb{E}[Y \mid \mathcal{H}]$. Conversely, if $X \le_{\mathrm{cx}} Y$, Theorem 1 gives copies with $X' = \mathbb{E}[Y' \mid X']$: the vector $X'$ is the conditional average of $Y'$ given the information in $X'$.
 
 ```{=html}
 </details>
 ```
 
-
-This coupling was already inside Hoeffding's 1963 paper, without a name, two years before Strassen's theorem. To bound the moment generating function of a variable with values in an interval, Hoeffding [-@hoeffding1963, Lemma 1] replaces the exponential by its chord over the interval, and the bound is the moment generating function of the two-point variable with the same mean. Theorem 4 of the same paper compares sampling without replacement with sampling with replacement from a finite population,
+In fact, one can see that Hoeffding's 1963 argument rests on this coupling, two years before Strassen's theorem. Indeed, to bound the moment generating function of a variable with values in an interval, Hoeffding [-@hoeffding1963, Lemma 1] replaces the exponential by its chord over the interval, and the bound is the moment generating function of the two-point variable with the same mean. Theorem 4 of the same paper compares sampling without replacement with sampling with replacement from a finite population,
 
 $$
 \mathbb{E} f\Big(\sum_{i=1}^{n} X_i\Big) \;\le\; \mathbb{E} f\Big(\sum_{i=1}^{n} Y_i\Big) \qquad\text{for every continuous convex } f,
@@ -596,9 +511,9 @@ $$ {#eq-coinorder}
 
 Cut the law of the stretched Gaussian at $0$ (@fig-coupling): each half has mass one half and mean equal to its sign, and replacing each half by its mean gives the coin. @fig-anim shows the points moving.
 
-![The sign coupling: the law of $\sqrt{\pi/2}\,g$ cut at $0$. Each half has mass $1/2$ and mean $+1$ on the right, $-1$ on the left.](images/fig1_coupling.png){#fig-coupling width="62%" fig-align="center" fig-alt="A bell curve split at zero."}
+![The law of $\sqrt{\pi/2}\,g$ cut at $0$: each half has mass $1/2$ and mean $\pm 1$.](images/fig1_coupling.png){#fig-coupling width="62%" fig-align="center" fig-alt="A bell curve split at zero."}
 
-![The same coupling in motion. Each point of $\sqrt{\pi/2}\,g$ moves to its sign; the centre of mass of each half never moves.](images/anim_coupling.gif){#fig-anim width="62%" fig-align="center" fig-alt="Points move to plus or minus one."}
+![The same coupling in motion: each point moves to its sign, and the centre of mass of each half stays fixed.](images/anim_coupling.gif){#fig-anim width="62%" fig-align="center" fig-alt="Points move to plus or minus one."}
 
 No smaller factor works. For $c > 0$, the test $|x|$ gives
 
@@ -778,7 +693,7 @@ T &=& \{\pm u\} &:& \|x\|_T &=& |\langle u, x\rangle|.
 \end{array}
 $$
 
-![Top: four sets $T$ of directions in the plane. Bottom: the unit balls of $\|x\|_T = \max_{t \in T}\langle t, x\rangle$, a square, a disc, a diamond and, for $\pm u$, a slab around the line where the seminorm vanishes, cropped by the dotted frame.](images/fig5_dictionary.png){#fig-dictionary .column-page fig-align="center" fig-alt="Four index sets and the unit balls of their seminorms."}
+![Four index sets $T$ in the plane (top) and the unit balls of $\|x\|_T = \max_{t \in T}\langle t, x\rangle$ (bottom): a square, a disc, a diamond and, for $T = \{\pm u\}$, a slab, cropped by the dotted frame.](images/fig5_dictionary.png){#fig-dictionary .column-page fig-align="center" fig-alt="Four index sets and the unit balls of their seminorms."}
 
 We write
 
@@ -1256,7 +1171,7 @@ $$
 
 In @fig-scheme the set may be thin in some directions and long in others, and $X$ may put much of its mass outside it, as the four clusters on the right do. One stretch, the same for every set and every dimension, still contains at least half the mass of $X$.
 
-![Lemma 4. Left: a convex set $C$ with at least $7/8$ of the Gaussian mass. Right: the set stretched by $c_G$ ($C$ itself dashed); a sub-Gaussian vector $X$ falls in the stretched set with probability at least one half.](images/fig4_scheme.png){#fig-scheme .column-page fig-align="center" fig-alt="A convex set and its dilation."}
+![Lemma 4. Left: a convex set $C$ of Gaussian mass at least $7/8$. Right: $C$ stretched by $c_G$ ($C$ dashed); a sub-Gaussian $X$ lies in it with probability at least $1/2$.](images/fig4_scheme.png){#fig-scheme .column-page fig-align="center" fig-alt="A convex set and its dilation."}
 
 [Order of the quantifiers.]{.runin} In the proof of Theorem 3, $c_G$ is the constant of Lemma 4, fixed first. Then come $d$, $X$ and $f$, then $\delta > 0$, and last the number $M$ of copies. Lemma 4 is applied in dimension $dM$, so its independence of the dimension is what lets $M$ grow.
 
@@ -1393,7 +1308,7 @@ $$
 \gamma_{dM}(C_\delta) \;=\; \mathbb{P}\big(\bar f(\bar G) \le m_G + \delta\big) \;\ge\; \frac78.
 $$
 
-![A convex function $\bar f$ and the set where it stays below the level $r$. Between two points of that set, the graph lies below its chord and the chord lies below $r$, so the whole segment belongs to the set.](images/fig6_sublevel.png){#fig-sublevel fig-align="center" width="62%" fig-alt="A convex curve and an interval below a level."}
+![A convex $\bar f$ and the set where $\bar f \le r$. Between two points of the set the graph lies below the chord, and the chord below $r$.](images/fig6_sublevel.png){#fig-sublevel fig-align="center" width="62%" fig-alt="A convex curve and an interval below a level."}
 
 [The two events intersect.]{.runin} Lemma 4 applies in $\mathbb{R}^{dM}$ to $\bar X$ and $C_\delta$, with the same $c_G$. Since $\bar X$ lies in $c_G\,C_\delta$ exactly when $\bar X/c_G$ lies in $C_\delta$, the events
 
@@ -1664,11 +1579,11 @@ $$
 \mathbb{E}|X| \;=\; 2\,S_X(0).
 $$
 
-![Stop-loss curves of the coin, of $g$ (dashed) and of $\sqrt{\pi/2}\,g$. The stretched Gaussian's curve stays above the coin's, with equality at $t = 0$, where the curve of $g$ lies below both.](images/fig2_stoploss.png){#fig-stoploss width="62%" fig-align="center" fig-alt="Three decreasing stop-loss curves meeting at t equal to zero."}
+![Stop-loss curves of the coin, of $g$ (dashed) and of $\sqrt{\pi/2}\,g$. The stretched Gaussian stays above the coin, with equality at $t = 0$, where $g$ lies below both.](images/fig2_stoploss.png){#fig-stoploss width="62%" fig-align="center" fig-alt="Three decreasing stop-loss curves meeting at t equal to zero."}
 
 A convex function is a limit of maxima of its tangents, and a maximum of tangents is an affine function plus a nonnegative combination of hinges (@fig-hinges). This is why the hinges suffice.
 
-![A convex function $f$ (black) and, below it, the maximum of four of its tangents (blue): an affine function plus a hinge at each corner. The red chords above $f$ are hinges too, but they approach $f$ only between $t_0$ and $t_4$.](images/fig8_hinges.png){#fig-hinges width="62%" fig-align="center" fig-alt="A convex curve between chords above and tangents below."}
+![A convex $f$ (black) and the maximum of four of its tangents (blue), an affine function plus a hinge at each corner. The red chords above $f$ are hinges too, but approach $f$ only between $t_0$ and $t_4$.](images/fig8_hinges.png){#fig-hinges width="62%" fig-align="center" fig-alt="A convex curve between chords above and tangents below."}
 
 ```{=html}
 <details class="unroll"><summary data-kind="Proof"><span class="t">A formal proof of the stop-loss criterion</span><span class="credit">criterion: Shaked and Shanthikumar (2007), Section 3.A.1</span></summary>
@@ -1963,7 +1878,7 @@ $$ {#eq-tailmean}
 
 @fig-maxspread shows the test at $p = 1/4$.
 
-![The tangent test at $p = 1/4$, with $c = \sqrt{\pi/2}$, as a function of the threshold $s$. Blue: the stop-loss curve of $c\,g$. Dashed: its tangent of slope $-1/4$, at the dot $c\,x_p \approx 0.85$. Red: the stop-loss curve of the two-point law with the largest sub-Gaussian upper atom, $a_{\max}(1/4) \approx 1.57$, whose middle piece runs just under the tangent. Dotted: a larger upper atom, whose middle piece crosses the blue curve.](images/fig7_maxspread.png){#fig-maxspread width="62%" fig-align="center" fig-alt="Tangent picture for the two-point law of maximal spread."}
+![Tangent test at $p = 1/4$, with $c = \sqrt{\pi/2}$. Blue: stop-loss curve of $c\,g$, with its tangent of slope $-1/4$ (dashed) at $c\,x_p \approx 0.85$. Red: stop-loss curve of the two-point law with the largest sub-Gaussian upper atom, $a_{\max}(1/4) \approx 1.57$; its middle piece runs just under the tangent. Dotted: a larger atom, whose middle piece crosses the blue curve.](images/fig7_maxspread.png){#fig-maxspread width="62%" fig-align="center" fig-alt="Tangent picture for the two-point law of maximal spread."}
 
 ```{=html}
 <details class="unroll"><summary data-kind="Proof"><span class="t">The test at one threshold, in detail</span><span class="credit">after Zhang (2026)</span></summary>
