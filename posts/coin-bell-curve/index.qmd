@@ -125,7 +125,6 @@ g \sim \mathcal{N}(0, 1), \qquad G \sim \mathcal{N}(0, I_d), \qquad \gamma_d(C) 
 \end{gathered}
 $$
 
-so $\gamma_d$ is the standard Gaussian measure on $\mathbb{R}^d$, and $\phi$, $\Phi$ and $\bar\Phi$ are the density, distribution function and tail of $g$.
 
 A coupling settles all the convex tests at once. Suppose that $X$ and $Y$ are defined on one probability space with
 
@@ -320,6 +319,16 @@ $$
 T \;=\; \big\{\, t \in \mathbb{R}^d \;:\; \langle t, y\rangle \le \|y\| \text{ for every } y \in \mathbb{R}^d \,\big\}.
 $$
 
+that is,
+
+$$
+\|x\| \;=\; \sup_{t \in T}\langle t, x\rangle \qquad\text{for every } x \in \mathbb{R}^d.
+$$ {#eq-dual}
+
+```{=html}
+<details class="unroll"><summary>Why every seminorm is a supremum of linear functions</summary>
+```
+
 This $T$ is symmetric, since $\|{-y}\| = \|y\|$, and bounded: the choices $y = \pm e_i$ on the standard basis $e_1, \dots, e_d$ give $|\langle t, e_i\rangle| \le \|e_i\|$, so that
 
 $$
@@ -332,11 +341,12 @@ $$
 \ell(\lambda x_0) \;=\; \lambda\,\|x_0\| \;\le\; |\lambda|\,\|x_0\| \;=\; \|\lambda x_0\| \qquad (\lambda \in \mathbb{R}),
 $$
 
-and the Hahn--Banach theorem extends $\ell$ to a linear function on $\mathbb{R}^d$ still dominated by $\|\cdot\|$. This extension is $\langle t, \cdot\rangle$ for some $t$, which lies in $T$ by domination and has $\langle t, x_0\rangle = \|x_0\|$. Hence
+and the Hahn--Banach theorem extends $\ell$ to a linear function on $\mathbb{R}^d$ still dominated by $\|\cdot\|$. This extension is $\langle t, \cdot\rangle$ for some $t$, which lies in $T$ by domination and has $\langle t, x_0\rangle = \|x_0\|$. This proves the equality for every $x$.
 
-$$
-\|x\| \;=\; \sup_{t \in T}\langle t, x\rangle \qquad\text{for every } x \in \mathbb{R}^d.
-$$ {#eq-dual}
+```{=html}
+</details>
+```
+
 
 Geometrically, the unit ball of the seminorm is convex and symmetric. It is the intersection of the half-spaces $\langle t, x\rangle \le 1$ over $t$ in $T$, and the $t$ that attain equality in [-@eq-dual] give its supporting hyperplanes. @fig-dictionary shows four examples in the plane, with $S^1$ the unit circle:
 
@@ -423,7 +433,18 @@ $$
 \mathbb{E}\sup_{t \in T}\langle t, X\rangle \;\le\; L\,\inf_{\mu}\ \sup_{t \in T}\int_0^\infty \sqrt{\log\frac{1}{\mu\big(B(t,\rho)\big)}}\,d\rho.
 $$
 
-Talagrand wrote this functional in terms of partitions [@talagrand2021, Section 3.1]: roughly, at most $2^{2^n}$ disjoint balls can have mass at least $2^{-2^n}$, each costs about $\sqrt{\log 2^{2^n}} \asymp 2^{n/2}$ in the integral, and these balls become the pieces of the $n$-th partition.
+Talagrand wrote this functional in terms of partitions [@talagrand2021, Section 3.1].
+
+```{=html}
+<details class="unroll"><summary>Where the partitions come from</summary>
+```
+
+Roughly, at most $2^{2^n}$ disjoint balls can have mass at least $2^{-2^n}$, each costs about $\sqrt{\log 2^{2^n}} \asymp 2^{n/2}$ in the integral, and these balls become the pieces of the $n$-th partition.
+
+```{=html}
+</details>
+```
+
 
 ### Admissible partitions
 
@@ -441,7 +462,13 @@ $$ {#eq-gamma2}
 
 where the index $2$ is the exponent of the Gaussian tail $e^{-x^2/2}$: $\gamma_2(T)$ is a number attached to $T$, not related to the Gaussian measure $\gamma_d$, even in the plane.
 
-[The shells.]{.runin} For the shrinking points, an admissible sequence can be built by hand from dyadic shells,
+[The shells.]{.runin} For the shrinking points, dyadic shells give an admissible sequence with $\gamma_2(T) < 17$, so that chaining [-@eq-chain] bounds the expected supremum by $85$ for every $d$: a poor constant next to $2.5$, but one that does not grow.
+
+```{=html}
+<details class="unroll"><summary>The shells in full</summary>
+```
+
+For the shrinking points, an admissible sequence can be built by hand from dyadic shells,
 
 $$
 \begin{aligned}
@@ -482,7 +509,12 @@ $$
 \end{aligned}
 $$
 
-Hence $\gamma_2(T) < 17$, and chaining [-@eq-chain] bounds the expected supremum by $85$ for every $d$: a poor constant next to $2.5$, but one that does not grow.
+Hence $\gamma_2(T) < 17$.
+
+```{=html}
+</details>
+```
+
 
 ### Chaining and its converse
 
@@ -497,6 +529,10 @@ the series converging when the sum in [-@eq-gamma2] is finite, since $\pi_n(t)$ 
 $$
 \mathbb{P}\big(|X_s - X_t| \ge u\,|s-t|\big) \;\le\; 2e^{-u^2/2} \qquad (s \ne t,\ u \ge 0).
 $$ {#eq-incr}
+
+```{=html}
+<details class="unroll"><summary>The union bound over the steps, and the integral of the tail</summary>
+```
 
 A step at scale $n$ is determined by the pieces of $A_n$ and $A_{n-1}$ that contain it, so there are at most $\operatorname{card} A_n \cdot \operatorname{card} A_{n-1} \le 2^{2^{n+1}}$ of them. We ask each to stay below $u\,2^{n/2}$ times its length; by [-@eq-incr], some step at scale $n$ fails with probability at most
 
@@ -522,6 +558,10 @@ $$
 \mathbb{E}\sup_{t \in T} X_t \;\le\; \sqrt2\,\Gamma\Big(3 + 4\int_3^\infty e^{-u^2/2}\,du\Big) \;<\; 4.3\,\Gamma.
 $$
 
+```{=html}
+</details>
+```
+
 The infimum over admissible sequences gives the generic chaining bound [@talagrand2021, Theorem 2.7.2; @vershynin2018, Theorem 8.5.3], here with an explicit constant: for every sub-Gaussian $X$ and bounded $T$,
 
 $$
@@ -536,7 +576,17 @@ $$
 \mathbb{E}\max_{t \in H}\langle t, G\rangle \;\ge\; \frac{\eta}{L}\sqrt{\log N},
 $$
 
-by comparison with $N$ independent Gaussian variables of variance $\eta^2/2$, whose increments are smaller: a centred Gaussian process with larger increments has a larger expected supremum, by the Sudakov--Fernique inequality [@vershynin2018, Theorems 7.2.11 and 7.4.1]. With $N = 2^{2^n}$ the gain is $\eta\,2^{n/2}$, up to a constant: the weight $2^{n/2}$ of [-@eq-gamma2] appears again, now as a gain. Talagrand's partitioning theorem combines the scales: Gaussian concentration lets the gains of successive scales add up, and a greedy admissible sequence makes their total comparable to the sum in [-@eq-gamma2] [@talagrand2021, Theorem 2.9.1 and Sections 2.8 to 2.10]. For a complete treatment, Siva Balakrishnan's CMU lecture [Chaining and covering](https://www.stat.cmu.edu/~siva/teaching/738/lec8.pdf) proves Dudley's bound in four pages, and van Handel's [Probability in High Dimension](https://web.math.princeton.edu/~rvan/APC550.pdf) (chapters 5 and 6) and Tropp's [Caltech notes](https://tropp.caltech.edu/notes/Tro21-Probability-High-LN-corr.pdf) (lectures 12 to 14) go on to generic chaining and majorizing measures.
+by comparison with $N$ independent Gaussian variables of variance $\eta^2/2$, whose increments are smaller: a centred Gaussian process with larger increments has a larger expected supremum, by the Sudakov--Fernique inequality [@vershynin2018, Theorems 7.2.11 and 7.4.1]. With $N = 2^{2^n}$ the gain is $\eta\,2^{n/2}$, up to a constant: the weight $2^{n/2}$ of [-@eq-gamma2] appears again, now as a gain. Talagrand's partitioning theorem combines the scales: Gaussian concentration lets the gains of successive scales add up, and a greedy admissible sequence makes their total comparable to the sum in [-@eq-gamma2] [@talagrand2021, Theorem 2.9.1 and Sections 2.8 to 2.10].
+
+```{=html}
+<details class="unroll"><summary>Further reading on chaining</summary>
+```
+
+Siva Balakrishnan's CMU lecture [Chaining and covering](https://www.stat.cmu.edu/~siva/teaching/738/lec8.pdf) proves Dudley's bound in four pages, and van Handel's [Probability in High Dimension](https://web.math.princeton.edu/~rvan/APC550.pdf) (chapters 5 and 6) and Tropp's [Caltech notes](https://tropp.caltech.edu/notes/Tro21-Probability-High-LN-corr.pdf) (lectures 12 to 14) go on to generic chaining and majorizing measures.
+
+```{=html}
+</details>
+```
 
 Fernique's 1974 lectures [@fernique1975] conjectured that majorizing measures are sharp for every Gaussian process. Once Talagrand tried the right direct approach, "it was a matter of 3 days to prove Fernique's conjecture" [@talagrand2021, p. 85]. His book is dedicated to Fernique, who "never got the recognition he deserved".
 
@@ -568,6 +618,10 @@ $$
 
 where (a) is the duality [-@eq-dual], (b) is chaining [-@eq-chain] for the sub-Gaussian $X$, and (c) is the lower bound in Theorem 2. This is [-@eq-seminorm] with $L_0 = 5L_2$, whatever the dependence among the coordinates of $X$.
 
+```{=html}
+<details class="unroll"><summary>Example: the operator norm of a random matrix</summary>
+```
+
 For instance, the operator norm of $m \times m$ matrices, identified with $\mathbb{R}^{m^2}$ and the trace inner product, is $\|\cdot\|_T$ for the set $T$ of matrices $uv^\top$ with $|u| = |v| = 1$. A standard Gaussian matrix has operator norm of mean at most $2\sqrt m$ [@vershynin2018, Theorem 7.3.1], so every random $m \times m$ matrix $X$ that is sub-Gaussian in $\mathbb{R}^{m^2}$ has
 
 $$
@@ -575,6 +629,11 @@ $$
 $$
 
 The Frobenius norm alone gives $m$, since every entry has variance at most one by the second-order expansion of [-@eq-subg].
+
+```{=html}
+</details>
+```
+
 
 [Why 1987 was not enough.]{.runin} A general convex function is a supremum of affine functions, such as
 
@@ -667,7 +726,13 @@ $$
 a_q(x) \;=\; f(q) + \langle s_q, x - q\rangle
 $$
 
-lies below $f$. Fix $x$, let $\kappa$ be a Lipschitz constant of $f$ on the ball $B(x, 2)$, take $q \in \mathbb{Q}^d$ with $|q - x| \le 1$ and, if $s_q \ne 0$, let $y$ be the point at distance one from $q$ in the direction of $s_q$. Then
+lies below $f$, and $f = \sup_q a_q$ over $q \in \mathbb{Q}^d$.
+
+```{=html}
+<details class="unroll"><summary>Why a convex function is the supremum of its tangents</summary>
+```
+
+Fix $x$, let $\kappa$ be a Lipschitz constant of $f$ on the ball $B(x, 2)$, take $q \in \mathbb{Q}^d$ with $|q - x| \le 1$ and, if $s_q \ne 0$, let $y$ be the point at distance one from $q$ in the direction of $s_q$. Then
 
 $$
 \begin{aligned}
@@ -676,7 +741,13 @@ $$
 \end{aligned}
 $$
 
-where (a) is the subgradient inequality and (b) the Lipschitz bound on $B(x, 2)$, which contains $x$, $y$ and $q$. Letting $q \to x$ gives $f = \sup_q a_q$. We list the tangents as $a_1, a_2, \dots$ and put $f_k = \max(a_1, \dots, a_k)$, so that $f_k \uparrow f$ pointwise and $f_1 = a_1$ is affine. For integrable random vectors $X$ and $Y$ with $\mathbb{E}\,f_k(X) \le \mathbb{E}\,f_k(Y)$ for every $k$, monotone convergence applied to $f_k - a_1 \ge 0$ gives
+where (a) is the subgradient inequality and (b) the Lipschitz bound on $B(x, 2)$, which contains $x$, $y$ and $q$. Letting $q \to x$ gives $f = \sup_q a_q$.
+
+```{=html}
+</details>
+```
+
+We list the tangents as $a_1, a_2, \dots$ and put $f_k = \max(a_1, \dots, a_k)$, so that $f_k \uparrow f$ pointwise and $f_1 = a_1$ is affine. For integrable random vectors $X$ and $Y$ with $\mathbb{E}\,f_k(X) \le \mathbb{E}\,f_k(Y)$ for every $k$, monotone convergence applied to $f_k - a_1 \ge 0$ gives
 
 $$
 \mathbb{E}\,f(X) \;=\; \lim_{k \to \infty}\mathbb{E}\,f_k(X) \;\le\; \lim_{k \to \infty}\mathbb{E}\,f_k(Y) \;=\; \mathbb{E}\,f(Y).
@@ -758,37 +829,55 @@ The means depend neither on $\delta$ nor on $M$, so letting $\delta \to 0$ gives
 
 ### A convex set that catches X
 
-For a symmetric set we pass to its gauge, a seminorm: Borell's lemma bounds the Gaussian mean of the gauge, [-@eq-seminorm] transfers the bound to $X$, and Markov's inequality turns it back into a statement about the set. A general set reduces to its symmetric part. Nothing depends on the dimension $d$.
-
-[The gauge.]{.runin} Let $C \subset \mathbb{R}^d$ be convex, with $C = -C$ and $\gamma_d(C) > 0$, and let
+[The gauge.]{.runin} Let $C \subset \mathbb{R}^d$ be convex, with $C = -C$ and $\gamma_d(C) > 0$. Its gauge
 
 $$
-\|x\|_C \;=\; \inf\{s > 0 : x \in sC\}.
+\|x\|_C \;=\; \inf\{s > 0 : x \in sC\}
 $$
 
-A convex set with empty interior lies in a hyperplane, of Gaussian measure zero, so $C$ contains a ball $B(x_0, \rho)$, by symmetry also $B(-x_0, \rho)$, and by convexity their average,
+is a seminorm, and
+
+$$
+\{\|\cdot\|_C < s\} \;\subset\; sC \;\subset\; \{\|\cdot\|_C \le s\}, \qquad s > 0.
+$$
+
+```{=html}
+<details class="unroll"><summary>Why the gauge is a seminorm</summary>
+```
+
+*Finite.* A convex set with empty interior lies in a hyperplane, of Gaussian measure zero, so $C$ contains a ball $B(x_0, \rho)$, by symmetry also $B(-x_0, \rho)$, and by convexity their average,
 
 $$
 B(0, \rho) \;=\; \frac12\,B(x_0, \rho) + \frac12\,B(-x_0, \rho) \;\subset\; C.
 $$
 
-Hence $\|x\|_C \le |x|/\rho$, and the gauge is a seminorm: homogeneity comes from $C = -C$, and the triangle inequality from convexity, since $x \in sC$ and $y \in s'C$ give
+Hence $\|x\|_C \le |x|/\rho$ for every $x$; in particular $0 \in C$ and $\|0\|_C = 0$.
+
+*Homogeneous.* For $\lambda > 0$, $x \in sC$ exactly when $\lambda x \in \lambda sC$, so $\|\lambda x\|_C = \lambda\|x\|_C$. Since $C = -C$, also $x \in sC$ exactly when $-x \in sC$, so $\|{-x}\|_C = \|x\|_C$, and therefore $\|\lambda x\|_C = |\lambda|\,\|x\|_C$ for every real $\lambda$.
+
+*Subadditive.* If $x \in sC$ and $y \in s'C$, convexity of $C$ gives
 
 $$
-x + y \;=\; (s + s')\Big(\frac{s}{s + s'}\,\frac{x}{s} + \frac{s'}{s + s'}\,\frac{y}{s'}\Big) \;\in\; (s + s')\,C.
+x + y \;=\; (s + s')\Big(\frac{s}{s + s'}\,\frac{x}{s} + \frac{s'}{s + s'}\,\frac{y}{s'}\Big) \;\in\; (s + s')\,C,
 $$
 
-As $sC$ is convex and contains $0$, it contains $s'C$ for $s' < s$, so
+and taking the infimum over $s$ and $s'$ gives $\|x + y\|_C \le \|x\|_C + \|y\|_C$.
 
-$$
-\{\|\cdot\|_C < s\} \;\subset\; sC \;\subset\; \{\|\cdot\|_C \le s\}, \qquad s > 0.
-$$
+*The inclusions.* If $\|x\|_C < s$, there is $s'' < s$ with $x \in s''C$. The set $sC$ is convex and contains $0$, so it contains $s''C = (s''/s)\,(sC)$, and $x \in sC$. Conversely, $x \in sC$ gives $\|x\|_C \le s$ by definition.
+
+```{=html}
+</details>
+```
 
 [Borell's lemma.]{.runin} A seminorm of $G$ cannot be small with large probability and large on average. We prove the case we need: for every seminorm $\|\cdot\|$ on $\mathbb{R}^d$,
 
 $$
 \mathbb{P}\big(\|G\| \le 1\big) \ge \frac34 \qquad\Longrightarrow\qquad \mathbb{E}\|G\| \;\le\; \frac32.
 $$
+
+```{=html}
+<details class="unroll"><summary>Proof of Borell's lemma</summary>
+```
 
 By [-@eq-dual], the Lipschitz constant of the seminorm is the largest length in its dual unit ball $T$,
 
@@ -823,6 +912,11 @@ $$
 $$
 
 where (a) bounds the probability by one for $u \le 1$ and substitutes $u = 1 + \sigma\tau$ beyond, (b) is the isoperimetric bound, (c) integrates the tail of $g_+$, whose mean is $\phi(0)$, and (d) uses $\sigma \le 1$ and $\phi(0) \approx 0.399$. This is the argument of [@ledouxtalagrand1991, Lemma 3.1].
+
+```{=html}
+</details>
+```
+
 
 [The symmetric case.]{.runin} Let $C$ be convex, with $C = -C$ and $\gamma_d(C) \ge 3/4$. Then
 
@@ -897,13 +991,23 @@ and this is [-@eq-sharp] again, since a centred $X$ has $\mathbb{E}|X| = 2\,S_X(
 
 ![Stop-loss curves of the coin, of $g$ (dashed) and of $\sqrt{\pi/2}\,g$. The stretched Gaussian's curve stays above the coin's, with equality at $t = 0$, where the curve of $g$ lies below both.](images/fig2_stoploss.png){#fig-stoploss width="62%" fig-align="center" fig-alt="Three decreasing stop-loss curves meeting at t equal to zero."}
 
-[Hinges.]{.runin} One direction of [-@eq-stoploss] is the hinge test itself; we prove the other. By [-@eq-finmax] it suffices to test a maximum $f_n$ of $n$ tangents of a convex $f$, and such a maximum is an affine function plus one hinge per corner, weighted by the jump of the slope (@fig-hinges):
+A convex function is a limit of maxima of its tangents, and a maximum of tangents is an affine function plus a nonnegative combination of hinges (@fig-hinges). This is why the hinges suffice.
+
+![A convex function $f$ (black) and, below it, the maximum of four of its tangents (blue): an affine function plus a hinge at each corner. The red chords above $f$ are hinges too, but they approach $f$ only between $t_0$ and $t_4$.](images/fig8_hinges.png){#fig-hinges width="62%" fig-align="center" fig-alt="A convex curve between chords above and tangents below."}
+
+```{=html}
+<details class="unroll"><summary>A formal proof of the stop-loss criterion</summary>
+```
+
+*Necessity.* The functions $\pm x$ and $x \mapsto (x - t)_+$ are convex, so $X \le_{\mathrm{cx}} Y$ gives $\mathbb{E}X = \mathbb{E}Y$ and $S_X(t) \le S_Y(t)$ for every $t$.
+
+*Sufficiency.* Let $f$ be convex and finite on $\mathbb{R}$. By [-@eq-finmax] it suffices to show $\mathbb{E}f_n(X) \le \mathbb{E}f_n(Y)$ when $f_n$ is the maximum of finitely many tangents of $f$. Such an $f_n$ is continuous and piecewise affine. Let $t_1 < \dots < t_{n-1}$ be its corners and $\beta$ its slope to the left of $t_1$. Since $f_n$ is convex, its slope increases at the corner $t_k$ by some $w_k \ge 0$. The two sides below are then continuous and piecewise affine, with the same corners and the same slopes, so they differ by a constant, which we call $\alpha$:
 
 $$
 f_n(x) \;=\; \alpha + \beta x + \sum_{k=1}^{n-1} w_k\,(x - t_k)_+, \qquad\qquad w_k \;\ge\; 0.
 $$
 
-If $\mathbb{E}X = \mathbb{E}Y$ and $S_X \le S_Y$, the comparison holds term by term:
+If $\mathbb{E}X = \mathbb{E}Y$ and $S_X \le S_Y$, the comparison holds term by term, since $w_k \ge 0$:
 
 $$
 \begin{aligned}
@@ -912,13 +1016,29 @@ $$
 \end{aligned}
 $$
 
-![A convex function $f$ (black) and, below it, the maximum of four of its tangents (blue): an affine function plus a hinge at each corner. The red chords above $f$ are hinges too, but they approach $f$ only between $t_0$ and $t_4$.](images/fig8_hinges.png){#fig-hinges width="62%" fig-align="center" fig-alt="A convex curve between chords above and tangents below."}
+If $f_n$ has no corner it is affine, and the means agree. $\square$
+
+```{=html}
+</details>
+```
 
 [One threshold at a time.]{.runin} By the hinges, Theorem 5 is one scalar inequality per threshold. We keep the scale $c > 0$ free until the last step. Both $X$ and $cg$ are centred: for $X$, Jensen's inequality and the hypothesis give $\lambda\,\mathbb{E}X \le \lambda^2/2$ for every real $\lambda$. By [-@eq-stoploss], Theorem 5 therefore follows from
 
 $$
 S_X(t) \;\le\; S_{cg}(t) \qquad\text{for every sub-Gaussian } X \text{ and } t \in \mathbb{R}.
 $$ {#eq-target}
+
+[Two points.]{.runin} At a threshold $t$, the quantity $S_X(t)$ depends only on the event $A = \{X > t\}$, through its mass $p$ and the mean of $X$ on it. Reflecting $X$ if necessary, we may assume $0 < p \le 1/2$, the case $p = 0$ being trivial. Averaging $X$ over $A$ and over its complement gives a centred law with two atoms,
+
+$$
+Y \;\overset{\mathrm{d}}{=}\; \nu\,(\xi - p), \qquad a \;=\; (1-p)\,\nu \;>\; t \;\ge\; b \;=\; -p\,\nu,
+$$
+
+where $\xi$ is a Bernoulli variable of parameter $p$ and $a$ and $b$ are the upper and the lower atom. This $Y$ is smaller than $X$ in convex order, hence sub-Gaussian, and $S_Y(t) = S_X(t)$. It remains to prove $S_Y(t) \le S_{cg}(t)$.
+
+```{=html}
+<details class="unroll"><summary>The reduction to two points, in detail</summary>
+```
 
 [Reflection.]{.runin} The problem is symmetric under $x \mapsto -x$: $-X$ satisfies the hypothesis whenever $X$ does, and $-cg$ has the law of $cg$. For a centred variable $Z$, a hinge and its mirror image differ by an affine term,
 
@@ -964,9 +1084,25 @@ $$
 a \;=\; (1-p)\,\nu, \qquad b \;=\; -p\,\nu, \qquad Y \;\overset{\mathrm{d}}{=}\; \nu\,(\xi - p),
 $$
 
-where $\xi$ is a Bernoulli variable of parameter $p$. It remains to prove $S_Y(t) \le S_{cg}(t)$.
+where $\xi$ is a Bernoulli variable of parameter $p$.
 
-[One frequency.]{.runin} Sub-Gaussianity bounds the spread, and one frequency is enough: the frequency at which the law of $Y$ reweighted by $e^{\lambda Y}$ gives the upper atom the mass $1-p$ and the lower atom the mass $p$, so that the moment generating function has a closed form. For $p < 1/2$ this frequency and the log-odds are
+```{=html}
+</details>
+```
+
+[One frequency.]{.runin} Sub-Gaussianity bounds the spread of $Y$, and so its upper atom:
+
+$$
+a \;\le\; a_{\max}(p) \;=\; (1-p)\sqrt{\frac{2\vartheta}{1-2p}}, \qquad \vartheta \;=\; \log\frac{1-p}{p}, \qquad a_{\max}\Big(\frac{1}{2}\Big) \;=\; 1.
+$$ {#eq-amax}
+
+The bound is attained: Kearns and Saul found the best sub-Gaussian coefficient of a centred Bernoulli variable [@kearnssaul1998; @berendkontorovich2013], so the two-point law with upper atom $a_{\max}(p)$ is sub-Gaussian. At $p = 1/2$ it is the coin.
+
+```{=html}
+<details class="unroll"><summary>Where the bound on the upper atom comes from</summary>
+```
+
+One frequency is enough to bound the spread: the frequency at which the law of $Y$ reweighted by $e^{\lambda Y}$ gives the upper atom the mass $1-p$ and the lower atom the mass $p$, so that the moment generating function has a closed form. For $p < 1/2$ this frequency and the log-odds are
 
 $$
 \lambda \;=\; \frac{2\vartheta}{\nu}, \qquad \vartheta \;=\; \log\frac{1-p}{p} \;>\; 0, \qquad p\,e^{\vartheta} \;=\; 1 - p,
@@ -990,11 +1126,7 @@ $$
 \frac{\nu^2}{4} \;=\; \mathbb{E}Y^2 \;\le\; 1, \qquad\qquad \lim_{p \to 1/2}\, \frac{2\vartheta}{1-2p} \;=\; 4.
 $$
 
-In both cases the upper atom $a = (1-p)\nu$ is bounded:
-
-$$
-a \;\le\; a_{\max}(p) \;=\; (1-p)\sqrt{\frac{2\vartheta}{1-2p}}, \qquad\qquad a_{\max}\Big(\frac{1}{2}\Big) \;=\; 1.
-$$ {#eq-amax}
+In both cases $a = (1-p)\nu \le a_{\max}(p)$, as claimed.
 
 The bound is attained. Kearns and Saul found the best sub-Gaussian coefficient of a centred Bernoulli variable [@kearnssaul1998; @berendkontorovich2013]: for $p < 1/2$,
 
@@ -1004,7 +1136,25 @@ $$
 
 and replacing $\lambda$ by $\nu\lambda$, with $\nu$ the largest spread this bound allows, turns the right side into $e^{\lambda^2/2}$. So the two-point law with upper atom $a_{\max}(p)$ is sub-Gaussian; at $p = 1/2$ it is the coin.
 
-[A tangent.]{.runin} Domination by $cg$ bounds the upper atom, because the middle piece of $S_Y$ is a line of slope $-p$ and must stay below the convex curve $S_{cg}$. By [-@eq-stoploss], $Y \le_{\mathrm{cx}} cg$ exactly when $S_Y(s) \le S_{cg}(s)$ at every threshold $s$, and $S_Y$ is the maximum of three affine functions, its pieces on $s \le b$, on $b \le s \le a$ and on $s \ge a$:
+```{=html}
+</details>
+```
+
+[A tangent.]{.runin} Domination by $cg$ allows the upper atom up to a tangent. With $x_p$ defined by $\bar\Phi(x_p) = p$, and $e_g(p) = \mathbb{E}[g \mid g > x_p]$ the mean of the upper tail of $g$ of mass $p$,
+
+$$
+Y \;\le_{\mathrm{cx}}\; cg \quad\Longleftrightarrow\quad a \;\le\; c\,e_g(p), \qquad\qquad e_g(p) \;=\; \frac{\phi(x_p)}{p}.
+$$ {#eq-tailmean}
+
+@fig-maxspread shows the test at $p = 1/4$.
+
+![The tangent test at $p = 1/4$, with $c = \sqrt{\pi/2}$, as a function of the threshold $s$. Blue: the stop-loss curve of $c\,g$. Dashed: its tangent of slope $-1/4$, at the dot $c\,x_p \approx 0.85$. Red: the stop-loss curve of the two-point law with the largest sub-Gaussian upper atom, $a_{\max}(1/4) \approx 1.57$, whose middle piece runs just under the tangent. Dotted: a larger upper atom, whose middle piece crosses the blue curve.](images/fig7_maxspread.png){#fig-maxspread width="62%" fig-align="center" fig-alt="Tangent picture for the two-point law of maximal spread."}
+
+```{=html}
+<details class="unroll"><summary>The test at one threshold, in detail</summary>
+```
+
+Domination by $cg$ bounds the upper atom, because the middle piece of $S_Y$ is a line of slope $-p$ and must stay below the convex curve $S_{cg}$. By [-@eq-stoploss], $Y \le_{\mathrm{cx}} cg$ exactly when $S_Y(s) \le S_{cg}(s)$ at every threshold $s$, and $S_Y$ is the maximum of three affine functions, its pieces on $s \le b$, on $b \le s \le a$ and on $s \ge a$:
 
 $$
 S_Y(s) \;=\; \max\big\{-s,\ p\,(a - s),\ 0\big\}, \qquad s \in \mathbb{R}.
@@ -1022,33 +1172,26 @@ $$
 the first line by an integration using $\phi'(u) = -u\,\phi(u)$, then a differentiation, and the second by the first at $s_p$. Comparing $p\,(a - s)$ with the tangent $\ell_p$,
 
 $$
-\begin{aligned}
-Y \le_{\mathrm{cx}} cg \;&\Longleftrightarrow\; p\,a \le c\,\phi(x_p) \;\Longleftrightarrow\; a \le c\,e_g(p), \\
-e_g(p) \;&=\; \mathbb{E}\big[g \mid g > x_p\big] \;=\; \frac{\phi(x_p)}{p}.
-\end{aligned}
-$$ {#eq-tailmean}
+Y \le_{\mathrm{cx}} cg \;\Longleftrightarrow\; p\,a \le c\,\phi(x_p) \;\Longleftrightarrow\; a \le c\,e_g(p).
+$$
 
-@fig-maxspread shows the test at $p = 1/4$.
-
-![The tangent test at $p = 1/4$, with $c = \sqrt{\pi/2}$, as a function of the threshold $s$. Blue: the stop-loss curve of $c\,g$. Dashed: its tangent of slope $-1/4$, at the dot $c\,x_p \approx 0.85$. Red: the stop-loss curve of the two-point law with the largest sub-Gaussian upper atom, $a_{\max}(1/4) \approx 1.57$, whose middle piece runs just under the tangent. Dotted: a larger upper atom, whose middle piece crosses the blue curve.](images/fig7_maxspread.png){#fig-maxspread width="62%" fig-align="center" fig-alt="Tangent picture for the two-point law of maximal spread."}
+```{=html}
+</details>
+```
 
 [One supremum.]{.runin} The bound [-@eq-amax] is attained and the test [-@eq-tailmean] is an equivalence, so the best constant on the line is exactly
 
 $$
-c_{\mathrm{mgf}}(1) \;=\; \sup_{0 < p \le 1/2}\ \frac{a_{\max}(p)}{e_g(p)}:
+c_{\mathrm{mgf}}(1) \;=\; \sup_{0 < p \le 1/2}\ \frac{a_{\max}(p)}{e_g(p)}.
 $$
 
-for $c$ at least the supremum every two-point law passes the test, and for $c$ below the ratio at some $p$ the extremal law at that $p$ fails it. At $p = 1/2$ the ratio is that of the coin, and it remains to prove that no other level does worse:
+At $p = 1/2$ the ratio is that of the coin, and Zhang's inequality says that no other level does worse:
 
 $$
 \frac{a_{\max}(1/2)}{e_g(1/2)} \;=\; \frac{1}{\mathbb{E}|g|} \;=\; \sqrt{\frac{\pi}{2}}, \qquad\qquad a_{\max}(p) \;\le\; \sqrt{\frac{\pi}{2}}\; e_g(p) \quad\text{for } 0 < p \le \frac{1}{2}.
 $$
 
-[Zhang's inequality.]{.runin} The last inequality reads best through the Gaussian isoperimetric function $I(p) = \phi(\Phi^{-1}(p))$, the Gaussian perimeter of a half-line of mass $p$, which equals $\phi(x_p)$ because $\phi$ is even. Inserting [-@eq-amax] and [-@eq-tailmean], multiplying by $p$ and dividing by $\sqrt{\pi/2}$,
-
-$$
-a_{\max}(p) \;\le\; \sqrt{\frac{\pi}{2}}\;e_g(p) \quad\Longleftrightarrow\quad I(p) \;\ge\; \frac{2}{\sqrt\pi}\; p\,(1-p)\sqrt{\frac{\vartheta}{1-2p}}.
-$$
+In terms of the Gaussian isoperimetric function $I(p) = \phi(\Phi^{-1}(p))$, this inequality is Lemma 6.
 
 ::: {.callout-note appearance="simple" icon=false}
 ## Lemma 6 (Zhang, 2026, Lemma 3)
@@ -1059,7 +1202,23 @@ $$
 with equality at $p = 1/2$, where the right side is read as its limit.
 :::
 
+```{=html}
+<details class="unroll"><summary>From Lemma 6 to the best constant</summary>
+```
+
+*Why the supremum is the best constant.* For $c$ at least the supremum every two-point law passes the test [-@eq-tailmean], and for $c$ below the ratio at some $p$ the extremal law at that $p$ fails it.
+
+The function $I(p) = \phi(\Phi^{-1}(p))$ is the Gaussian perimeter of a half-line of mass $p$, and it equals $\phi(x_p)$ because $\phi$ is even. Inserting [-@eq-amax] and [-@eq-tailmean], multiplying by $p$ and dividing by $\sqrt{\pi/2}$,
+
+$$
+a_{\max}(p) \;\le\; \sqrt{\frac{\pi}{2}}\;e_g(p) \quad\Longleftrightarrow\quad I(p) \;\ge\; \frac{2}{\sqrt\pi}\; p\,(1-p)\sqrt{\frac{\vartheta}{1-2p}}.
+$$
+
 Zhang proves it analytically, in an appendix, and we admit it. The margin is thin. At $p = 1/4$ the right side is about $0.3136$ and $I(p)$ about $0.3178$; multiplied by $\sqrt{\pi/2}$, they become $p\,a_{\max}(p) \approx 0.393$ and $\ell_p(0) \approx 0.398$, the narrow gap at $0$ between the red line and the dashed tangent of @fig-maxspread. At $p = 1/2$ both sides equal $\phi(0)$.
+
+```{=html}
+</details>
+```
 
 [Conclusion.]{.runin} Let $c = \sqrt{\pi/2}$. By [-@eq-amax] and Lemma 6, then by the conditioning step and the test [-@eq-tailmean],
 

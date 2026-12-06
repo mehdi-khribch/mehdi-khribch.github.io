@@ -110,3 +110,18 @@ mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: h
 }
 .epigraph .attribution em { font-style: italic; font-variant: normal; letter-spacing: 0.01em; }
 @media (max-width: 700px) { .epigraph { padding: 1.3rem 1.1rem 1.1rem 1.6rem; } .epigraph p { font-size: 1.14rem; } }
+
+/* Unrollable details: the first reading skips them, a second reading opens them. */
+details.unroll {
+  margin: 1.3rem 0 1.6rem; padding: 0 1.2rem 0.1rem; background: #f7f9fb;
+  border-left: 3px solid #9db4c8; border-radius: 0 4px 4px 0;
+}
+details.unroll > summary {
+  cursor: pointer; list-style: none; padding: 0.6rem 0; color: #3f5468;
+  font-variant: small-caps; letter-spacing: 0.05em; font-size: 1.03rem;
+}
+details.unroll > summary::-webkit-details-marker { display: none; }
+details.unroll > summary::before { content: "+"; display: inline-block; width: 1.2em; font-weight: 700; color: #1F6FA2; }
+details.unroll[open] > summary::before { content: "\2212"; }
+details.unroll[open] > summary { border-bottom: 1px solid #dde6ee; margin-bottom: 0.6rem; }
+details.unroll > p:last-child { margin-bottom: 0.7rem; }
