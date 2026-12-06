@@ -462,7 +462,7 @@ $$ {#eq-rademacher}
 
 Thus, up to the factor $\sqrt{\pi/2}$, Gaussian sums dominate Rademacher sums for every convex function of the sum.
 
-Symmetrisation carries this to sums of independent vectors [@ledouxtalagrand1991, Lemma 6.3]: subtract an independent copy, which makes the sum symmetric, and insert random signs. Precisely, let $\|\cdot\|$ be a norm, $\psi$ a convex nondecreasing function from $\mathbb{R}_+$ to $\mathbb{R}$, $X_1, \dots, X_N$ independent, integrable and centred, $X_1', \dots, X_N'$ an independent copy, and $g_1, \dots, g_N$ independent standard Gaussian variables, independent of the $X_i$ and $X_i'$, with $\varepsilon_i = \operatorname{sgn} g_i$. Then
+Symmetrisation extends this to sums of independent vectors [@ledouxtalagrand1991, Lemma 6.3]: subtract an independent copy, which makes the sum symmetric, and insert random signs. Precisely, let $\|\cdot\|$ be a norm, $\psi$ a convex nondecreasing function from $\mathbb{R}_+$ to $\mathbb{R}$, $X_1, \dots, X_N$ independent, integrable and centred, $X_1', \dots, X_N'$ an independent copy, and $g_1, \dots, g_N$ independent standard Gaussian variables, independent of the $X_i$ and $X_i'$, with $\varepsilon_i = \operatorname{sgn} g_i$. Then
 
 $$
 \begin{aligned}
@@ -1680,7 +1680,7 @@ $$
 Y \;=\; \mathbb{E}[X \mid \mathbb{1}_A] \;=\; \begin{cases} a = \mathbb{E}[X \mid A] & \text{on } A, \\ b = \mathbb{E}[X \mid A^{\mathrm{c}}] & \text{on } A^{\mathrm{c}}, \end{cases} \qquad\qquad b \;\le\; t \;<\; a,
 $$
 
-since $X > t$ on $A$ and $X \le t$ off it, two events of positive probability. Conditioning is a martingale coupling: as $a$ and $b$ differ, the variable $Y$ carries the same information as $\mathbb{1}_A$, so
+since $X > t$ on $A$ and $X \le t$ off it, two events of positive probability. Conditioning is a martingale coupling: as $a$ and $b$ differ, the variable $Y$ contains the same information as $\mathbb{1}_A$, so
 
 $$
 \mathbb{E}[X \mid Y] \;=\; Y,

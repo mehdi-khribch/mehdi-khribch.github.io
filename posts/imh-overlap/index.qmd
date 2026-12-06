@@ -199,7 +199,7 @@ q &= \lambda + q_-, & \lambda &:= \min(1,\omega)\, q, & q_- &:= (1-\omega)_+\, q
 \end{aligned}
 $$
 
-so that $\lambda$ has mass $\kappa$, while $q_-$ and $\pi_+$ have mass $d$ and are carried by $\{\omega < 1\}$ and $\{\omega > 1\}$ respectively (@fig-overlap).
+so that $\lambda$ has mass $\kappa$, while $q_-$ and $\pi_+$ have mass $d$ and live on $\{\omega < 1\}$ and $\{\omega > 1\}$ respectively (@fig-overlap).
 
 ![The overlap between the proposal $q$ and the target $\pi$. The common part $\lambda$ (grey) has mass $\kappa$. The parts $q_-$ (blue) and $\pi_+$ (brick) each have mass $d$, the total variation distance; they live on the two sides of $\{\omega = 1\}$.](overlap.png){#fig-overlap fig-align="center" width="75%" fig-alt="Two densities and their common part."}
 
@@ -407,7 +407,7 @@ $$
 \frac{\max(1, \omega)^p}{\kappa} \qquad\text{to}\qquad (\omega - 1)_+\, \omega^{p-1}.
 $$
 
-For PIMH it also isolates the deviation of $\widehat Z_N$ from $1$, which carries the dependence on $N$, whereas
+For PIMH it also isolates the deviation of $\widehat Z_N$ from $1$, which contains the dependence on $N$, whereas
 
 $$
 \bar q\big(\max(1, \widehat Z_N)^p\big)
