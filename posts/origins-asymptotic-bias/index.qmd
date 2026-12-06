@@ -70,7 +70,7 @@ The subtlety is a basic probabilistic one: knowing the distribution of a sequenc
 $$
 \mathbb{E}[X] \;=\; \int_0^\infty (1 - F_X(t))\, dt \;-\; \int_{-\infty}^0 F_X(t)\, dt,
 $$
-if one approximates $F_X$ by $\Phi + r_N$ with $|r_N(t)|$ pointwise small, there is no reason for $\int r_N(t)\, dt$ to be small: the CDF error can be tiny at every fixed $t$ and still carry non-negligible mass in the tails.
+if one approximates $F_X$ by $\Phi + r_N$ with $|r_N(t)|$ pointwise small, there is no reason for $\int r_N(t)\, dt$ to be small: the CDF error can be tiny at every fixed $t$ and still add up to a non-negligible amount in the tails.
 
 [*A simple counterexample.*]{style="color: #1a5276;"} For $N\geq 1$, let $Z \sim \mathcal{N}(0,1)$, and let $V_N$ be independent of $Z$ with
 $$
