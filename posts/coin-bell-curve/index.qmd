@@ -385,10 +385,10 @@ $$
 X \;\le_{\mathrm{cx}}\; Y \qquad\Longrightarrow\qquad AX \;\le_{\mathrm{cx}}\; AY,
 $$
 
-and under sums: if $X_1, \dots, X_n$ are independent, $Y_1, \dots, Y_n$ are independent, and $X_i \le_{\mathrm{cx}} Y_i$ for every $i$, then
+and under sums with arbitrary coefficients: if $X_1, \dots, X_n$ are independent, $Y_1, \dots, Y_n$ are independent, and $X_i \le_{\mathrm{cx}} Y_i$ for every $i$, then for all matrices $A_1, \dots, A_n$ of compatible sizes, in particular for all real numbers $a_1, \dots, a_n$,
 
 $$
-(X_1, \dots, X_n) \;\le_{\mathrm{cx}}\; (Y_1, \dots, Y_n), \qquad\qquad X_1 + \dots + X_n \;\le_{\mathrm{cx}}\; Y_1 + \dots + Y_n.
+(X_1, \dots, X_n) \;\le_{\mathrm{cx}}\; (Y_1, \dots, Y_n), \qquad\qquad A_1 X_1 + \dots + A_n X_n \;\le_{\mathrm{cx}}\; A_1 Y_1 + \dots + A_n Y_n.
 $$
 
 Conditioning reduces spread: for an integrable $Y$ and sub-σ-algebras $\mathcal{G} \subset \mathcal{H}$,
@@ -415,7 +415,7 @@ $$
 \mathbb{E}\big[Y_i' \mid X_1', \dots, X_n'\big] \;=\; \mathbb{E}\big[Y_i' \mid X_i'\big] \;=\; X_i'.
 $$
 
-This says that the stacked vectors $(X_1', \dots, X_n')$ and $(Y_1', \dots, Y_n')$ form a martingale coupling, so they are ordered by Theorem 1. The sum is the image of the stacked vector under a matrix, and multiplication gives the second order.
+This says that the stacked vectors $(X_1', \dots, X_n')$ and $(Y_1', \dots, Y_n')$ form a martingale coupling, so they are ordered by Theorem 1. The combination $A_1 X_1 + \dots + A_n X_n$ is the image of the stacked vector under the matrix with blocks $A_1, \dots, A_n$, and multiplication gives the second order; real coefficients are the case $A_i = a_i I$.
 
 [Conditioning.]{.runin} Here $\mathbb{E}[Y \mid \mathcal{G}]$ is the conditional expectation of $Y$ given the information in $\mathcal{G}$. If $f$ is convex, Jensen's inequality for conditional expectations, $f(\mathbb{E}[Y \mid \mathcal{G}]) \le \mathbb{E}[f(Y) \mid \mathcal{G}]$, becomes on taking expectations
 
