@@ -630,7 +630,19 @@ $$
 x \;\longmapsto\; \psi\big(\|x\|\big).
 $$
 
-[(b) Triangle inequality.]{.runin} With $U$ and $U'$ the norms of the signed sums of the $X_i$ and of the $X_i'$, two variables with the same law, monotonicity and convexity of $\psi$ give
+[(b) Triangle inequality.]{.runin} Write $U$ and $U'$ for the norms of the signed sums of the $X_i$ and of the $X_i'$:
+
+$$
+U \;=\; \Big\|\sum_{i=1}^{N} \varepsilon_i X_i\Big\|, \qquad U' \;=\; \Big\|\sum_{i=1}^{N} \varepsilon_i X_i'\Big\|, \qquad U' \;\overset{\mathrm{d}}{=}\; U,
+$$
+
+the last relation because $(X_i')$ is a copy of $(X_i)$, independent of the signs. The triangle inequality gives
+
+$$
+\Big\|\sum_{i=1}^{N} \varepsilon_i (X_i - X_i')\Big\| \;\le\; U + U'.
+$$
+
+Since $\psi$ is nondecreasing and convex, and $U + U' = (2U + 2U')/2$ with $U \overset{\mathrm{d}}{=} U'$,
 
 $$
 \mathbb{E}\, \psi\Big(\Big\|\sum_{i=1}^{N} \varepsilon_i (X_i - X_i')\Big\|\Big) \;\le\; \mathbb{E}\,\psi(U + U') \;\le\; \frac{1}{2}\,\mathbb{E}\,\psi(2U) + \frac{1}{2}\,\mathbb{E}\,\psi(2U') \;=\; \mathbb{E}\,\psi(2U).
