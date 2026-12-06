@@ -13,8 +13,9 @@ import re
 import sys
 
 root = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "docs")
-polyfill = re.compile(r'[ \t]*<script src="https://cdnjs\.cloudflare\.com/polyfill/[^"]*"></script>\n?')
-mathjax = re.compile(r'<script src="(https://cdn\.jsdelivr\.net/npm/mathjax@[^"]+\.js)" type="text/javascript"></script>')
+# Quarto versions differ in the attributes they write (for instance defer=""), so match any script tag by its source.
+polyfill = re.compile(r'[ \t]*<script\b[^>]*\bsrc="https://[^"]*polyfill[^"]*"[^>]*></script>\n?')
+mathjax = re.compile(r'<script\b[^>]*\bsrc="(https://cdn\.jsdelivr\.net/npm/mathjax@[^"]+\.js)"[^>]*></script>')
 marker = "MathJax.startup.defaultReady"
 
 changed = skipped = 0
