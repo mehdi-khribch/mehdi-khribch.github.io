@@ -665,7 +665,7 @@ $$
 \mathbb{E}\,\Big\|\sum_{i=1}^{N} X_i\Big\|^p \;\le\; (2\pi)^{p/2}\, \mathbb{E}\,\Big\|\sum_{i=1}^{N} g_i X_i\Big\|^p, \qquad \sum_{i=1}^{N} g_i X_i \;\Big|\; X_1, \dots, X_N \;\sim\; \mathcal{N}\Big(0, \sum_{i=1}^{N} X_i X_i^{\top}\Big).
 $$
 
-Independence was used at every step: couplings built coordinate by coordinate combine into one coupling of the whole vector. A sub-Gaussian vector [-@eq-subg] has no such structure, since its coordinates may depend on each other in any way. Yet the comparison with a Gaussian vector remains true for it: this is van Handel's theorem (Theorem 3). By Strassen's theorem, it says that a coupling with a stretched Gaussian vector exists, but no coordinatewise construction produces it. Proving it takes us to suprema, the territory of Talagrand's work on Gaussian processes.
+Independence was used at every step: couplings built coordinate by coordinate combine into one coupling of the whole vector. A sub-Gaussian vector [-@eq-subg] has no such structure, since its coordinates may depend on each other in any way. Yet it still compares with a Gaussian vector: this is van Handel's theorem (Theorem 3). By Strassen's theorem, it means that a coupling with a stretched Gaussian vector exists, although we cannot build it coordinate by coordinate. The proof goes through suprema, where Talagrand's work on Gaussian processes provides the tool.
 
 ## Suprema of sub-Gaussian vectors
 
@@ -761,13 +761,83 @@ $$
 
 Its expectation, the *Rademacher complexity* of $A$, is large when $A$ is rich enough to follow random noise. In statistical learning, $A$ is the set of values $(f(Z_1), \dots, f(Z_N))$ taken on a sample by the functions $f$ of a class, and symmetrisation shows that the deviations between empirical averages and expectations, uniformly over the class, are controlled by this complexity [@wainwright2019, Chapter 4]: a class that cannot follow noise generalises.
 
-Replacing the signs by independent standard Gaussian variables $g = (g_1, \dots, g_N)$ gives the *Gaussian complexity* of $A$, and the coin comparison orders the two. A supremum of linear functions is a convex function of the vector, so [-@eq-coinvec] gives
+Replacing the signs by independent standard Gaussian variables $g = (g_1, \dots, g_N)$ gives the *Gaussian complexity* of $A$. Writing $R(A)$ and $G(A)$ for the two complexities,
 
 $$
-\mathbb{E}\sup_{a \in A}\langle a, \varepsilon\rangle \;\le\; \sqrt{\frac{\pi}{2}}\;\mathbb{E}\sup_{a \in A}\langle a, g\rangle.
+R(A) \;=\; \mathbb{E}\sup_{a \in A}\langle a, \varepsilon\rangle, \qquad\qquad G(A) \;=\; \mathbb{E}\sup_{a \in A}\langle a, g\rangle,
 $$
 
-The converse holds only up to a factor of order $\sqrt{\log N}$, which the $N$ unit vectors of $\mathbb{R}^N$ attain: their Rademacher complexity is at most $1$ and their Gaussian complexity is of order $\sqrt{\log N}$ [@wainwright2019, Chapter 5]. Up to a constant, the Gaussian complexity is thus the larger of the two, and it is the one that can be computed: Talagrand's majorizing measure theorem (Theorem 2) bounds it above and below, up to universal constants, by a functional $\gamma_2(A)$ of the geometry of $A$ alone.
+the coin comparison orders them. A supremum of linear functions is a convex function of the vector, so [-@eq-coinvec] gives
+
+$$
+R(A) \;\le\; \sqrt{\frac{\pi}{2}}\;G(A).
+$$
+
+The converse costs a factor of order $\sqrt{\log N}$, and no less:
+
+$$
+G(A) \;\le\; \sqrt{2\log(2N)}\;R(A),
+$$
+
+and the $N$ unit vectors of $\mathbb{R}^N$ show that this order cannot be improved [@wainwright2019, Chapter 5].
+
+```{=html}
+<details class="unroll"><summary data-kind="Proof"><span class="t">The converse, and why the logarithmic factor cannot be improved</span><span class="credit">contraction principle, after Ledoux and Talagrand (1991), Theorem 4.4</span></summary>
+```
+
+[Signs and sizes.]{.runin} Each $g_i$ is a sign times a size, $g_i = \varepsilon_i|g_i|$, with the signs independent of the sizes, as shown earlier for one Gaussian variable. Given the sizes, the supremum is a supremum of Rademacher sums with the weights $|g_i|$:
+
+$$
+G(A) \;=\; \mathbb{E}\,\Big[\,\mathbb{E}_\varepsilon \sup_{a \in A}\sum_{i=1}^{N}\varepsilon_i\,|g_i|\,a_i\Big].
+$$
+
+[Weights in the unit cube.]{.runin} For weights $\lambda \in [0, 1]^N$, put
+
+$$
+\phi(\lambda) \;=\; \mathbb{E}\sup_{a \in A}\sum_{i=1}^{N}\lambda_i\,\varepsilon_i\,a_i .
+$$
+
+It is convex in $\lambda$, as the expectation of a supremum of linear functions, so on the cube its maximum is attained at a vertex $\lambda = \mathbb{1}_S$, with $S$ a subset of $\{1, \dots, N\}$. At a vertex, the signs outside $S$ are averaged out inside the supremum, and a supremum of an average is at most the average of the supremum:
+
+$$
+\phi(\mathbb{1}_S) \;=\; \mathbb{E}\sup_{a \in A}\ \mathbb{E}\Big[\sum_{i=1}^{N}\varepsilon_i a_i \,\Big|\, (\varepsilon_i)_{i \in S}\Big] \;\le\; \mathbb{E}\sup_{a \in A}\sum_{i=1}^{N}\varepsilon_i a_i \;=\; R(A).
+$$
+
+Hence $\phi(\lambda) \le R(A)$ for every $\lambda \in [0, 1]^N$.
+
+[The converse.]{.runin} With $M = \max_i |g_i|$, the weights $\lambda_i = |g_i|/M$ lie in $[0, 1]$, and the previous display gives
+
+$$
+\mathbb{E}_\varepsilon \sup_{a \in A}\sum_{i=1}^{N}\varepsilon_i\,|g_i|\,a_i \;=\; M\,\phi(\lambda) \;\le\; M\,R(A).
+$$
+
+Taking the expectation over the sizes, $G(A) \le \mathbb{E}\,M\; R(A)$. The $2N$ variables $\pm g_i$ satisfy $\mathbb{E}\,e^{\lambda Z} = e^{\lambda^2/2}$, so for $\lambda > 0$
+
+$$
+e^{\lambda\,\mathbb{E} M} \;\le\; \mathbb{E}\,e^{\lambda M} \;\le\; \sum_{i=1}^{N}\Big(\mathbb{E}\,e^{\lambda g_i} + \mathbb{E}\,e^{-\lambda g_i}\Big) \;=\; 2N\,e^{\lambda^2/2},
+$$
+
+and $\lambda = \sqrt{2\log(2N)}$ gives $\mathbb{E} M \le \sqrt{2\log(2N)}$, which proves the converse.
+
+[The unit vectors.]{.runin} Take $A = \{e_1, \dots, e_N\}$. Then $\sup_{a \in A}\langle a, \varepsilon\rangle = \max_i \varepsilon_i$, which is at most $1$, so $R(A) \le 1$, while $G(A) = \mathbb{E}\max_i g_i$. For $x \ge 1$ the Gaussian tail satisfies $\bar\Phi(x) \ge \phi(x)/(2x)$, so for $x = \sqrt{\log N}$
+
+$$
+\mathbb{P}\Big(\max_i g_i < x\Big) \;=\; \big(1 - \bar\Phi(x)\big)^N \;\le\; e^{-N\bar\Phi(x)} \;\le\; \exp\Big(-\frac{\sqrt{N}}{2\sqrt{2\pi\log N}}\Big) \;\le\; \frac{1}{2} \qquad (N \ge 64).
+$$
+
+Since $\max_i g_i \ge g_1 \ge -|g_1|$ and $\mathbb{E}|g_1| = \sqrt{2/\pi}$,
+
+$$
+G(A) \;\ge\; x\,\mathbb{P}\Big(\max_i g_i \ge x\Big) - \mathbb{E}|g_1| \;\ge\; \frac{\sqrt{\log N}}{2} - 1 .
+$$
+
+So $G(A)$ is of order $\sqrt{\log N}$ while $R(A) \le 1$, and no factor smaller than a constant times $\sqrt{\log N}$ can replace $\sqrt{2\log(2N)}$.
+
+```{=html}
+</details>
+```
+
+Up to a constant, the Gaussian complexity is thus the larger of the two, and it is the one that can be computed: Talagrand's majorizing measure theorem (Theorem 2) bounds it above and below, up to universal constants, by a functional $\gamma_2(A)$ of the geometry of $A$ alone.
 
 A vector of independent signs is the simplest sub-Gaussian vector, and the coin comparison puts its complexity below the Gaussian one, up to a constant. For a general sub-Gaussian vector $X$, Song and Talagrand's short proof of van Handel's theorem rests on one deep input, the same comparison of suprema: there is a universal constant $L_0$ such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$,
 
@@ -905,7 +975,7 @@ $$
 It is finite, *positively homogeneous* and subadditive, hence convex, and when $T = -T$ it is a *seminorm*, a norm allowed to vanish at nonzero points.
 
 ```{=html}
-<details class="unroll"><summary data-kind="Proof"><span class="t">Why $\|\cdot\|_T$ is convex, and a seminorm when $T$ is symmetric</span></summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">Why this supremum is convex, and a seminorm when the set of directions is symmetric</span></summary>
 ```
 
 [Finite.]{.runin} Let $R$ be the supremum of $|t|$ over $T$, finite because $T$ is bounded. By the Cauchy--Schwarz inequality $|\langle t, x\rangle| \le R\,|x|$ for every $t \in T$, so $\|x\|_T$ is a real number, at most $R\,|x|$ in absolute value, and $\|0\|_T = 0$.
