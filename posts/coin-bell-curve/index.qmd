@@ -2008,12 +2008,12 @@ $$
 
 ![Stop-loss curves of the coin, of $g$ (dashed) and of $\sqrt{\pi/2}\,g$. The coin's curve touches the last at $t = 0$.](images/fig2_stoploss.png){#fig-stoploss width="62%" fig-align="center" fig-alt="Three decreasing stop-loss curves meeting at t equal to zero."}
 
-By ([-@eq-finmax]), finite maxima of tangents decide convex order, and such a maximum is an affine function plus a nonnegative combination of hinges (@fig-hinges). This is why the hinges suffice.
+By ([-@eq-finmax]), maxima of finitely many tangents decide convex order, and such a maximum is an affine function plus a nonnegative combination of hinges (@fig-hinges). This is why the hinges suffice.
 
 ![A convex $f$ (black) and the maximum of four of its tangents (blue), an affine function plus a hinge at each corner. The red chords over $t_0, \dots, t_4$ form a polygon above $f$, again an affine function plus hinges, but useful only between $t_0$ and $t_4$.](images/fig8_hinges.png){#fig-hinges width="62%" fig-align="center" fig-alt="A convex curve between chords above and tangents below."}
 
 ```{=html}
-<details class="unroll"><summary data-kind="Proof"><span class="t">A formal proof of the stop-loss criterion</span><span class="credit">criterion: Shaked and Shanthikumar (2007), Section 3.A.1</span></summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">A formal proof of the stop-loss criterion</span><span class="credit">after Shaked and Shanthikumar (2007), Theorem 3.A.1</span></summary>
 ```
 
 Throughout, $X$ and $Y$ are integrable real variables and $f$ ranges over the convex functions from $\mathbb{R}$ to $\mathbb{R}$. A convex function lies above an affine one, so $\mathbb{E}f(X)$ and $\mathbb{E}f(Y)$ are well defined, possibly infinite. The criterion is the equivalence
@@ -2048,65 +2048,19 @@ $$
 
 The first two inequalities say that the means agree.
 
-[Finite maxima.]{.runin} For sufficiency, assume that the means agree and that $S_X$ lies below $S_Y$. Convex order is decided by finite maxima of affine functions: by ([-@eq-finmax]), which rests on monotone convergence for the nondecreasing maxima of tangents, it is enough to prove
+[Piecewise linear functions.]{.runin} For sufficiency, assume that the means agree and that $S_X$ lies below $S_Y$. We start with a convex function $g$ that is piecewise linear, with kinks $t_1 < \dots < t_k$. Its slope is some number $b$ to the left of $t_1$, of any sign, and at each kink $t_j$ the slope increases by a positive jump $w_j$. Hence
 
 $$
-\mathbb{E}g(X) \;\le\; \mathbb{E}g(Y) \qquad\text{for every}\qquad g(x) \;=\; \max_{1 \le j \le n}\big(\alpha_j + \beta_j x\big),
+g(x) \;=\; a + b\,x + \sum_{j=1}^{k} w_j\,(x - t_j)_+ ,
 $$
 
-where the intercepts $\alpha_j$ and the slopes $\beta_j$ are real numbers of any sign. Lines that attain the maximum on no interval of positive length can be dropped, and among lines of equal slope only the highest matters, so we may assume that the slopes increase, whatever their signs, and that every line is used on an interval of positive length:
+where $a + b\,x$ is the leftmost line. Indeed, both sides are continuous, they coincide to the left of $t_1$, and after the $j$-th kink both have the slope $b + w_1 + \dots + w_j$. Taking expectations, the means agree, the weights $w_j$ are positive and $S_X$ lies below $S_Y$, so
 
 $$
-\beta_1 \;<\; \beta_2 \;<\; \dots \;<\; \beta_m, \qquad\qquad m \;\le\; n.
+\mathbb{E}g(X) \;=\; a + b\,\mathbb{E}X + \sum_{j=1}^{k} w_j\,S_X(t_j) \;\le\; a + b\,\mathbb{E}Y + \sum_{j=1}^{k} w_j\,S_Y(t_j) \;=\; \mathbb{E}g(Y).
 $$
 
-[Corners and slopes.]{.runin} Consecutive lines meet at the corners
-
-$$
-t_j \;=\; \frac{\alpha_j - \alpha_{j+1}}{\beta_{j+1} - \beta_j}, \qquad\qquad t_1 \;<\; t_2 \;<\; \dots \;<\; t_{m-1},
-$$
-
-and $g$ follows the line $j$ between two consecutive corners,
-
-$$
-\begin{aligned}
-g(x) \;&=\; \alpha_j + \beta_j x, \qquad\qquad t_{j-1} \;\le\; x \;\le\; t_j, \\
-t_0 \;&=\; -\infty, \qquad t_m \;=\; +\infty.
-\end{aligned}
-$$
-
-At the corner $t_j$ the slope jumps by
-
-$$
-w_j \;=\; \beta_{j+1} - \beta_j \;>\; 0,
-$$
-
-positive whatever the signs of the $\beta_j$, since only their differences enter.
-
-[The hinge decomposition.]{.runin} We claim that, for every real $x$,
-
-$$
-g(x) \;=\; \alpha_1 + \beta_1 x + \sum_{k=1}^{m-1} w_k\,(x - t_k)_+.
-$$
-
-Up to $t_1$ every hinge vanishes, and both sides equal $\alpha_1 + \beta_1 x$. Suppose the two sides agree up to $t_j$. Between $t_j$ and $t_{j+1}$ both are affine, the left side with slope $\beta_{j+1}$ and the right side with slope
-
-$$
-\beta_1 + \sum_{k=1}^{j} w_k \;=\; \beta_1 + \sum_{k=1}^{j}\big(\beta_{k+1} - \beta_k\big) \;=\; \beta_{j+1},
-$$
-
-and they agree at $t_j$, so they agree up to $t_{j+1}$. The claim follows by induction on $j$. With a single line, $g$ is affine and the sum is empty.
-
-[The comparison.]{.runin} Every term of the decomposition is integrable. Taking expectations, and using that the weights $w_k$ are positive, that the affine part $\alpha_1 + \beta_1 x$ has the same expectation under $X$ and $Y$ whatever the signs of $\alpha_1$ and $\beta_1$, because the means agree, and that $S_X$ lies below $S_Y$,
-
-$$
-\begin{aligned}
-\mathbb{E}g(X) &= \alpha_1 + \beta_1\,\mathbb{E}X + \sum_{k=1}^{m-1} w_k\,S_X(t_k) \\
-&\le \alpha_1 + \beta_1\,\mathbb{E}Y + \sum_{k=1}^{m-1} w_k\,S_Y(t_k) \;=\; \mathbb{E}g(Y).
-\end{aligned}
-$$
-
-Since $g$ was an arbitrary finite maximum of affine functions, ([-@eq-finmax]) gives
+[Every convex function.]{.runin} By ([-@eq-finmax]), which rests on monotone convergence for the nondecreasing maxima of finitely many tangents, convex order is decided by piecewise linear convex functions, and the display above is the inequality for each of them. So
 
 $$
 \mathbb{E}f(X) \;\le\; \mathbb{E}f(Y) \qquad\text{for every convex } f. \qquad\square
