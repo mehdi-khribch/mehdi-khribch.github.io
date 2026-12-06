@@ -598,7 +598,9 @@ $$ {#eq-rademacher}
 
 Thus, up to the factor $\sqrt{\pi/2}$, Gaussian sums dominate *Rademacher sums*, the sums of independent coins with vector coefficients, for every convex function of the sum.
 
-Symmetrisation extends this to sums of independent vectors [@ledouxtalagrand1991, Lemma 6.3]: subtract an independent copy, which makes the sum symmetric, and insert random signs. Precisely, let $\|\cdot\|$ be a norm, $\psi$ a convex nondecreasing function from $\mathbb{R}_+$ to $\mathbb{R}$, $X_1, \dots, X_N$ independent, integrable and centred random vectors in $\mathbb{R}^d$, $X_1', \dots, X_N'$ an independent copy, and $g_1, \dots, g_N$ independent standard Gaussian variables, independent of the $X_i$ and $X_i'$, with $\varepsilon_i = \operatorname{sgn} g_i$. Then
+Symmetrisation extends this to sums of independent vectors [@ledouxtalagrand1991, Lemma 6.3]: subtract an independent copy, which makes the sum symmetric, and insert random signs. The coin comparison then replaces the signs by Gaussian variables, so that a sum of independent vectors, whatever their laws, is dominated by a linear combination of Gaussian variables with those vectors as coefficients. This helps because, given the vectors, such a combination is a Gaussian vector, with a law fixed by a single covariance matrix, and its norm is a supremum of Gaussian variables. Gaussian suprema are understood up to universal constants: Talagrand's majorizing measure theorem reads their size from the geometry of the vectors alone. A question about arbitrary independent sums becomes a question about a Gaussian process.
+
+Precisely, let $\|\cdot\|$ be a norm, $\psi$ a convex nondecreasing function from $\mathbb{R}_+$ to $\mathbb{R}$, $X_1, \dots, X_N$ independent, integrable and centred random vectors in $\mathbb{R}^d$, $X_1', \dots, X_N'$ an independent copy, and $g_1, \dots, g_N$ independent standard Gaussian variables, independent of the $X_i$ and $X_i'$, with $\varepsilon_i = \operatorname{sgn} g_i$. Then
 
 $$
 \begin{aligned}
@@ -619,10 +621,10 @@ The three inequalities are conditional Jensen after symmetrisation, the triangle
 [(a) Coupling and symmetry.]{.runin} The copies are centred and independent of the $X_i$, and the differences are symmetric and independent of the signs:
 
 $$
-\mathbb{E}\Big[\sum_{i=1}^{N} (X_i - X_i') \,\Big|\, X_1, \dots, X_N\Big] \;=\; \sum_{i=1}^{N} X_i, \qquad \sum_{i=1}^{N} (X_i - X_i') \;\overset{\mathrm{d}}{=}\; \sum_{i=1}^{N} \varepsilon_i (X_i - X_i'),
+\mathbb{E}\Big[\sum_{i=1}^{N} (X_i - X_i') \,\Big|\, X_1, \dots, X_N\Big] \;=\; \sum_{i=1}^{N} X_i, \qquad \sum_{i=1}^{N} (X_i - X_i') \;\overset{\mathrm{d}}{=}\; \sum_{i=1}^{N} \varepsilon_i (X_i - X_i').
 $$
 
-where the letter d over an equality sign stands for equality in law. Apply [-@eq-jensen] to the convex function
+Apply [-@eq-jensen] to the convex function
 
 $$
 x \;\longmapsto\; \psi\big(\|x\|\big).
