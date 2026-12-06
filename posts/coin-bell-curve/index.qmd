@@ -503,7 +503,7 @@ $$
 
 ## The coin inside the Gaussian
 
-The fair coin $\varepsilon = \pm 1$, called a *Rademacher variable*, and $g$ are both centred with variance one, and two convex tests point in opposite directions:
+The fair coin $\varepsilon = \pm 1$, called a *Rademacher variable*, and $g$ are both centred with variance one. Yet two convex tests rank them in opposite ways:
 
 $$
 \begin{aligned}
@@ -512,17 +512,65 @@ $$
 \end{aligned}
 $$
 
-The first test rules out $g \le_{\mathrm{cx}} \varepsilon$, the second $\varepsilon \le_{\mathrm{cx}} g$. A multiple of $g$ does dominate the coin, because a Gaussian is a coin times an independent size. Since $g$ and $-g$ have the same law, $\varepsilon = \operatorname{sgn} g$ is a fair coin independent of the size $|g|$, and $g = \varepsilon|g|$. Averaging over the size leaves the sign:
+The first test rules out $g \le_{\mathrm{cx}} \varepsilon$, the second $\varepsilon \le_{\mathrm{cx}} g$. A multiple of $g$ does dominate the coin. A Gaussian point is a sign and a distance from the origin, drawn independently: since $g$ and $-g$ have the same law, $\varepsilon = \operatorname{sgn} g$ is a fair coin independent of the size $|g|$, and
 
 $$
-\mathbb{E}\Big[\sqrt{\frac{\pi}{2}}\,g \,\Big|\, \varepsilon\Big] \;=\; \sqrt{\frac{\pi}{2}}\;\varepsilon\;\mathbb{E}|g| \;=\; \varepsilon,
+g \;=\; \varepsilon\,|g|.
+$$
+
+Fix the sign and average over the distance. The average distance is
+
+$$
+\mathbb{E}|g| \;=\; 2\,\phi(0) \;=\; \sqrt{\frac{2}{\pi}},
+$$
+
+so stretching $g$ by the inverse of this number puts the centre of mass of the stretched Gaussian exactly at the sign:
+
+$$
+\mathbb{E}\Big[\sqrt{\frac{\pi}{2}}\,g \,\Big|\, \varepsilon\Big] \;=\; \sqrt{\frac{\pi}{2}}\;\varepsilon\;\mathbb{E}|g| \;=\; \varepsilon.
 $$ {#eq-coin}
 
-and [-@eq-jensen] gives
+This is the coupling of Theorem 1, with $X' = \varepsilon$ and $Y' = \sqrt{\pi/2}\,g$, and Jensen's inequality [-@eq-jensen] turns it into the order
 
 $$
 \varepsilon \;\le_{\mathrm{cx}}\; \sqrt{\frac{\pi}{2}}\; g, \qquad\qquad \sqrt{\frac{\pi}{2}} \approx 1.2533.
 $$ {#eq-coinorder}
+
+```{=html}
+<details class="unroll"><summary data-kind="Proof"><span class="t">The sign and the size of a Gaussian, and the coupling</span><span class="credit">symmetry of the Gaussian law, Jensen's inequality</span></summary>
+```
+
+[Independence.]{.runin} Let $B$ be a Borel subset of $(0, \infty)$. The events $\{\varepsilon = 1, |g| \in B\}$ and $\{\varepsilon = -1, |g| \in B\}$ are $\{g \in B\}$ and $\{-g \in B\}$, which have the same probability because $g$ and $-g$ have the same law. They are disjoint with union $\{|g| \in B\}$, so
+
+$$
+\mathbb{P}\big(\varepsilon = 1,\ |g| \in B\big) \;=\; \mathbb{P}\big(\varepsilon = -1,\ |g| \in B\big) \;=\; \frac{1}{2}\,\mathbb{P}\big(|g| \in B\big).
+$$
+
+Taking $B = (0, \infty)$ shows that $\varepsilon$ is a fair coin, since $\mathbb{P}(g = 0) = 0$, and the display says that the joint law of $(\varepsilon, |g|)$ is the product of the two laws.
+
+[The mean size.]{.runin} With $\phi(x) = e^{-x^2/2}/\sqrt{2\pi}$ and $\phi'(x) = -x\,\phi(x)$,
+
+$$
+\mathbb{E}|g| \;=\; 2\int_0^\infty x\,\phi(x)\,dx \;=\; 2\,\Big[-\phi(x)\Big]_0^\infty \;=\; 2\,\phi(0) \;=\; \sqrt{\frac{2}{\pi}}.
+$$
+
+[The conditional mean.]{.runin} The factor $\varepsilon$ is known once $\varepsilon$ is given, and $|g|$ is independent of $\varepsilon$, so
+
+$$
+\mathbb{E}\Big[\sqrt{\frac{\pi}{2}}\,g \,\Big|\, \varepsilon\Big] \;=\; \sqrt{\frac{\pi}{2}}\;\varepsilon\;\mathbb{E}\big[\,|g| \,\big|\, \varepsilon\big] \;=\; \sqrt{\frac{\pi}{2}}\;\varepsilon\;\mathbb{E}|g| \;=\; \varepsilon.
+$$
+
+[The order.]{.runin} For a convex function $f$, Jensen's inequality for conditional expectations gives
+
+$$
+f(\varepsilon) \;=\; f\Big(\mathbb{E}\Big[\sqrt{\frac{\pi}{2}}\,g \,\Big|\, \varepsilon\Big]\Big) \;\le\; \mathbb{E}\Big[f\Big(\sqrt{\frac{\pi}{2}}\,g\Big) \,\Big|\, \varepsilon\Big],
+$$
+
+and taking expectations gives $\mathbb{E} f(\varepsilon) \le \mathbb{E} f(\sqrt{\pi/2}\,g)$.
+
+```{=html}
+</details>
+```
 
 Cut the law of the stretched Gaussian at $0$ (@fig-coupling): each half has mass one half and mean equal to its sign, and replacing each half by its mean gives the coin. @fig-anim shows the points moving.
 
