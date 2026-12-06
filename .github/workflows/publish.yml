@@ -27,6 +27,9 @@ jobs:
       - name: Render
         uses: quarto-dev/quarto-actions/render@v2
 
+      - name: Load MathJax asynchronously
+        run: python3 scripts/optimize-html.py docs
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

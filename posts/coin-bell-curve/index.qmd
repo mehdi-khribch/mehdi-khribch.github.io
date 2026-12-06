@@ -360,15 +360,15 @@ Strassen proved the converse [@strassen1965; @shakedshanthikumar2007].
 
 ::: {.callout-note appearance="simple" icon=false}
 ## Theorem 1 (Strassen, 1965)
-Let $X$ and $Y$ be integrable random vectors in $\mathbb{R}^d$. Then $X \le_{\mathrm{cx}} Y$ if and only if there exist a probability space and random vectors $X'$ and $Y'$ on it, with $X'$ distributed as $X$ and $Y'$ distributed as $Y$, such that
+Let $X$ and $Y$ be integrable random vectors in $\mathbb{R}^d$. Then $X \le_{\mathrm{cx}} Y$ if and only if there exist a probability space and random vectors $X'$ and $Y'$ on it such that, writing $\overset{\mathrm{d}}{=}$ for equality in law,
 $$
-\mathbb{E}[Y' \mid X'] = X' \quad\text{almost surely.}
+X' \overset{\mathrm{d}}{=} X, \qquad Y' \overset{\mathrm{d}}{=} Y, \qquad \mathbb{E}[Y' \mid X'] = X' \quad\text{almost surely.}
 $$
 For measures on a compact convex metrisable set the theorem is due to Cartier, Fell and Meyer [@cartierfellmeyer1964].
 :::
 :::
 
-Convex order depends on the laws alone, so the coupling joins copies of $X$ and $Y$, which need not live on the same space. To see the theorem at work, read it as a recipe for building $Y$ from $X$: replace each value $x$ of $X$ by a cloud of points with centre of mass $x$, drawn from the conditional law of $Y'$ given $X' = x$. In @fig-convex, where $X = \pm 1$ and $Y = \pm 2$, the atom $1$ is sent to $2$ with probability $3/4$ and to $-2$ with probability $1/4$, and the atom $-1$ the other way round:
+Only the laws matter for convex order, so the coupling lives between copies of $X$ and $Y$. Think of it as a recipe for building $Y$ from $X$: each value $x$ of $X$ is smeared into a small cloud of points with centre of mass $x$. In @fig-convex, with $X = \pm 1$ and $Y = \pm 2$, the atom $1$ goes to $2$ with probability $3/4$ and to $-2$ with probability $1/4$, and the atom $-1$ does the opposite:
 
 $$
 \mathbb{E}[Y' \mid X' = 1] = \frac{3}{4}\cdot 2 + \frac{1}{4}\cdot(-2) = 1, \qquad \mathbb{E}[Y' \mid X' = -1] = \frac{1}{4}\cdot 2 + \frac{3}{4}\cdot(-2) = -1.
@@ -376,21 +376,157 @@ $$
 
 Averaging over the two atoms of $X$ returns the fair choice between $2$ and $-2$, the law of $Y$. Spreading each point around its centre of mass cannot lower the expectation of a convex function, by Jensen's inequality [-@eq-jensen]. Strassen's theorem is the converse: when every convex function ranks $X$ below $Y$, a spreading of this kind produces $Y$ from $X$.
 
-By Strassen's theorem, $X \le_{\mathrm{cx}} Y$ means that $X$ and $Y$ admit a martingale coupling, and one coupling serves every convex statistic. Convex order is also stable under the operations we need: a linear map $A$ preserves it,
+By Strassen's theorem, $X \le_{\mathrm{cx}} Y$ means that $X$ and $Y$ admit a martingale coupling, and one coupling serves every convex statistic. This makes the order easy to calculate with. It is stable under multiplication: for every matrix $A$, in particular for every real number,
 
 $$
-\mathbb{E}[AY \mid AX] \;=\; \mathbb{E}\big[\,\mathbb{E}[AY \mid X] \,\big|\, AX\big] \;=\; AX,
+X \;\le_{\mathrm{cx}}\; Y \qquad\Longrightarrow\qquad AX \;\le_{\mathrm{cx}}\; AY,
 $$
 
-independent couplings combine into one coupling of the whole vector, and extra information does no harm: if
+and under sums: if $X_1, \dots, X_n$ are independent, $Y_1, \dots, Y_n$ are independent, and $X_i \le_{\mathrm{cx}} Y_i$ for every $i$, then
+
+$$
+(X_1, \dots, X_n) \;\le_{\mathrm{cx}}\; (Y_1, \dots, Y_n), \qquad\qquad X_1 + \dots + X_n \;\le_{\mathrm{cx}}\; Y_1 + \dots + Y_n.
+$$
+
+Both follow by composing couplings, with a matrix in the first case and coordinate by coordinate in the second. Extra information does no harm either: if
 
 $$
 \mathbb{E}[Y \mid X, Z] \;=\; X, \qquad\text{then}\qquad \mathbb{E}[Y \mid X] \;=\; X
 $$
 
-by the tower property. The proofs use only the easy half [-@eq-jensen]; the converse lets us read each result as a coupling.
+by the tower property. Conditioning reduces spread: for an integrable $Y$ and sub-σ-algebras $\mathcal{G} \subset \mathcal{H}$,
 
-The first example is Hoeffding's lemma, where the coupling can be written down. Let $X$ take values in $[-1, 1]$ with mean zero, and given $X$ draw a sign $\varepsilon$ with
+$$
+\mathbb{E}[Y \mid \mathcal{G}] \;\le_{\mathrm{cx}}\; \mathbb{E}[Y \mid \mathcal{H}] \;\le_{\mathrm{cx}}\; Y,
+$$
+
+so that, by Strassen's theorem, $X \le_{\mathrm{cx}} Y$ exactly when $X$ has the law of a conditional average $\mathbb{E}[Y' \mid \mathcal{G}]$ of some copy $Y'$ of $Y$. Each statement can be checked on the convex tests, and Strassen's theorem reads it as a coupling.
+
+```{=html}
+<details class="unroll"><summary data-kind="Proof"><span class="t">Stability under multiplication and sums, conditioning, and the σ-algebras</span><span class="credit">standard properties of conditional expectation, Williams (1991), Chapter 9</span></summary>
+```
+
+[Conditional expectation.]{.runin} Let $(\Omega, \mathcal{F}, \mathbb{P})$ be the probability space and $Y$ an integrable random vector. For a sub-σ-algebra $\mathcal{G}$ of $\mathcal{F}$, the conditional expectation $\mathbb{E}[Y \mid \mathcal{G}]$ [@williams1991] is the integrable, $\mathcal{G}$-measurable random vector, unique almost surely, such that
+
+$$
+\mathbb{E}\big[Y\,\mathbb{1}_A\big] \;=\; \mathbb{E}\Big[\,\mathbb{E}[Y \mid \mathcal{G}]\;\mathbb{1}_A\Big] \qquad\text{for every } A \in \mathcal{G}.
+$$
+
+Conditioning on random vectors means conditioning on the σ-algebras they generate,
+
+$$
+\begin{gathered}
+\mathbb{E}[Y \mid X] \;=\; \mathbb{E}\big[Y \mid \sigma(X)\big], \qquad \sigma(X) \;=\; \Big\{\{X \in B\} \;:\; B \text{ a Borel set}\Big\}, \\[2pt]
+\sigma(X, Z) \;=\; \sigma\big((X, Z)\big).
+\end{gathered}
+$$
+
+The σ-algebra $\sigma(X)$ is the information carried by $X$: an event belongs to it when $X$ tells whether the event occurred. If $W$ is a function of $X$, then every event told by $W$ is told by $X$:
+
+$$
+\sigma(W) \;\subset\; \sigma(X), \qquad\text{and in particular}\qquad \sigma(X) \;\subset\; \sigma(X, Z).
+$$
+
+[(a) Multiplication.]{.runin} Let $A$ be a matrix, possibly a real number times the identity, and suppose that $\mathbb{E}[Y \mid X] = X$. Conditional expectation is linear, so it commutes with $A$:
+
+$$
+\mathbb{E}\big[AY \mid \sigma(X)\big] \;=\; A\,\mathbb{E}\big[Y \mid \sigma(X)\big] \;=\; AX.
+$$
+
+Now $AX$ is a function of $X$, so $\sigma(AX) \subset \sigma(X)$, and every event $B$ of $\sigma(AX)$ is also an event of $\sigma(X)$. The defining property for $\sigma(X)$ therefore gives
+
+$$
+\mathbb{E}\big[AY\,\mathbb{1}_B\big] \;=\; \mathbb{E}\Big[\,\mathbb{E}\big[AY \mid \sigma(X)\big]\,\mathbb{1}_B\Big] \;=\; \mathbb{E}\big[AX\,\mathbb{1}_B\big] \qquad\text{for every } B \in \sigma(AX).
+$$
+
+Since $AX$ is $\sigma(AX)$-measurable, the defining property for $\sigma(AX)$ identifies it:
+
+$$
+\mathbb{E}\big[AY \mid AX\big] \;=\; AX.
+$$
+
+The same conclusion follows from the tests directly, without a coupling: if $f$ is convex, so is $f \circ A$, and
+
+$$
+\mathbb{E} f(AX) \;=\; \mathbb{E}\,(f \circ A)(X) \;\le\; \mathbb{E}\,(f \circ A)(Y) \;=\; \mathbb{E} f(AY).
+$$
+
+[(b) Sums.]{.runin} For each $i$, Theorem 1 gives a pair of vectors with the laws of $X_i$ and $Y_i$ and conditional mean $X_i$. Take the pairs independent, so that $(X_1, Y_1), \dots, (X_n, Y_n)$ are independent pairs with $\mathbb{E}[Y_i \mid X_i] = X_i$, and set
+
+$$
+X \;=\; (X_1, \dots, X_n), \qquad Y \;=\; (Y_1, \dots, Y_n).
+$$
+
+It suffices to show that $\mathbb{E}[Y_i \mid \sigma(X)] = X_i$ for each $i$. Fix $i$ and write $W$ for the vector of the other $X_j$. The events
+
+$$
+\{X_i \in B\} \cap \{W \in C\}, \qquad B \text{ and } C \text{ Borel sets},
+$$
+
+are stable under intersection and generate $\sigma(X)$. For such an event, the independence of $(X_i, Y_i)$ and $W$ is used for the first and last equalities, and the property $\mathbb{E}[Y_i \mid X_i] = X_i$, tested on the event $\{X_i \in B\}$ of $\sigma(X_i)$, for the middle one:
+
+$$
+\begin{aligned}
+\mathbb{E}\Big[Y_i\,\mathbb{1}_{\{X_i \in B\}}\,\mathbb{1}_{\{W \in C\}}\Big] \;&=\; \mathbb{E}\Big[Y_i\,\mathbb{1}_{\{X_i \in B\}}\Big]\,\mathbb{P}(W \in C) \\
+&=\; \mathbb{E}\Big[X_i\,\mathbb{1}_{\{X_i \in B\}}\Big]\,\mathbb{P}(W \in C) \\
+&=\; \mathbb{E}\Big[X_i\,\mathbb{1}_{\{X_i \in B\}}\,\mathbb{1}_{\{W \in C\}}\Big].
+\end{aligned}
+$$
+
+The events $A$ for which
+
+$$
+\mathbb{E}\big[Y_i\,\mathbb{1}_A\big] \;=\; \mathbb{E}\big[X_i\,\mathbb{1}_A\big]
+$$
+
+holds contain the whole space and are closed under proper differences and increasing unions, by linearity and dominated convergence, since $Y_i$ and $X_i$ are integrable. By Dynkin's π–λ theorem they therefore include every event of $\sigma(X)$. As $X_i$ is $\sigma(X)$-measurable, the defining property gives $\mathbb{E}[Y_i \mid \sigma(X)] = X_i$, and stacking the coordinates gives $\mathbb{E}[Y \mid X] = X$. Since the $X_i$ are independent, the stacked vector $X$ has the law of $(X_1, \dots, X_n)$, and likewise $Y$, so the first statement holds by Jensen's inequality [-@eq-jensen]. The sum is the image of the stacked vector under the matrix that adds the $n$ blocks, so (a) gives the second statement.
+
+[(c) Extra information.]{.runin} Suppose that $\mathbb{E}[Y \mid \sigma(X, Z)] = X$. Every event $A$ of $\sigma(X)$ is an event of $\sigma(X, Z)$, so the defining property for $\sigma(X, Z)$ gives
+
+$$
+\mathbb{E}\big[Y\,\mathbb{1}_A\big] \;=\; \mathbb{E}\Big[\,\mathbb{E}\big[Y \mid \sigma(X, Z)\big]\,\mathbb{1}_A\Big] \;=\; \mathbb{E}\big[X\,\mathbb{1}_A\big] \qquad\text{for every } A \in \sigma(X).
+$$
+
+Since $X$ is $\sigma(X)$-measurable, the defining property for $\sigma(X)$ identifies it, $\mathbb{E}[Y \mid X] = X$. This is the tower property: conditioning first on more information and then on less is the same as conditioning on less.
+
+[(d) Conditioning reduces spread.]{.runin} Let $\mathcal{G} \subset \mathcal{H}$ be sub-σ-algebras, and write
+
+$$
+Y_{\mathcal{G}} \;=\; \mathbb{E}[Y \mid \mathcal{G}], \qquad Y_{\mathcal{H}} \;=\; \mathbb{E}[Y \mid \mathcal{H}].
+$$
+
+Every event $A$ of $\mathcal{G}$ is an event of $\mathcal{H}$, so the defining property applied twice gives
+
+$$
+\mathbb{E}\big[Y_{\mathcal{H}}\,\mathbb{1}_A\big] \;=\; \mathbb{E}\big[Y\,\mathbb{1}_A\big] \;=\; \mathbb{E}\big[Y_{\mathcal{G}}\,\mathbb{1}_A\big] \qquad\text{for every } A \in \mathcal{G},
+$$
+
+that is, $\mathbb{E}[Y_{\mathcal{H}} \mid \mathcal{G}] = Y_{\mathcal{G}}$. Since $\sigma(Y_{\mathcal{G}}) \subset \mathcal{G}$, the argument of (c) applies, with $\mathcal{G}$ in the place of $\sigma(X, Z)$:
+
+$$
+\mathbb{E}\big[Y_{\mathcal{H}} \mid Y_{\mathcal{G}}\big] \;=\; \mathbb{E}\Big[\,\mathbb{E}\big[Y_{\mathcal{H}} \mid \mathcal{G}\big] \,\Big|\, Y_{\mathcal{G}}\Big] \;=\; \mathbb{E}\big[Y_{\mathcal{G}} \mid Y_{\mathcal{G}}\big] \;=\; Y_{\mathcal{G}}.
+$$
+
+So $(Y_{\mathcal{G}}, Y_{\mathcal{H}})$ is a martingale coupling, and Jensen's inequality [-@eq-jensen] gives the first order. The second is the same argument with $\mathcal{H}$ and $\sigma(Y_{\mathcal{H}}) \subset \mathcal{H}$:
+
+$$
+\mathbb{E}\big[Y \mid Y_{\mathcal{H}}\big] \;=\; \mathbb{E}\Big[\,\mathbb{E}\big[Y \mid \mathcal{H}\big] \,\Big|\, Y_{\mathcal{H}}\Big] \;=\; Y_{\mathcal{H}}.
+$$
+
+Conversely, if $X \le_{\mathrm{cx}} Y$, Theorem 1 gives a copy $Y'$ of $Y$ and a copy $X'$ of $X$ with $X' = \mathbb{E}[Y' \mid X']$, a conditional average of $Y'$ given the σ-algebra $\sigma(X')$.
+
+```{=html}
+</details>
+```
+
+
+The coupling was in print two years before the theorem. Hoeffding [-@hoeffding1963, Lemma 1] bounds a variable with values in an interval by the chord of the exponential over that interval, and the bound is the moment generating function of the two-point variable with the same mean. Read as a coupling, this is the construction that follows. Theorem 4 of the same paper compares sampling without replacement with sampling with replacement from a finite population,
+
+$$
+\mathbb{E} f\Big(\sum_{i=1}^{n} X_i\Big) \;\le\; \mathbb{E} f\Big(\sum_{i=1}^{n} Y_i\Big) \qquad\text{for every continuous convex } f,
+$$
+
+a convex order again. In our notation the first argument reads as follows. Let $X$ take values in $[-1, 1]$ with mean zero, and given $X$ draw a sign $\varepsilon$ with
 
 $$
 \mathbb{P}(\varepsilon = 1 \mid X) = \frac{1 + X}{2}, \qquad\text{so that}\qquad \mathbb{E}[\varepsilon \mid X] = X, \qquad \mathbb{P}(\varepsilon = 1) = \frac{1}{2}.
@@ -414,9 +550,26 @@ $$
 \mathbb{E}e^{\lambda X} \;\le\; \cosh\lambda \;=\; \sum_{k=0}^{\infty} \frac{\lambda^{2k}}{(2k)!} \;\le\; \sum_{k=0}^{\infty} \frac{\lambda^{2k}}{2^k\,k!} \;=\; e^{\lambda^2/2}.
 $$
 
-Coordinate by coordinate, it makes every vector with independent centred coordinates in $[-1,1]$ sub-Gaussian, the coin included.
+Independence turns this into a statement about vectors. If $X_1, \dots, X_d$ are independent and centred, with values in $[-1, 1]$, then
 
-A centred variable in $[-1,1]$ is dominated by a coin in convex order. No scaled coin dominates an unbounded sub-Gaussian variable, so a Gaussian has to take the coin's place, and the coin must first be compared with a Gaussian.
+$$
+\mathbb{E}\, e^{\langle \theta, X\rangle} \;=\; \prod_{i=1}^{d} \mathbb{E}\, e^{\theta_i X_i} \;\le\; \prod_{i=1}^{d} e^{\theta_i^2/2} \;=\; e^{|\theta|^2/2} \qquad\text{for all } \theta \in \mathbb{R}^d,
+$$
+
+so $X = (X_1, \dots, X_d)$ is sub-Gaussian in the sense of [-@eq-subg], and a vector of independent coins is one of them. A centred variable with values in $[-1,1]$ lies below a coin in convex order, and a scaled coin lies above nothing unbounded:
+
+$$
+\begin{gathered}
+X \;\le_{\mathrm{cx}}\; \varepsilon, \\[6pt]
+X \;\le_{\mathrm{cx}}\; c\,\varepsilon \quad\Longrightarrow\quad \mathbb{E}\,(|X| - c)_+ \;\le\; \mathbb{E}\,(c\,|\varepsilon| - c)_+ \;=\; 0 \quad\Longrightarrow\quad |X| \le c \ \text{ almost surely.}
+\end{gathered}
+$$
+
+The reference law for unbounded sub-Gaussian variables must therefore be unbounded, a Gaussian, and the first task is to find the smallest constant $c$ with
+
+$$
+\varepsilon \;\le_{\mathrm{cx}}\; c\, g.
+$$
 
 ## The coin inside the Gaussian
 

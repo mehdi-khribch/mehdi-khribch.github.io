@@ -4,15 +4,17 @@
 <link rel="preload" as="font" type="font/woff" crossorigin href="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff">
 <link rel="preload" as="font" type="font/woff" crossorigin href="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff">
 <link rel="preload" as="font" type="font/woff" crossorigin href="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff">
-<!-- MathJax, typeset progressively: the first screen of mathematics appears at once, the rest follows in small
-     batches that let the browser paint, and the optional proofs (details.unroll) are typeset in idle time or as
-     soon as they are opened. Without this, MathJax typesets the whole page in one blocking pass. -->
+<!-- MathJax is loaded asynchronously (scripts/optimize-html.py adds the async attribute after rendering), so the
+     text of the page is painted without waiting for it. The mathematics is then typeset progressively: the first
+     screen at once, the rest in small batches that let the browser paint, and the optional proofs
+     (details.unroll) in idle time or as soon as they are opened. -->
 <script>
-window.MathJax = { startup: { typeset: false } };
 (function () {
-  function run() {
-    var M = window.MathJax;
-    if (!M || !M.startup || !M.typesetPromise) { return; }
+  var domReady = new Promise(function (resolve) {
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', resolve); } else { resolve(); }
+  });
+
+  function progressive(M) {
     var held = Array.prototype.slice.call(document.querySelectorAll('details.unroll'));
     var now = Array.prototype.slice.call(document.querySelectorAll('.math')).filter(function (e) {
       return !e.closest('details.unroll');
@@ -41,6 +43,15 @@ window.MathJax = { startup: { typeset: false } };
       });
     }).catch(function () { try { M.typesetPromise(); } catch (e) {} });
   }
-  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', run); } else { run(); }
+
+  window.MathJax = {
+    startup: {
+      typeset: false,
+      ready: function () {
+        MathJax.startup.defaultReady();
+        domReady.then(function () { progressive(window.MathJax); });
+      }
+    }
+  };
 })();
 </script>
