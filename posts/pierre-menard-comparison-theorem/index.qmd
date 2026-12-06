@@ -3,6 +3,8 @@ title: "Pierre Menard, Author of the Comparison Theorem"
 subtitle: "Convex order, Strassen's theorem, and the very short proof that sub-Gaussian vectors are conditional averages of stretched Gaussian vectors"
 description: "The coin inside the Gaussian, Talagrand's suprema, and the sub-Gaussian comparison theorem."
 date: "2026-12-04"
+aliases:
+  - /posts/coin-bell-curve/index.html
 image: images/avercamp-winter-landscape.jpg
 categories: [convex order, sub-Gaussian vectors, Strassen's theorem, majorizing measures, couplings]
 toc: true
