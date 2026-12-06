@@ -37,7 +37,7 @@ window.MathJax = { startup: { typeset: false } };
     }).then(function () {
       var p = Promise.resolve();
       held.forEach(function (d) {
-        p = p.then(function () { return new Promise(function (r) { idle(function () { typesetBox(d).then(r, r); }); }); });
+        p = p.then(function () { return new Promise(function (r) { idle(function () { typesetBox(d).then(r, r); }, { timeout: 2500 }); }); });
       });
     }).catch(function () { try { M.typesetPromise(); } catch (e) {} });
   }
