@@ -1009,7 +1009,7 @@ $$
 \mathbb{E}\|X\| \;\le\; L_0\,\mathbb{E}\|G\| \qquad\text{for every seminorm } \|\cdot\| \text{ on } \mathbb{R}^d.
 $$ {#eq-seminorm}
 
-A seminorm, a norm that may vanish at nonzero points, is the supremum of the linear functions over its dual unit ball, a symmetric set, and every symmetric bounded set of directions defines a seminorm in this way. So the comparison says, for every such set $T$,
+Here a seminorm is a norm that may vanish at nonzero points. It is the supremum of the linear functions over its dual unit ball ([-@eq-dual]), and every bounded symmetric set $T$ of directions defines one in this way. So the comparison reads, for every such $T$,
 
 $$
 \mathbb{E}\sup_{t \in T}\langle t, X\rangle \;\le\; L_0\,\mathfrak{G}(T), \qquad\qquad \mathfrak{G}(T) \;=\; \mathbb{E}\sup_{t \in T}\langle t, G\rangle,
@@ -1646,13 +1646,15 @@ $$
 \mathbb{E}\,f(X) \;=\; \lim_{k \to \infty}\mathbb{E}\,f_k(X) \;\le\; \lim_{k \to \infty}\mathbb{E}\,f_k(Y) \;=\; \mathbb{E}\,f(Y).
 $$ {#eq-finmax}
 
-Convex order is decided by finite maxima of affine functions, and it remains to prove ([-@eq-thm]) for them.
+Convex order is decided by finite maxima of affine functions, by monotone convergence, and it remains to prove ([-@eq-thm]) for them.
 
 [Many copies.]{.runin} Let $f$ be a finite maximum of affine functions,
 
 $$
-f(x) \;=\; \max_{1 \le j \le J}\big(\alpha_j + \langle \beta_j, x\rangle\big), \qquad\text{so that}\qquad |f(x)| \;\le\; \max_{1 \le j \le J}|\alpha_j| + \max_{1 \le j \le J}|\beta_j|\,|x|.
+f(x) \;=\; \max_{1 \le j \le J}\big(\alpha_j + \langle \beta_j, x\rangle\big), \qquad\text{so that}\qquad |f(x)| \;\le\; \max_{1 \le j \le J}|\alpha_j| + \max_{1 \le j \le J}|\beta_j|\,|x|,
 $$
+
+the absolute values being needed because the $\alpha_j$ and $\beta_j$ have no sign.
 
 A sub-Gaussian $X$ is square integrable, since ([-@eq-moments]) gives
 
@@ -2046,13 +2048,13 @@ $$
 
 The first two inequalities say that the means agree.
 
-[Finite maxima.]{.runin} For sufficiency, assume that the means agree and that $S_X$ lies below $S_Y$. By ([-@eq-finmax]), it is enough to prove
+[Finite maxima.]{.runin} For sufficiency, assume that the means agree and that $S_X$ lies below $S_Y$. Convex order is decided by finite maxima of affine functions: by ([-@eq-finmax]), which rests on monotone convergence for the nondecreasing maxima of tangents, it is enough to prove
 
 $$
-\mathbb{E}g(X) \;\le\; \mathbb{E}g(Y) \qquad\text{for every}\qquad g(x) \;=\; \max_{1 \le j \le n}\big(\alpha_j + \beta_j x\big).
+\mathbb{E}g(X) \;\le\; \mathbb{E}g(Y) \qquad\text{for every}\qquad g(x) \;=\; \max_{1 \le j \le n}\big(\alpha_j + \beta_j x\big),
 $$
 
-Lines that attain the maximum on no interval of positive length can be dropped, and among lines of equal slope only the highest matters, so we may assume that the slopes increase and that every line is used on an interval of positive length:
+where the intercepts $\alpha_j$ and the slopes $\beta_j$ are real numbers of any sign. Lines that attain the maximum on no interval of positive length can be dropped, and among lines of equal slope only the highest matters, so we may assume that the slopes increase, whatever their signs, and that every line is used on an interval of positive length:
 
 $$
 \beta_1 \;<\; \beta_2 \;<\; \dots \;<\; \beta_m, \qquad\qquad m \;\le\; n.
@@ -2076,8 +2078,10 @@ $$
 At the corner $t_j$ the slope jumps by
 
 $$
-w_j \;=\; \beta_{j+1} - \beta_j \;>\; 0.
+w_j \;=\; \beta_{j+1} - \beta_j \;>\; 0,
 $$
+
+positive whatever the signs of the $\beta_j$, since only their differences enter.
 
 [The hinge decomposition.]{.runin} We claim that, for every real $x$,
 
@@ -2093,7 +2097,7 @@ $$
 
 and they agree at $t_j$, so they agree up to $t_{j+1}$. The claim follows by induction on $j$. With a single line, $g$ is affine and the sum is empty.
 
-[The comparison.]{.runin} Every term of the decomposition is integrable. Taking expectations, and using that the weights are positive, that the means agree and that $S_X$ lies below $S_Y$,
+[The comparison.]{.runin} Every term of the decomposition is integrable. Taking expectations, and using that the weights $w_k$ are positive, that the affine part $\alpha_1 + \beta_1 x$ has the same expectation under $X$ and $Y$ whatever the signs of $\alpha_1$ and $\beta_1$, because the means agree, and that $S_X$ lies below $S_Y$,
 
 $$
 \begin{aligned}
