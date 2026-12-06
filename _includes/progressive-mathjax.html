@@ -1,0 +1,46 @@
+<!-- Start fetching the MathJax fonts while the page is still loading, instead of after the first typesetting pass. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="font" type="font/woff" crossorigin href="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff">
+<link rel="preload" as="font" type="font/woff" crossorigin href="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff">
+<link rel="preload" as="font" type="font/woff" crossorigin href="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_Size1-Regular.woff">
+<link rel="preload" as="font" type="font/woff" crossorigin href="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/output/chtml/fonts/woff-v2/MathJax_AMS-Regular.woff">
+<!-- MathJax, typeset progressively: the first screen of mathematics appears at once, the rest follows in small
+     batches that let the browser paint, and the optional proofs (details.unroll) are typeset in idle time or as
+     soon as they are opened. Without this, MathJax typesets the whole page in one blocking pass. -->
+<script>
+window.MathJax = { startup: { typeset: false } };
+(function () {
+  function run() {
+    var M = window.MathJax;
+    if (!M || !M.startup || !M.typesetPromise) { return; }
+    var held = Array.prototype.slice.call(document.querySelectorAll('details.unroll'));
+    var now = Array.prototype.slice.call(document.querySelectorAll('.math')).filter(function (e) {
+      return !e.closest('details.unroll');
+    });
+    var done = new WeakSet();
+    function typesetBox(d) {
+      if (done.has(d)) { return Promise.resolve(); }
+      done.add(d);
+      return M.typesetPromise([d]);
+    }
+    held.forEach(function (d) {
+      d.addEventListener('toggle', function () { if (d.open) { typesetBox(d); } });
+    });
+    function pause() { return new Promise(function (r) { setTimeout(r, 0); }); }
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 120); };
+    M.startup.promise.then(function () {
+      var p = Promise.resolve();
+      for (var i = 0; i < now.length; i += 24) {
+        (function (c) { p = p.then(function () { return M.typesetPromise(c); }).then(pause); })(now.slice(i, i + 24));
+      }
+      return p;
+    }).then(function () {
+      var p = Promise.resolve();
+      held.forEach(function (d) {
+        p = p.then(function () { return new Promise(function (r) { idle(function () { typesetBox(d).then(r, r); }); }); });
+      });
+    }).catch(function () { try { M.typesetPromise(); } catch (e) {} });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', run); } else { run(); }
+})();
+</script>

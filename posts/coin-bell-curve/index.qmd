@@ -299,11 +299,19 @@ $$
 \mathbb{P}(X > t) \;\le\; e^{-t^2/2}.
 $$
 
-The reference law is the Gaussian, the limit of sums of many small independent terms. We call a random vector $X$ in $\mathbb{R}^d$ *sub-Gaussian* when each of its projections has a moment generating function below the Gaussian one:
+The reference law is the Gaussian, the limit of sums of many small independent terms. We call a random vector $X$ in $\mathbb{R}^d$ *sub-Gaussian* when every one-dimensional marginal $\langle u, X\rangle$, with $u$ a unit vector, has a moment generating function below that of a standard Gaussian variable,
+
+$$
+\mathbb{E}\, e^{\lambda \langle u, X\rangle} \;\le\; e^{\lambda^2/2} \qquad\text{for every real } \lambda \text{ and every unit vector } u.
+$$
+
+Writing $\theta = \lambda u$, this is the single condition
 
 $$
 \mathbb{E}\, e^{\langle \theta, X\rangle} \;\le\; \mathbb{E}\, e^{\langle \theta, G\rangle} \;=\; e^{|\theta|^2/2} \qquad\text{for all } \theta \in \mathbb{R}^d, \qquad G \sim \mathcal{N}(0, I_d).
 $$ {#eq-subg}
+
+Vershynin [@vershynin2018, Definition 3.4.1] calls $X$ sub-Gaussian when all its one-dimensional marginals are sub-Gaussian, with the norm $\sup_{|u| = 1}\|\langle X, u\rangle\|_{\psi_2}$. Our definition is the version of his with moment generating functions, which describe centred marginals [@vershynin2018, Proposition 2.5.2], and with the constant fixed to one.
 
 Van Handel [-@vanhandel2025] proved that such vectors are dominated in convex order by a stretched Gaussian vector: there is a universal constant $c_G$ such that, for every sub-Gaussian $X$, in every dimension and whatever the dependence between its coordinates,
 
