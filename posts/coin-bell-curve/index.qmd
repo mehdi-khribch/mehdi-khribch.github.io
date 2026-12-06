@@ -486,7 +486,7 @@ $$
 \mathbb{E}\, e^{\langle \theta, X\rangle} \;=\; \prod_{i=1}^{d} \mathbb{E}\, e^{\theta_i X_i} \;\le\; \prod_{i=1}^{d} e^{\theta_i^2/2} \;=\; e^{|\theta|^2/2} \qquad\text{for all } \theta \in \mathbb{R}^d,
 $$
 
-so $X = (X_1, \dots, X_d)$ is sub-Gaussian in the sense of [-@eq-subg], and a vector of independent coins is one of them. A centred variable with values in $[-1,1]$ lies below a coin in convex order, and no multiple of a coin dominates an unbounded variable:
+so $X = (X_1, \dots, X_d)$ is sub-Gaussian in the sense of [-@eq-subg]. In particular, taking $X_i = \varepsilon_i$, a vector of $d$ independent coins is sub-Gaussian. Every centred variable with values in $[-1,1]$ is dominated by a coin, while a multiple of a coin dominates only bounded variables:
 
 $$
 \begin{gathered}
