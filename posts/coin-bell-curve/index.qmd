@@ -1198,24 +1198,104 @@ A convex function is a limit of maxima of its tangents, and a maximum of tangent
 <details class="unroll"><summary data-kind="Proof"><span class="t">A formal proof of the stop-loss criterion</span><span class="credit">criterion: Shaked and Shanthikumar (2007), Section 3.A.1</span></summary>
 ```
 
-*Necessity.* The functions $\pm x$ and $x \mapsto (x - t)_+$ are convex, so $X \le_{\mathrm{cx}} Y$ gives $\mathbb{E}X = \mathbb{E}Y$ and $S_X(t) \le S_Y(t)$ for every $t$.
-
-*Sufficiency.* Let $f$ be convex and finite on $\mathbb{R}$. By [-@eq-finmax] it suffices to show $\mathbb{E}f_n(X) \le \mathbb{E}f_n(Y)$ when $f_n$ is the maximum of finitely many tangents of $f$. Such an $f_n$ is continuous and piecewise affine. Let $t_1 < \dots < t_{n-1}$ be its corners and $\beta$ its slope to the left of $t_1$. Since $f_n$ is convex, its slope increases at the corner $t_k$ by some $w_k \ge 0$. The two sides below are then continuous and piecewise affine, with the same corners and the same slopes, so they differ by a constant, which we call $\alpha$:
+Throughout, $X$ and $Y$ are integrable real variables and $f$ ranges over the convex functions from $\mathbb{R}$ to $\mathbb{R}$. A convex function lies above an affine one, so $\mathbb{E}f(X)$ and $\mathbb{E}f(Y)$ are well defined, possibly infinite. The criterion is the equivalence
 
 $$
-f_n(x) \;=\; \alpha + \beta x + \sum_{k=1}^{n-1} w_k\,(x - t_k)_+, \qquad\qquad w_k \;\ge\; 0.
+\mathbb{E}f(X) \;\le\; \mathbb{E}f(Y) \ \text{ for every convex } f \qquad\Longleftrightarrow\qquad \mathbb{E}X = \mathbb{E}Y \ \text{ and } \ S_X \;\le\; S_Y,
 $$
 
-If $\mathbb{E}X = \mathbb{E}Y$ and $S_X \le S_Y$, the comparison holds term by term, since $w_k \ge 0$:
+where the last inequality is pointwise,
+
+$$
+S_X \;\le\; S_Y \qquad\text{means}\qquad S_X(t) \;\le\; S_Y(t) \quad\text{for every real } t.
+$$
+
+*Necessity.* The three functions
+
+$$
+f(x) \;=\; x, \qquad\qquad f(x) \;=\; -x, \qquad\qquad f_t(x) \;=\; (x - t)_+
+$$
+
+are convex, and they give
+
+$$
+\mathbb{E}X \;\le\; \mathbb{E}Y, \qquad\qquad -\mathbb{E}X \;\le\; -\mathbb{E}Y, \qquad\qquad S_X(t) \;\le\; S_Y(t) \quad\text{for every real } t.
+$$
+
+The first two inequalities say that the means agree.
+
+*Finite maxima.* For sufficiency, assume that the means agree and that $S_X \le S_Y$. By [-@eq-finmax], it is enough to prove
+
+$$
+\mathbb{E}g(X) \;\le\; \mathbb{E}g(Y) \qquad\text{for every}\qquad g(x) \;=\; \max_{1 \le j \le n}\big(\alpha_j + \beta_j x\big).
+$$
+
+Lines that never attain the maximum can be dropped, and among lines of equal slope only the highest matters, so we may assume that the slopes increase and that every line is used:
+
+$$
+\beta_1 \;<\; \beta_2 \;<\; \dots \;<\; \beta_m, \qquad\qquad m \;\le\; n.
+$$
+
+*Corners and slopes.* Consecutive lines meet at the corners
+
+$$
+t_j \;=\; \frac{\alpha_j - \alpha_{j+1}}{\beta_{j+1} - \beta_j}, \qquad\qquad t_1 \;<\; t_2 \;<\; \dots \;<\; t_{m-1},
+$$
+
+and $g$ follows the line $j$ between two consecutive corners,
+
+$$
+g(x) \;=\; \alpha_j + \beta_j x, \qquad\qquad t_{j-1} \;\le\; x \;\le\; t_j, \qquad\qquad t_0 = -\infty, \quad t_m = +\infty.
+$$
+
+At the corner $t_j$ the slope jumps by
+
+$$
+w_j \;=\; \beta_{j+1} - \beta_j \;>\; 0.
+$$
+
+*The hinge decomposition.* We claim that, for every real $x$,
+
+$$
+g(x) \;=\; \alpha_1 + \beta_1 x + \sum_{k=1}^{m-1} w_k\,(x - t_k)_+.
+$$
+
+Up to $t_1$ every hinge vanishes, and both sides equal $\alpha_1 + \beta_1 x$. Suppose the two sides agree up to $t_j$. Between $t_j$ and $t_{j+1}$ both are affine, the left side with slope $\beta_{j+1}$ and the right side with slope
+
+$$
+\beta_1 + \sum_{k=1}^{j} w_k \;=\; \beta_1 + \sum_{k=1}^{j}\big(\beta_{k+1} - \beta_k\big) \;=\; \beta_{j+1},
+$$
+
+and they agree at $t_j$, so they agree up to $t_{j+1}$. The claim follows by induction on $j$. With a single line, $g$ is affine and the sum is empty.
+
+*The comparison.* Every term of the decomposition is integrable. Taking expectations, and using that the weights are positive, that the means agree and that $S_X \le S_Y$,
 
 $$
 \begin{aligned}
-\mathbb{E} f_n(X) &= \alpha + \beta\,\mathbb{E}X + \sum_{k=1}^{n-1} w_k\, S_X(t_k) \\
-&\le \alpha + \beta\,\mathbb{E}Y + \sum_{k=1}^{n-1} w_k\, S_Y(t_k) \;=\; \mathbb{E} f_n(Y).
+\mathbb{E}g(X) &= \alpha_1 + \beta_1\,\mathbb{E}X + \sum_{k=1}^{m-1} w_k\,S_X(t_k) \\
+&\le \alpha_1 + \beta_1\,\mathbb{E}Y + \sum_{k=1}^{m-1} w_k\,S_Y(t_k) \;=\; \mathbb{E}g(Y).
 \end{aligned}
 $$
 
-If $f_n$ has no corner it is affine, and the means agree. $\square$
+Since $g$ was an arbitrary finite maximum of affine functions, [-@eq-finmax] gives
+
+$$
+\mathbb{E}f(X) \;\le\; \mathbb{E}f(Y) \qquad\text{for every convex } f. \qquad\square
+$$
+
+*A remark on the stop-loss function.* The identity
+
+$$
+(x - t)_+ \;=\; \int_t^{\infty} \mathbb{1}\{x > s\}\,ds
+$$
+
+and Tonelli's theorem give
+
+$$
+S_X(t) \;=\; \int_t^{\infty} \mathbb{P}(X > s)\,ds,
+$$
+
+so the criterion compares integrated tails. The function $S_X$ is convex and nonincreasing, and its right derivative at $t$ is minus the tail probability at $t$.
 
 ```{=html}
 </details>
