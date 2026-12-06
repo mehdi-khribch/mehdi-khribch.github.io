@@ -19,8 +19,8 @@ jobs:
         id: check
         run: |
           # Notify only when a post is ADDED in the triggering commit (diff-filter=A).
-          # Edits to an existing post, however large, never send an email.
-          CHANGED=$(git diff --diff-filter=A --name-only HEAD~1 HEAD -- 'posts/*/index.qmd' 2>/dev/null || echo "")
+          # Edits to an existing post, however large, and renames of a post folder (-M detects them) never send an email.
+          CHANGED=$(git diff -M --diff-filter=A --name-only HEAD~1 HEAD -- 'posts/*/index.qmd' 2>/dev/null || echo "")
           if [ -z "$CHANGED" ]; then
             echo "No new blog posts detected (edits to existing posts do not notify)."
             echo "has_new_post=false" >> "$GITHUB_OUTPUT"
