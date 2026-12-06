@@ -58,15 +58,100 @@ $$
 <details class="unroll"><summary data-kind="Proof"><span class="t">Why chords and slopes are equivalent, and the right derivative</span></summary>
 ```
 
-Let $A$, $B$, $C$ be the points of the graph above $a < b < c$, and let $m$ be the slope of the chord $AC$. Since $b = \lambda a + (1-\lambda)c$ with $\lambda = (c-b)/(c-a)$, the chord inequality at $b$ is
+Throughout, $f$ is a real function on the line. For three points in increasing order, and the slope $m$ of the chord from $a$ to $c$,
 
 $$
-f(b) \;\le\; f(a) + m\,(b - a).
+a \;<\; b \;<\; c, \qquad\qquad m \;=\; \frac{f(c) - f(a)}{c - a}, \qquad\qquad f(c) \;=\; f(a) + m\,(c - a).
 $$
 
-Dividing by $b - a$ gives that the slope of $AB$ is at most $m$. Subtracting from $f(c) = f(a) + m\,(c - a)$ gives $f(c) - f(b) \ge m\,(c - b)$, that is, $m$ is at most the slope of $BC$. Conversely, the first inequality of the chain is the displayed one, so the chain and the chord inequality at $b$ are equivalent. Read as a statement on pairs of points, the first inequality says that the slope from $a$ does not decrease when the other endpoint moves right, and the second that the slope to $c$ does not decrease when the other endpoint moves right.
+*From chords to three points.* With the weight
 
-*The right derivative.* Fix $a$. For $b > a$ the slope of the chord from $a$ to $b$ is nondecreasing in $b$, so it has a limit as $b \downarrow a$, equal to its infimum. The infimum is finite: for $c < a < b$ the chain gives that the slope of the chord from $c$ to $a$ is at most the slope from $a$ to $b$. This limit is $f'_+(a)$, and $f(b) \ge f(a) + f'_+(a)\,(b - a)$ for $b > a$ because the slope from $a$ to $b$ is at least the infimum. For $b < a$, the chain applied to $b < a < b'$ gives that the slope from $b$ to $a$ is at most the slope from $a$ to $b'$ for every $b' > a$, hence at most $f'_+(a)$, which rearranges to the same inequality.
+$$
+\lambda \;=\; \frac{c - b}{c - a} \;\in\; (0, 1), \qquad\qquad b \;=\; \lambda a + (1 - \lambda)c, \qquad\qquad 1 - \lambda \;=\; \frac{b - a}{c - a},
+$$
+
+the chord inequality at $a$, $c$ and $\lambda$ reads
+
+$$
+f(b) \;\le\; \lambda f(a) + (1 - \lambda) f(c) \;=\; f(a) + (1 - \lambda)\big(f(c) - f(a)\big) \;=\; f(a) + m\,(b - a).
+$$
+
+Conversely, suppose this holds for every triple in increasing order. Given two points $x$ and $y$, with $x$ the smaller, and a weight $\lambda$ strictly between $0$ and $1$, take
+
+$$
+a \;=\; x, \qquad\qquad c \;=\; y, \qquad\qquad b \;=\; \lambda x + (1 - \lambda)y \;\in\; (a, c),
+$$
+
+and the display above is the chord inequality at $x$, $y$ and $\lambda$. The remaining cases are immediate:
+
+$$
+x = y \;\text{ or }\; \lambda \in \{0, 1\}: \text{ nothing to prove}; \qquad\qquad x > y: \text{ exchange } (x, \lambda) \text{ with } (y, 1 - \lambda).
+$$
+
+*The slope chain.* Divide by the length of the interval from $a$ to $b$ in the first line, and use the relation between $f(c)$ and $m$ stated at the start in the second:
+
+$$
+\begin{aligned}
+f(b) \le f(a) + m\,(b - a) \;&\Longleftrightarrow\; f(b) - f(a) \le m\,(b - a) \;\Longleftrightarrow\; \frac{f(b) - f(a)}{b - a} \le m, \\
+f(b) - f(a) \le m\,(b - a) \;&\Longleftrightarrow\; f(c) - f(b) \ge m\,(c - b) \;\Longleftrightarrow\; m \le \frac{f(c) - f(b)}{c - b}.
+\end{aligned}
+$$
+
+Each inequality is therefore equivalent to the chord inequality at $b$, and together they give, for every triple in increasing order,
+
+$$
+\frac{f(b) - f(a)}{b - a} \;\le\; \frac{f(c) - f(a)}{c - a} \;\le\; \frac{f(c) - f(b)}{c - b}.
+$$
+
+The first inequality says that, for a fixed left endpoint, the slope of the chord does not decrease when the right endpoint increases. The second says the same for a fixed right endpoint and a moving left endpoint.
+
+*A monotone limit.* Fix $a$ and define, for every point $b$ other than $a$,
+
+$$
+h(b) \;=\; \frac{f(b) - f(a)}{b - a}.
+$$
+
+By the first inequality of the chain, $h$ is nondecreasing to the right of $a$:
+
+$$
+a \;<\; b \;<\; b' \qquad\Longrightarrow\qquad h(b) \;\le\; h(b').
+$$
+
+For any point $c'$ to the left of $a$, the chain applied to the three points $c'$, $a$ and $b$, in this order, gives
+
+$$
+\frac{f(a) - f(c')}{a - c'} \;\le\; \frac{f(b) - f(c')}{b - c'} \;\le\; \frac{f(b) - f(a)}{b - a} \;=\; h(b),
+$$
+
+so $h$ is bounded below to the right of $a$. A nondecreasing function that is bounded below has a limit at the left end of its interval, equal to its infimum. This limit is the right derivative,
+
+$$
+f'_+(a) \;=\; \lim_{b \downarrow a}\,h(b) \;=\; \inf_{b > a}\,h(b) \;\ge\; \frac{f(a) - f(c')}{a - c'} \;>\; -\infty.
+$$
+
+*The tangent inequality.* To the right of $a$, the bound of $h$ by its infimum reads
+
+$$
+f(b) \;\ge\; f(a) + f'_+(a)\,(b - a), \qquad\qquad b > a.
+$$
+
+To the left of $a$, take a point $b$, and any point $b'$ to the right of $a$. The chain applied to the three points $b$, $a$ and $b'$, in this order, gives
+
+$$
+\frac{f(a) - f(b)}{a - b} \;\le\; \frac{f(b') - f(b)}{b' - b} \;\le\; \frac{f(b') - f(a)}{b' - a} \;=\; h(b'),
+$$
+
+and the infimum over all such $b'$ gives
+
+$$
+\frac{f(a) - f(b)}{a - b} \;\le\; f'_+(a), \qquad\text{that is,}\qquad f(b) \;\ge\; f(a) - f'_+(a)\,(a - b) \;=\; f(a) + f'_+(a)\,(b - a).
+$$
+
+Both cases together are the tangent inequality at $a$:
+
+$$
+f(b) \;\ge\; f(a) + f'_+(a)\,(b - a) \qquad\text{for every real } b. \qquad \square
+$$
 
 ```{=html}
 </details>
