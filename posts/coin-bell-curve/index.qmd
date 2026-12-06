@@ -665,11 +665,23 @@ $$
 \mathbb{E}\,\Big\|\sum_{i=1}^{N} X_i\Big\|^p \;\le\; (2\pi)^{p/2}\, \mathbb{E}\,\Big\|\sum_{i=1}^{N} g_i X_i\Big\|^p, \qquad \sum_{i=1}^{N} g_i X_i \;\Big|\; X_1, \dots, X_N \;\sim\; \mathcal{N}\Big(0, \sum_{i=1}^{N} X_i X_i^{\top}\Big).
 $$
 
-Independence was used at every step: couplings built coordinate by coordinate combine into one coupling of the whole vector. A sub-Gaussian vector [-@eq-subg] has no such structure, since its coordinates may depend on each other in any way. The comparison with a Gaussian vector remains true for it: this is van Handel's theorem (Theorem 3), and by Strassen's theorem it provides a coupling that no coordinatewise construction can build by hand. What replaces independence is the size of suprema, which Talagrand's theory of Gaussian processes decides.
+Independence was used at every step: couplings built coordinate by coordinate combine into one coupling of the whole vector. A sub-Gaussian vector [-@eq-subg] has no such structure, since its coordinates may depend on each other in any way. Yet the comparison with a Gaussian vector remains true for it: this is van Handel's theorem (Theorem 3). By Strassen's theorem, it says that a coupling with a stretched Gaussian vector exists, but no coordinatewise construction produces it. Proving it takes us to suprema, the territory of Talagrand's work on Gaussian processes.
 
 ## Suprema of sub-Gaussian vectors
 
-The statistics in [-@eq-symm] are norms, and a norm is a supremum: it is the largest of the linear functions it dominates. Let $T$ be the set of all $t$ in $\mathbb{R}^d$ with $\langle t, y\rangle \le \|y\|$ for every $y$, the *dual unit ball* of the norm. Then $\|x\| = \sup_{t \in T}\langle t, x\rangle$ for every $x$, as proved in [-@eq-dual], and for a Rademacher sum
+The statistics in [-@eq-symm] are norms, and a norm is a supremum: it is the largest of the linear functions it dominates. These linear functions are indexed by the *dual unit ball* of the norm,
+
+$$
+T \;=\; \big\{\, t \in \mathbb{R}^d \;:\; \langle t, y\rangle \le \|y\| \text{ for every } y \in \mathbb{R}^d \,\big\},
+$$
+
+and the norm is their supremum, as proved in [-@eq-dual]:
+
+$$
+\|x\| \;=\; \sup_{t \in T}\langle t, x\rangle \qquad\text{for every } x \in \mathbb{R}^d.
+$$
+
+For a Rademacher sum, this gives
 
 $$
 \Big\|\sum_{i=1}^{N} \varepsilon_i x_i\Big\| \;=\; \sup_{t \in T}\ \sum_{i=1}^{N} \varepsilon_i\,\langle t, x_i\rangle.
