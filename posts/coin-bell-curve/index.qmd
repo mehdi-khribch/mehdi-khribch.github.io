@@ -99,7 +99,7 @@ $$
 
 where $|\cdot|$ is always the Euclidean norm, $\|\cdot\|$ any norm, and $(x)_+ = \max(x, 0)$; the exponential tests compare moment generating functions. For instance, if $X \le_{\mathrm{cx}} g$ with $g$ a standard Gaussian variable, then $X$ is centred, has variance at most one, and, by Markov's inequality applied to $e^{\lambda X}$, satisfies $\mathbb{P}(X > t) \le e^{-t^2/2}$ for $t > 0$.
 
-The reference is the Gaussian, the limit of sums of many small independent pieces. Following Kahane, we call a random vector $X$ in $\mathbb{R}^d$ *sub-Gaussian* when each of its projections has a moment generating function below the Gaussian one:
+The reference is the Gaussian, the limit of sums of many small independent pieces. We call a random vector $X$ in $\mathbb{R}^d$ *sub-Gaussian* when each of its projections has a moment generating function below the Gaussian one:
 
 $$
 \mathbb{E}\, e^{\langle \theta, X\rangle} \;\le\; \mathbb{E}\, e^{\langle \theta, G\rangle} \;=\; e^{|\theta|^2/2} \qquad\text{for all } \theta \in \mathbb{R}^d, \qquad G \sim \mathcal{N}(0, I_d).
