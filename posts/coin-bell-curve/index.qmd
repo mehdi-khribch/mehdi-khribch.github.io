@@ -368,7 +368,7 @@ For measures on a compact convex metrisable set the theorem is due to Cartier, F
 :::
 :::
 
-Only the laws matter for convex order, so the coupling lives between copies of $X$ and $Y$. Think of it as a recipe for building $Y$ from $X$: each value $x$ of $X$ is smeared into a small cloud of points with centre of mass $x$. In @fig-convex, with $X = \pm 1$ and $Y = \pm 2$, the atom $1$ goes to $2$ with probability $3/4$ and to $-2$ with probability $1/4$, and the atom $-1$ does the opposite:
+Only the laws matter for convex order, so the coupling lives between copies of $X$ and $Y$. Picture it as follows: start from $X$ and spread each value $x$ out into a small cloud of points whose centre of mass is still $x$. In @fig-convex, with $X = \pm 1$ and $Y = \pm 2$, the atom $1$ goes to $2$ with probability $3/4$ and to $-2$ with probability $1/4$, and the atom $-1$ does the opposite:
 
 $$
 \mathbb{E}[Y' \mid X' = 1] = \frac{3}{4}\cdot 2 + \frac{1}{4}\cdot(-2) = 1, \qquad \mathbb{E}[Y' \mid X' = -1] = \frac{1}{4}\cdot 2 + \frac{3}{4}\cdot(-2) = -1.
@@ -520,13 +520,13 @@ Conversely, if $X \le_{\mathrm{cx}} Y$, Theorem 1 gives a copy $Y'$ of $Y$ and a
 ```
 
 
-The coupling was in print two years before the theorem. Hoeffding [-@hoeffding1963, Lemma 1] bounds a variable with values in an interval by the chord of the exponential over that interval, and the bound is the moment generating function of the two-point variable with the same mean. Read as a coupling, this is the construction that follows. Theorem 4 of the same paper compares sampling without replacement with sampling with replacement from a finite population,
+This coupling was already inside Hoeffding's 1963 paper, without a name, two years before Strassen's theorem. To bound the moment generating function of a variable with values in an interval, Hoeffding [-@hoeffding1963, Lemma 1] replaces the exponential by its chord over the interval, and the bound is the moment generating function of the two-point variable with the same mean. Theorem 4 of the same paper compares sampling without replacement with sampling with replacement from a finite population,
 
 $$
 \mathbb{E} f\Big(\sum_{i=1}^{n} X_i\Big) \;\le\; \mathbb{E} f\Big(\sum_{i=1}^{n} Y_i\Big) \qquad\text{for every continuous convex } f,
 $$
 
-a convex order again. In our notation the first argument reads as follows. Let $X$ take values in $[-1, 1]$ with mean zero, and given $X$ draw a sign $\varepsilon$ with
+another convex order. In our notation, the first argument reads as follows. Let $X$ take values in $[-1, 1]$ with mean zero, and given $X$ draw a sign $\varepsilon$ with
 
 $$
 \mathbb{P}(\varepsilon = 1 \mid X) = \frac{1 + X}{2}, \qquad\text{so that}\qquad \mathbb{E}[\varepsilon \mid X] = X, \qquad \mathbb{P}(\varepsilon = 1) = \frac{1}{2}.
@@ -556,7 +556,7 @@ $$
 \mathbb{E}\, e^{\langle \theta, X\rangle} \;=\; \prod_{i=1}^{d} \mathbb{E}\, e^{\theta_i X_i} \;\le\; \prod_{i=1}^{d} e^{\theta_i^2/2} \;=\; e^{|\theta|^2/2} \qquad\text{for all } \theta \in \mathbb{R}^d,
 $$
 
-so $X = (X_1, \dots, X_d)$ is sub-Gaussian in the sense of [-@eq-subg], and a vector of independent coins is one of them. A centred variable with values in $[-1,1]$ lies below a coin in convex order, and a scaled coin lies above nothing unbounded:
+so $X = (X_1, \dots, X_d)$ is sub-Gaussian in the sense of [-@eq-subg], and a vector of independent coins is one of them. A centred variable with values in $[-1,1]$ lies below a coin in convex order, and no multiple of a coin dominates an unbounded variable:
 
 $$
 \begin{gathered}
@@ -565,7 +565,7 @@ X \;\le_{\mathrm{cx}}\; c\,\varepsilon \quad\Longrightarrow\quad \mathbb{E}\,(|X
 \end{gathered}
 $$
 
-The reference law for unbounded sub-Gaussian variables must therefore be unbounded, a Gaussian, and the first task is to find the smallest constant $c$ with
+The reference law for unbounded sub-Gaussian variables must therefore be unbounded, and the Gaussian is the natural choice. The first task is to find the smallest constant $c$ with
 
 $$
 \varepsilon \;\le_{\mathrm{cx}}\; c\, g.
