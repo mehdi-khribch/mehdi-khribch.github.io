@@ -1,0 +1,10 @@
+---
+title: "AI disclosure"
+subtitle: "How I prepare these posts."
+---
+
+I use AI models for the figures, the formatting and the checking of the mathematics.
+
+AI-assisted checking is not formal verification, and mistakes may remain. I remain responsible for the material published here.
+
+[Back to the blog](blog.qmd)

@@ -39,3 +39,5 @@ listing:
   </form>
 </div>
 ```
+
+How these posts were prepared: [AI disclosure](ai-disclosure.qmd).
