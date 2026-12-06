@@ -675,7 +675,7 @@ $$
 T \;=\; \big\{\, t \in \mathbb{R}^d \;:\; \langle t, y\rangle \le \|y\| \text{ for every } y \in \mathbb{R}^d \,\big\},
 $$
 
-and the norm is their supremum, as proved in [-@eq-dual]:
+and the norm is their supremum. This is the Hahn--Banach theorem, proved in [-@eq-dual] in finite dimension:
 
 $$
 \|x\| \;=\; \sup_{t \in T}\langle t, x\rangle \qquad\text{for every } x \in \mathbb{R}^d.
@@ -687,21 +687,61 @@ $$
 \Big\|\sum_{i=1}^{N} \varepsilon_i x_i\Big\| \;=\; \sup_{t \in T}\ \sum_{i=1}^{N} \varepsilon_i\,\langle t, x_i\rangle.
 $$ {#eq-bernoulli}
 
-For each $t$, the sum on the right is a Rademacher sum with real coefficients $\langle t, x_i\rangle$. A family of random variables indexed by a set is called a *process*, and a family of Rademacher sums is a *Bernoulli process*: the norm is the supremum of a Bernoulli process over the fixed index set $T$.
+For each $t$, the sum on the right is a Rademacher sum with real coefficients. Write
+
+$$
+B_t \;=\; \sum_{i=1}^{N} \varepsilon_i\,\langle t, x_i\rangle, \qquad t \in T.
+$$
+
+A family of random variables indexed by a set, here $(B_t)_{t \in T}$, is called a *process*, and a family of Rademacher sums is a *Bernoulli process*. The norm of the Rademacher sum is the supremum of this Bernoulli process over the index set $T$:
+
+$$
+\Big\|\sum_{i=1}^{N} \varepsilon_i x_i\Big\| \;=\; \sup_{t \in T} B_t.
+$$
 
 ```{=html}
 <details class="unroll"><summary data-kind="Proof"><span class="t">A norm of a Rademacher sum as the supremum of a Bernoulli process</span><span class="credit">duality between a norm and its dual unit ball</span></summary>
 ```
 
-[The identity.]{.runin} Fix an outcome of the signs and write $x = \sum_{i=1}^{N} \varepsilon_i x_i$. The inner product is linear, so
+[The identity, outcome by outcome.]{.runin} Fix an outcome of the signs. By the linearity of the inner product, for every $t \in T$,
 
 $$
-\langle t, x\rangle \;=\; \sum_{i=1}^{N} \varepsilon_i\,\langle t, x_i\rangle \qquad\text{for every } t \in T,
+\Big\langle t, \sum_{i=1}^{N}\varepsilon_i x_i\Big\rangle \;=\; \sum_{i=1}^{N}\varepsilon_i\,\langle t, x_i\rangle \;=\; B_t.
 $$
 
-and the duality [-@eq-dual] gives $\|x\| = \sup_{t \in T}\langle t, x\rangle$. Taking the supremum of the display over $t$ gives [-@eq-bernoulli], for every outcome of the signs.
+The duality [-@eq-dual], applied to the vector $\sum_{i=1}^{N}\varepsilon_i x_i$, then gives
 
-[The members of the family.]{.runin} The set $T$ is determined by the norm alone and does not depend on the signs. For each $t$, the coefficients $a_i = \langle t, x_i\rangle$ are real numbers, and $\sum_{i=1}^{N} \varepsilon_i a_i$ is a Rademacher sum, the case $d = 1$ of [-@eq-rademacher]. So the right side of [-@eq-bernoulli] is the supremum over $t \in T$ of a family of Rademacher sums.
+$$
+\Big\|\sum_{i=1}^{N}\varepsilon_i x_i\Big\| \;=\; \sup_{t \in T}\Big\langle t, \sum_{i=1}^{N}\varepsilon_i x_i\Big\rangle \;=\; \sup_{t \in T} B_t,
+$$
+
+for every outcome of the signs, which is [-@eq-bernoulli].
+
+[Finite, with no measurability issue.]{.runin} The set $T$ is bounded, by $R$ say, so
+
+$$
+|B_t| \;\le\; \sum_{i=1}^{N}|\langle t, x_i\rangle| \;\le\; R\sum_{i=1}^{N}|x_i| \qquad\text{for every } t \in T,
+$$
+
+and $\sup_t B_t$ is a finite random variable with at most $2^N$ values, one for each outcome of the signs.
+
+[The members of the family.]{.runin} The set $T$ is determined by the norm alone and does not depend on the signs. For fixed $t$, $B_t = \sum_{i=1}^{N}\varepsilon_i a_i$ with the real coefficients $a_i = \langle t, x_i\rangle$, a Rademacher sum, the case $d = 1$ of [-@eq-rademacher]. Since $\mathbb{E}\,\varepsilon_i = 0$ and $\mathbb{E}\,\varepsilon_i\varepsilon_j = \mathbb{1}_{\{i = j\}}$,
+
+$$
+\mathbb{E}\,B_t \;=\; 0, \qquad\qquad \operatorname{Var} B_t \;=\; \sum_{i=1}^{N}\langle t, x_i\rangle^2.
+$$
+
+[The covariance.]{.runin} For two points $s$ and $t$ of $T$, the same two facts give
+
+$$
+\mathbb{E}\,B_s B_t \;=\; \sum_{i,j=1}^{N}\langle s, x_i\rangle\langle t, x_j\rangle\,\mathbb{E}\,\varepsilon_i\varepsilon_j \;=\; \sum_{i=1}^{N}\langle s, x_i\rangle\langle t, x_i\rangle.
+$$
+
+Replace the signs by independent standard Gaussian variables $g_1, \dots, g_N$ and set $W_t = \sum_{i=1}^{N} g_i\langle t, x_i\rangle = \langle t, \sum_{i=1}^{N} g_i x_i\rangle$. The same computation gives $\mathbb{E}\,W_s W_t = \mathbb{E}\,B_s B_t$, so the two processes differ in the law of the noise and not in their covariance. Both have increments of standard deviation
+
+$$
+d(s, t) \;=\; \Big(\sum_{i=1}^{N}\langle s - t, x_i\rangle^2\Big)^{1/2}.
+$$
 
 ```{=html}
 </details>
