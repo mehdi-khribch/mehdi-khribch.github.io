@@ -27,7 +27,28 @@ Only by taking infinitesimally small units for observation (the differential of 
 
 Over the past months I have been learning about convex order, a very rich and exciting topic, and with Badr I have been exploring what can be said with it [@khribch2026bernstein; @khribch2026envelope]. I thought it would be of interest to give some account of it through a series of posts, starting with this one.
 
-Two random vectors can share a mean and still spread differently around it. A convex function charges more for distant values than it saves on nearby ones, so convex order compares spread by asking every convex function at once. For integrable random vectors $X$ and $Y$ in $\mathbb{R}^d$, and convex functions finite on $\mathbb{R}^d$ (conventions that hold throughout), we write [@shakedshanthikumar2007]
+A function $f : \mathbb{R}^d \to \mathbb{R}$ is *convex* when its graph is a bowl: no chord dips below it (@fig-convex).
+
+$$
+f\big(\lambda x + (1-\lambda)\,y\big) \;\le\; \lambda f(x) + (1-\lambda) f(y) \qquad (x, y \in \mathbb{R}^d,\ 0 \le \lambda \le 1).
+$$ {#eq-convex}
+
+![A convex function $f$ and two laws with mean $0$, $X = \pm 1$ and $Y = \pm 2$, each sign with probability $1/2$. A chord lies above the graph and a tangent below it. The midpoint of the chord joining the values of $f$ at the two atoms has height $\mathbb{E}f$: the farther the atoms lie from the mean, the higher the midpoint, and none lies below $f(0)$.](images/fig9_convex.png){#fig-convex width="62%" fig-align="center" fig-alt="A convex curve with two chords, a short one and a long one, and a tangent at the mean; the midpoints of the chords rise with the length of the chord."}
+
+The same bowl has other descriptions, each equivalent to the chord inequality:
+
+$$
+\begin{array}{rcl}
+\text{epigraph} &:& \{(x, r) \in \mathbb{R}^d \times \mathbb{R} : r \ge f(x)\} \quad\text{is a convex set}, \\[2pt]
+\text{tangents} &:& f(x) \;=\; \sup_{q \in \mathbb{R}^d}\big(f(q) + \langle s_q, x - q\rangle\big), \quad s_q \text{ a slope at } q, \\[2pt]
+\text{Jensen} &:& f(\mathbb{E}X) \;\le\; \mathbb{E}f(X) \quad\text{for every integrable } X, \\[2pt]
+\text{curvature} &:& f'' \ge 0 \ \ \big(\nabla^2 f \succeq 0 \text{ in } \mathbb{R}^d\big) \quad\text{when } f \text{ is twice differentiable.}
+\end{array}
+$$
+
+Jensen's inequality for a two-point law is the chord inequality, and a tangent is a supporting hyperplane of the epigraph. Two more facts are used: the sublevel sets $\{f \le r\}$ are convex, and maxima, nonnegative combinations, $f(Ax + b)$ and $\psi(\|x\|)$, with $\|\cdot\|$ a norm and $\psi$ convex and nondecreasing, are again convex.
+
+Two random vectors can share a mean and still spread differently around it, like $X$ and $Y$ in @fig-convex. A convex function charges more for distant values than it saves on nearby ones, so convex order compares spread by asking every convex function at once. For integrable random vectors $X$ and $Y$ in $\mathbb{R}^d$, and convex functions finite on $\mathbb{R}^d$ (conventions that hold throughout), we write [@shakedshanthikumar2007]
 
 $$
 X \le_{\mathrm{cx}} Y \quad\Longleftrightarrow\quad \mathbb{E} f(X) \le \mathbb{E} f(Y) \quad\text{for every convex } f : \mathbb{R}^d \to \mathbb{R}.
@@ -45,15 +66,15 @@ f(x) = (\langle u, x\rangle - t)_+ & \Longrightarrow & \mathbb{E}(\langle u, X\r
 \end{array}
 $$
 
-where $|\cdot|$ is always the Euclidean norm, $\|\cdot\|$ any norm, and $(x)_+ = \max(x, 0)$. One relation, many comparisons: demanding to prove, generous once proved.
+where $|\cdot|$ is always the Euclidean norm, $\|\cdot\|$ any norm, and $(x)_+ = \max(x, 0)$; the exponential tests compare moment generating functions. For instance, if $X \le_{\mathrm{cx}} g$ with $g$ a standard Gaussian variable, then $X$ is centred, has variance at most one, and, by Markov's inequality applied to $e^{\lambda X}$, satisfies $\mathbb{P}(X > t) \le e^{-t^2/2}$ for $t > 0$.
 
-To measure spread we need a yardstick. Tolstoy hoped to reach the laws of history by integrating infinitesimal units. Probabilists settled for less and got more: a sum of many small independent pieces is nearly Gaussian, whatever the pieces, as de Moivre and Laplace first found for coin tosses. The Gaussian is our yardstick, and following Kahane we call a random vector $X$ in $\mathbb{R}^d$ *sub-Gaussian* when each of its projections has a moment generating function below the Gaussian one:
+The yardstick is the Gaussian, the limit of sums of many small independent pieces. Following Kahane, we call a random vector $X$ in $\mathbb{R}^d$ *sub-Gaussian* when each of its projections has a moment generating function below the Gaussian one:
 
 $$
 \mathbb{E}\, e^{\langle \theta, X\rangle} \;\le\; \mathbb{E}\, e^{\langle \theta, G\rangle} \;=\; e^{|\theta|^2/2} \qquad\text{for all } \theta \in \mathbb{R}^d, \qquad G \sim \mathcal{N}(0, I_d).
 $$ {#eq-subg}
 
-Van Handel [-@vanhandel2025] proved that such vectors sit below a stretched Gaussian vector: there is a universal constant $c_G$ such that, for every sub-Gaussian $X$, in every dimension and whatever the dependence between its coordinates,
+Van Handel [-@vanhandel2025] proved that such vectors are dominated in convex order by a stretched Gaussian vector: there is a universal constant $c_G$ such that, for every sub-Gaussian $X$, in every dimension and whatever the dependence between its coordinates,
 
 $$
 X \;\le_{\mathrm{cx}}\; c_G\, G.
@@ -61,7 +82,9 @@ $$
 
 Song and Talagrand [-@songtalagrand2026] then found a very short proof. With Badr we ask the same question with the Gaussian replaced by laws adapted to Bernstein's moment condition or to a general tail; the Gaussian case comes first.
 
-The simplest sub-Gaussian variable is a fair coin $\varepsilon = \pm 1$, a Rademacher variable. Sums of independent signs with vector coefficients are the building block of Ledoux and Talagrand's theory [@ledouxtalagrand1991]: symmetrisation reduces independent sums to them, and their suprema, the Bernoulli processes, are the subject of Talagrand's Bernoulli conjecture, proved by Bednorz and Latała. Gaussian sums dominate Rademacher sums, but the proof leans on independence. A sub-Gaussian vector controls only its projections, its coordinates may depend on each other in any way, and the comparison then needs Talagrand's theory of suprema, since a convex function is a supremum of affine ones.
+The simplest sub-Gaussian variable is a fair coin $\varepsilon = \pm 1$, called a *Rademacher variable*. A sum $\sum_i \varepsilon_i x_i$ of independent coins with fixed vector coefficients is a *Rademacher sum*, and a family of such sums indexed by a set, whose supremum we study, is a *Bernoulli process*. They are the building block of Ledoux and Talagrand's theory [@ledouxtalagrand1991]: symmetrisation, which subtracts an independent copy and inserts random signs, reduces sums of independent centred vectors to them, and Talagrand's Bernoulli conjecture, proved by Bednorz and Latała, describes the size of Bernoulli processes through a Gaussian part and a part of small $\ell^1$ norm.
+
+Gaussian sums dominate Rademacher sums, but the proof leans on independence. A sub-Gaussian vector controls only its projections, its coordinates may depend on each other in any way, and the comparison then needs Talagrand's theory of suprema, since a convex function is a supremum of affine ones.
 
 We follow Song and Talagrand's proof of van Handel's theorem, then find the best constant on the line, which Zhang showed is $\sqrt{\pi/2}$, the factor of the coin.
 
@@ -80,7 +103,7 @@ $$
 
 so $\gamma_d$ is the standard Gaussian measure on $\mathbb{R}^d$, and $\phi$, $\Phi$ and $\bar\Phi$ are the density, distribution function and tail of $g$.
 
-Checking the convex tests one at a time is hopeless; a coupling settles them together. Suppose that $X$ and $Y$ live on one probability space with
+A coupling settles all the convex tests at once. Suppose that $X$ and $Y$ live on one probability space with
 
 $$
 \mathbb{E}[Y \mid X] = X,
@@ -107,7 +130,7 @@ For measures on a compact convex metrisable set the theorem is due to Cartier, F
 :::
 :::
 
-Strassen's theorem trades infinitely many tests for one object. A comparison can be proved by exhibiting a martingale coupling, and the theorem promises that one exists. One coupling serves every convex statistic at once, and it survives the moves we need. A linear map $A$ preserves it,
+By Strassen's theorem, a comparison $X \le_{\mathrm{cx}} Y$ amounts to a martingale coupling of $X$ and $Y$, and one coupling serves every convex statistic at once. It also survives the moves we need. A linear map $A$ preserves it,
 
 $$
 \mathbb{E}[AY \mid AX] \;=\; \mathbb{E}\big[\,\mathbb{E}[AY \mid X] \,\big|\, AX\big] \;=\; AX,
@@ -135,7 +158,7 @@ $$
 
 Coordinate by coordinate, it makes every vector with independent centred coordinates in $[-1,1]$ sub-Gaussian, the coin included.
 
-A centred variable in $[-1,1]$ sits below a coin. An unbounded sub-Gaussian variable sits below no coin, and a Gaussian must take the coin's place. First, the coin itself has to fit below a Gaussian.
+A centred variable in $[-1,1]$ is below a coin in convex order. An unbounded sub-Gaussian variable is below no coin, so a Gaussian must take the coin's place, and the coin itself must first fit below a Gaussian.
 
 ## Rademacher and Gaussian sums
 
@@ -148,7 +171,7 @@ $$
 \end{aligned}
 $$
 
-The first test rules out $g \le_{\mathrm{cx}} \varepsilon$, the second $\varepsilon \le_{\mathrm{cx}} g$. A multiple of $g$ does dominate the coin, and the coupling hides inside $g$. Since $g$ and $-g$ have the same law, $\varepsilon = \operatorname{sgn} g$ is a fair coin independent of the size $|g|$, and $g = \varepsilon|g|$. Averaging out the size leaves the sign:
+The first test rules out $g \le_{\mathrm{cx}} \varepsilon$, the second $\varepsilon \le_{\mathrm{cx}} g$. A multiple of $g$ does dominate the coin. Since $g$ and $-g$ have the same law, $\varepsilon = \operatorname{sgn} g$ is a fair coin independent of the size $|g|$, and $g = \varepsilon|g|$. Averaging out the size leaves the sign:
 
 $$
 \mathbb{E}\Big[\sqrt{\frac{\pi}{2}}\,g \,\Big|\, \varepsilon\Big] \;=\; \sqrt{\frac{\pi}{2}}\;\varepsilon\;\mathbb{E}|g| \;=\; \varepsilon,
@@ -160,7 +183,7 @@ $$
 \varepsilon \;\le_{\mathrm{cx}}\; \sqrt{\frac{\pi}{2}}\; g, \qquad\qquad \sqrt{\frac{\pi}{2}} \approx 1.2533.
 $$ {#eq-coinorder}
 
-@fig-coupling cuts the law of the stretched Gaussian at $0$: each half has mass one half and mean equal to its sign. @fig-anim lets the points travel.
+In @fig-coupling the law of the stretched Gaussian is cut at $0$: each half has mass one half and mean equal to its sign. @fig-anim shows the points moving.
 
 ![The sign coupling. Cut the law of $\sqrt{\pi/2}\,g$ at $0$: each half carries mass $1/2$, and its mean is $+1$ on the right and $-1$ on the left.](images/fig1_coupling.png){#fig-coupling width="62%" fig-align="center" fig-alt="A bell curve split at zero."}
 
@@ -189,7 +212,7 @@ $$ {#eq-rademacher}
 
 Gaussian sums dominate Rademacher sums, for every convex function of the sum.
 
-Symmetrisation carries this to sums of independent vectors [@ledouxtalagrand1991, Lemma 6.3]. Let $\|\cdot\|$ be a norm, $\psi : \mathbb{R}_+ \to \mathbb{R}$ convex and nondecreasing, $X_1, \dots, X_N$ independent, integrable and centred, $X_1', \dots, X_N'$ an independent copy, and $g_1, \dots, g_N$ independent standard Gaussian variables, independent of the $X_i$ and $X_i'$, with $\varepsilon_i = \operatorname{sgn} g_i$. Then
+Symmetrisation carries this to sums of independent vectors [@ledouxtalagrand1991, Lemma 6.3]: subtract an independent copy, which makes the sum symmetric, and insert random signs. Precisely, let $\|\cdot\|$ be a norm, $\psi : \mathbb{R}_+ \to \mathbb{R}$ convex and nondecreasing, $X_1, \dots, X_N$ independent, integrable and centred, $X_1', \dots, X_N'$ an independent copy, and $g_1, \dots, g_N$ independent standard Gaussian variables, independent of the $X_i$ and $X_i'$, with $\varepsilon_i = \operatorname{sgn} g_i$. Then
 
 $$
 \begin{aligned}
@@ -227,19 +250,19 @@ Independence carried every step: couplings built coordinate by coordinate combin
 
 ## Talagrand's suprema
 
-Suprema were already hidden in the coin comparison [-@eq-rademacher]: a norm of a Rademacher sum is the supremum of a Bernoulli process,
+Suprema were already hidden in the coin comparison [-@eq-rademacher]: a norm of a Rademacher sum is the supremum of a family of Rademacher sums indexed by $t$, a Bernoulli process,
 
 $$
 \Big\|\sum_{i=1}^{N} \varepsilon_i x_i\Big\| \;=\; \sup_{t \in T}\ \sum_{i=1}^{N} \varepsilon_i\,\langle t, x_i\rangle,
 $$
 
-where $T$ is the dual unit ball of the norm, described in [-@eq-dual] below. For sub-Gaussian vectors, the comparison of such suprema with Gaussian ones is the one deep input of Song and Talagrand's proof of van Handel's theorem: there is a universal constant $L_0$ such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$,
+where $T$ is the dual unit ball of the norm, described in [-@eq-dual] below. Learning theory calls the expected supremum of such a family a *Rademacher complexity*, and a *Gaussian complexity* when the signs are replaced by Gaussian variables. For sub-Gaussian vectors, the comparison of such suprema with Gaussian ones is the one deep input of Song and Talagrand's proof of van Handel's theorem: there is a universal constant $L_0$ such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$,
 
 $$
 \mathbb{E}\|X\| \;\le\; L_0\,\mathbb{E}\|G\| \qquad\text{for every seminorm } \|\cdot\| \text{ on } \mathbb{R}^d.
 $$ {#eq-seminorm}
 
-Talagrand's theory proves it in two halves: chaining bounds $\mathbb{E}\|X\|$ by a functional $\gamma_2$ of the dual unit ball alone, and the majorizing measure theorem bounds $\mathbb{E}\|G\|$ below by the same functional.
+Talagrand's theory proves it in two halves: chaining, which approximates each point of the dual unit ball by a chain of ever closer points, bounds $\mathbb{E}\|X\|$ above by a functional $\gamma_2$ of that ball alone, and the majorizing measure theorem bounds $\mathbb{E}\|G\|$ below by the same functional.
 
 [Sub-Gaussian vectors.]{.runin} Van Handel uses an alternative definition [@vanhandel2025], centred vectors with Gaussian tails,
 
@@ -435,7 +458,7 @@ $$
 \end{aligned}
 $$
 
-Hence $\gamma_2(T) < 17$, and chaining [-@eq-chain] below bounds the expected supremum by $85$ for every $d$: a poor constant next to $2.5$, but one that does not grow. The shells are the shares, made into partitions.
+Hence $\gamma_2(T) < 17$, and chaining [-@eq-chain] below bounds the expected supremum by $85$ for every $d$: a poor constant next to $2.5$, but one that does not grow.
 
 ### Chaining and its converse
 
@@ -489,7 +512,7 @@ $$
 \mathbb{E}\max_{t \in H}\langle t, G\rangle \;\ge\; \frac{\eta}{L}\sqrt{\log N},
 $$
 
-by comparison with $N$ independent Gaussian variables of variance $\eta^2/2$, whose increments are smaller: a centred Gaussian process with larger increments has a larger expected supremum, by the Sudakov--Fernique inequality [@vershynin2018, Theorems 7.2.11 and 7.4.1]. With $N = 2^{2^n}$ the gain is $\eta\,2^{n/2}$, up to a constant: the weight of [-@eq-gamma2] returns, now as a gain. Talagrand's partitioning theorem glues the scales: Gaussian concentration lets the gains of successive scales add up, and a greedy admissible sequence makes them pay for the sum in [-@eq-gamma2] [@talagrand2021, Theorem 2.9.1 and Sections 2.8 to 2.10]. For the full story, Siva Balakrishnan's CMU lecture [Chaining and covering](https://www.stat.cmu.edu/~siva/teaching/738/lec8.pdf) proves Dudley's bound in four pages, and van Handel's [Probability in High Dimension](https://web.math.princeton.edu/~rvan/APC550.pdf) (chapters 5 and 6) and Tropp's [Caltech notes](https://tropp.caltech.edu/notes/Tro21-Probability-High-LN-corr.pdf) (lectures 12 to 14) go on to generic chaining and majorizing measures.
+by comparison with $N$ independent Gaussian variables of variance $\eta^2/2$, whose increments are smaller: a centred Gaussian process with larger increments has a larger expected supremum, by the Sudakov--Fernique inequality [@vershynin2018, Theorems 7.2.11 and 7.4.1]. With $N = 2^{2^n}$ the gain is $\eta\,2^{n/2}$, up to a constant: the weight $2^{n/2}$ of [-@eq-gamma2] appears again, now as a gain. Talagrand's partitioning theorem combines the scales: Gaussian concentration lets the gains of successive scales add up, and a greedy admissible sequence makes their total comparable to the sum in [-@eq-gamma2] [@talagrand2021, Theorem 2.9.1 and Sections 2.8 to 2.10]. For the full story, Siva Balakrishnan's CMU lecture [Chaining and covering](https://www.stat.cmu.edu/~siva/teaching/738/lec8.pdf) proves Dudley's bound in four pages, and van Handel's [Probability in High Dimension](https://web.math.princeton.edu/~rvan/APC550.pdf) (chapters 5 and 6) and Tropp's [Caltech notes](https://tropp.caltech.edu/notes/Tro21-Probability-High-LN-corr.pdf) (lectures 12 to 14) go on to generic chaining and majorizing measures.
 
 Fernique's 1974 lectures [@fernique1975] conjectured that majorizing measures are sharp for every Gaussian process. Once Talagrand tried the right direct approach, "it was a matter of 3 days to prove Fernique's conjecture" [@talagrand2021, p. 85]. His book is dedicated to Fernique, who "never got the recognition he deserved".
 
@@ -552,7 +575,7 @@ $$ {#eq-thm}
 Universal means that $c_G$ depends neither on $d$, nor on $X$, nor on $f$.
 :::
 
-Symmetrisation [-@eq-symm] needs independent summands, reaches only the statistics $\psi(\|\cdot\|)$, and compares with a vector that is Gaussian only given the $X_i$. Theorem 3 needs no independence, reaches every convex statistic, and compares with $G$ itself. Van Handel's proof, for centred vectors with Gaussian tails, goes by duality from a comparison principle of Liu [@vanhandel2025; @liu2025]; we follow the very short proof of Song and Talagrand [@songtalagrand2026]. From [-@eq-seminorm] on we prove every step, quoting only Gaussian isoperimetry, the Hahn--Banach theorem behind [-@eq-dual], and the standard fact that a convex function on $\mathbb{R}^d$ has a subgradient at every point and is Lipschitz on every ball. The deep input is the lower bound of Theorem 2, which enters through [-@eq-seminorm].
+Symmetrisation [-@eq-symm] needs independent summands, reaches only the statistics $\psi(\|\cdot\|)$, and compares with a vector that is Gaussian only given the $X_i$. Theorem 3 needs no independence, reaches every convex statistic, and compares with $G$ itself. Van Handel's proof, for centred vectors with Gaussian tails, goes by duality from a comparison principle of Liu [@vanhandel2025; @liu2025]; we follow the very short proof of Song and Talagrand [@songtalagrand2026]. From [-@eq-seminorm] on we prove every step, quoting only Gaussian isoperimetry, the Hahn--Banach theorem behind [-@eq-dual], and the standard fact that a convex function on $\mathbb{R}^d$ has a subgradient at every point and is Lipschitz on every ball.
 
 Theorem 3 closes a chain that starts with Hoeffding's chord and continues with the coin:
 
@@ -588,7 +611,7 @@ and each $c_G\,G_j$ is $G_j$ added to itself $c_G$ times, so every sub-Gaussian 
 
 ### From seminorms to convex functions
 
-[The route.]{.runin} The proof climbs three rungs, [-@eq-seminorm], Lemma 4 below and Theorem 3, each reduced to the one before:
+[The route.]{.runin} The proof has three steps, [-@eq-seminorm], Lemma 4 below and Theorem 3, each reduced to the one before:
 
 $$
 \begin{aligned}
@@ -676,7 +699,7 @@ $$
 \end{aligned}
 $$
 
-once $M\delta^2 \ge \max(8\,v_G, 4\,v_X)$, which fixes $M$. Expectations have become typical values, by the integration of small units that Tolstoy recommends for history.
+once $M\delta^2 \ge \max(8\,v_G, 4\,v_X)$, which fixes $M$. Averaging over $M$ copies has turned expectations into typical values.
 
 [A convex set of large Gaussian mass.]{.runin} The sublevel set
 
@@ -826,7 +849,7 @@ $$
 and no smaller constant works.
 :::
 
-Zhang's proof fixes a threshold, moves $X$ down to a law with two atoms, and sets two limits on the upper atom against each other: the moment generating function caps it, and domination by a stretched Gaussian allows it up to a tangent. We prove every step but one analytic inequality of Zhang, Lemma 6 below, which we quote.
+Zhang's proof fixes a threshold, moves $X$ down to a law with two atoms, and compares two limits on the upper atom: the moment generating function caps it, and domination by a stretched Gaussian allows it up to a tangent. We prove every step but one analytic inequality of Zhang, Lemma 6 below, which we quote.
 
 On the line, convex order reduces to one family of tests, the hinges $x \mapsto (x - t)_+$. We write the *stop-loss function* of an integrable variable $X$ as
 
@@ -1030,7 +1053,7 @@ $$
 
 The proof meets two couplings. The first is built by hand: conditioning on the side of the threshold, a martingale coupling that moves $X$ down to two points and turns every convex test into one inequality between numbers. The second is the coupling above, and it is not built at all; Theorem 1 provides it. For the coin it is the sign coupling [-@eq-coin], and there it is extremal: the coin puts mass $1/2$ above $0$, where Lemma 6 is an equality and the curves of @fig-stoploss touch.
 
-The line is generous twice: hinges decide convex order, and two points are the worst case at each threshold. The plane grants neither, and the constant moves. Zhang proved that $c_{\mathrm{mgf}}$ jumps between the line and the plane, and left its value in the plane open; it cannot decrease with $d$, since $X \mapsto (X, 0)$ sends sub-Gaussian vectors of $\mathbb{R}^d$ to sub-Gaussian vectors of $\mathbb{R}^{d+1}$ and a comparison with $cG$ restricts to the first $d$ coordinates:
+On the line two facts help: hinges decide convex order, and two-point laws are the worst case at each threshold. The plane has neither property, and the constant changes. Zhang proved that $c_{\mathrm{mgf}}$ jumps between the line and the plane, and left its value in the plane open; it cannot decrease with $d$, since $X \mapsto (X, 0)$ sends sub-Gaussian vectors of $\mathbb{R}^d$ to sub-Gaussian vectors of $\mathbb{R}^{d+1}$ and a comparison with $cG$ restricts to the first $d$ coordinates:
 
 $$
 c_{\mathrm{mgf}}(1) \;=\; \sqrt{\frac{\pi}{2}} \;\approx\; 1.2533 \;<\; \frac{8}{9}\sqrt{\pi\log 2} \;\approx\; 1.3117 \;\le\; c_{\mathrm{mgf}}(2) \;\le\; \sup_{d \ge 1}\, c_{\mathrm{mgf}}(d) \;\le\; c_G.
