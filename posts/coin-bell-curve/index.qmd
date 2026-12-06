@@ -665,35 +665,182 @@ $$
 \mathbb{E}\,\Big\|\sum_{i=1}^{N} X_i\Big\|^p \;\le\; (2\pi)^{p/2}\, \mathbb{E}\,\Big\|\sum_{i=1}^{N} g_i X_i\Big\|^p, \qquad \sum_{i=1}^{N} g_i X_i \;\Big|\; X_1, \dots, X_N \;\sim\; \mathcal{N}\Big(0, \sum_{i=1}^{N} X_i X_i^{\top}\Big).
 $$
 
-Independence was used at every step: couplings built coordinate by coordinate combine into one coupling of the whole vector. A sub-Gaussian vector [-@eq-subg] with dependent coordinates offers no such coordinatewise construction; the coupling exists, by Theorem 3 and Theorem 1, but it is not built by hand.
+Independence was used at every step: couplings built coordinate by coordinate combine into one coupling of the whole vector. A sub-Gaussian vector [-@eq-subg] has no such structure, since its coordinates may depend on each other in any way. The comparison with a Gaussian vector remains true for it: this is van Handel's theorem (Theorem 3), and by Strassen's theorem it provides a coupling that no coordinatewise construction can build by hand. What replaces independence is the size of suprema, which Talagrand's theory of Gaussian processes decides.
 
 ## Suprema of sub-Gaussian vectors
 
-A norm of a Rademacher sum is already a supremum, as in the coin comparison [-@eq-rademacher]: it is the supremum over $t$ of a family of Rademacher sums, a Bernoulli process,
+The statistics in [-@eq-symm] are norms, and a norm is a supremum: it is the largest of the linear functions it dominates. Let $T$ be the set of all $t$ in $\mathbb{R}^d$ with $\langle t, y\rangle \le \|y\|$ for every $y$, the *dual unit ball* of the norm. Then $\|x\| = \sup_{t \in T}\langle t, x\rangle$ for every $x$, as proved in [-@eq-dual], and for a Rademacher sum
 
 $$
-\Big\|\sum_{i=1}^{N} \varepsilon_i x_i\Big\| \;=\; \sup_{t \in T}\ \sum_{i=1}^{N} \varepsilon_i\,\langle t, x_i\rangle,
+\Big\|\sum_{i=1}^{N} \varepsilon_i x_i\Big\| \;=\; \sup_{t \in T}\ \sum_{i=1}^{N} \varepsilon_i\,\langle t, x_i\rangle.
+$$ {#eq-bernoulli}
+
+For each $t$, the sum on the right is a Rademacher sum with real coefficients $\langle t, x_i\rangle$. A family of random variables indexed by a set is called a *process*, and a family of Rademacher sums is a *Bernoulli process*: the norm is the supremum of a Bernoulli process over the fixed index set $T$.
+
+```{=html}
+<details class="unroll"><summary data-kind="Proof"><span class="t">A norm of a Rademacher sum as the supremum of a Bernoulli process</span><span class="credit">duality between a norm and its dual unit ball</span></summary>
+```
+
+[The identity.]{.runin} Fix an outcome of the signs and write $x = \sum_{i=1}^{N} \varepsilon_i x_i$. The inner product is linear, so
+
+$$
+\langle t, x\rangle \;=\; \sum_{i=1}^{N} \varepsilon_i\,\langle t, x_i\rangle \qquad\text{for every } t \in T,
 $$
 
-where $T$ is the dual unit ball of the norm, described in [-@eq-dual]. Learning theory calls the expected supremum of such a family, up to normalisation, a *Rademacher complexity*, and a *Gaussian complexity* when the signs are replaced by Gaussian variables. Song and Talagrand's proof of van Handel's theorem rests on one deep input, a comparison of suprema of sub-Gaussian vectors with Gaussian ones: there is a universal constant $L_0$ such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$,
+and the duality [-@eq-dual] gives $\|x\| = \sup_{t \in T}\langle t, x\rangle$. Taking the supremum of the display over $t$ gives [-@eq-bernoulli], for every outcome of the signs.
+
+[The members of the family.]{.runin} The set $T$ is determined by the norm alone and does not depend on the signs. For each $t$, the coefficients $a_i = \langle t, x_i\rangle$ are real numbers, and $\sum_{i=1}^{N} \varepsilon_i a_i$ is a Rademacher sum, the case $d = 1$ of [-@eq-rademacher]. So the right side of [-@eq-bernoulli] is the supremum over $t \in T$ of a family of Rademacher sums.
+
+```{=html}
+</details>
+```
+
+Learning theory reads this supremum as a measure of size. As $t$ runs over $T$, the coefficients form a set of vectors
+
+$$
+A \;=\; \Big\{\big(\langle t, x_1\rangle, \dots, \langle t, x_N\rangle\big) \;:\; t \in T\Big\} \;\subset\; \mathbb{R}^N,
+$$
+
+and the supremum is the largest correlation between a vector of $A$ and the noise $\varepsilon = (\varepsilon_1, \dots, \varepsilon_N)$:
+
+$$
+\Big\|\sum_{i=1}^{N} \varepsilon_i x_i\Big\| \;=\; \sup_{a \in A}\, \langle a, \varepsilon\rangle.
+$$
+
+Its expectation, the *Rademacher complexity* of $A$, is large when $A$ is rich enough to follow random noise. In statistical learning, $A$ is the set of values $(f(Z_1), \dots, f(Z_N))$ taken on a sample by the functions $f$ of a class, and symmetrisation shows that the deviations between empirical averages and expectations, uniformly over the class, are controlled by this complexity [@wainwright2019, Chapter 4]: a class that cannot follow noise generalises.
+
+Replacing the signs by independent standard Gaussian variables $g = (g_1, \dots, g_N)$ gives the *Gaussian complexity* of $A$, and the coin comparison orders the two. A supremum of linear functions is a convex function of the vector, so [-@eq-coinvec] gives
+
+$$
+\mathbb{E}\sup_{a \in A}\langle a, \varepsilon\rangle \;\le\; \sqrt{\frac{\pi}{2}}\;\mathbb{E}\sup_{a \in A}\langle a, g\rangle.
+$$
+
+The converse holds only up to a factor of order $\sqrt{\log N}$, which the $N$ unit vectors of $\mathbb{R}^N$ attain: their Rademacher complexity is at most $1$ and their Gaussian complexity is of order $\sqrt{\log N}$ [@wainwright2019, Chapter 5]. Up to a constant, the Gaussian complexity is thus the larger of the two, and it is the one that can be computed: Talagrand's majorizing measure theorem (Theorem 2) bounds it above and below, up to universal constants, by a functional $\gamma_2(A)$ of the geometry of $A$ alone.
+
+A vector of independent signs is the simplest sub-Gaussian vector, and the coin comparison puts its complexity below the Gaussian one, up to a constant. For a general sub-Gaussian vector $X$, Song and Talagrand's short proof of van Handel's theorem rests on one deep input, the same comparison of suprema: there is a universal constant $L_0$ such that, for every sub-Gaussian $X$ in $\mathbb{R}^d$,
 
 $$
 \mathbb{E}\|X\| \;\le\; L_0\,\mathbb{E}\|G\| \qquad\text{for every seminorm } \|\cdot\| \text{ on } \mathbb{R}^d.
 $$ {#eq-seminorm}
 
-Talagrand's theory proves it in two halves. Chaining, which approximates each point of the dual unit ball by a chain of ever closer points, bounds $\mathbb{E}\|X\|$ above by a functional $\gamma_2$ of that ball alone. The majorizing measure theorem bounds $\mathbb{E}\|G\|$ below by the same functional.
+A seminorm is the supremum of the linear functions over its dual unit ball, so this says that, for every symmetric set of directions, the complexity of $X$ is at most $L_0$ times that of the Gaussian vector $G$.
+
+Talagrand's theory proves [-@eq-seminorm] by sandwiching both sides between the same number $\gamma_2(T)$, which measures how $T$ can be covered by finitely many pieces at every scale. Up to universal constants,
+
+$$
+\mathbb{E}\|X\| \;\lesssim\; \gamma_2(T) \;\lesssim\; \mathbb{E}\|G\|.
+$$
+
+[The upper half, chaining.]{.runin} Each point of $T$ is written as the end of a chain of ever closer points, so that the supremum becomes a sum over scales of increments, and a union bound controls the increments at each scale. At scale $n$ there are at most $2^{2^{n+1}}$ of them, and the union bound costs a factor of order $2^{n/2}$ times their length.
+
+[The lower half, majorizing measures.]{.runin} For $G$ this union bound is sharp, and the majorizing measure theorem (Theorem 2) shows that the lower bounds of successive scales add up to $\gamma_2(T)$.
 
 [Sub-Gaussian vectors.]{.runin} Van Handel uses an alternative definition [@vanhandel2025], centred vectors with Gaussian tails,
 
 $$
-\mathbb{P}\big(|\langle v, X\rangle| > x\big) \;\le\; 2e^{-x^2/2} \qquad\text{for all } x \ge 0 \text{ and } v \in S^{d-1},
+\mathbb{P}\big(|\langle v, X\rangle| > x\big) \;\le\; 2e^{-x^2/2} \qquad\text{for all } x \ge 0 \text{ and } v \in S^{d-1}.
 $$
 
-implied by [-@eq-subg] with the same constant, by Chernoff's bound, and implying [-@eq-subg] for a universal multiple of $X$. The vector $G$ is sub-Gaussian, with equality in [-@eq-subg]. Expanding both sides of [-@eq-subg] at $\lambda\theta$ to second order as $\lambda \to 0$, which the finite moment generating function allows, shows that every sub-Gaussian vector is centred, with projections no more spread than those of $G$:
+It is implied by [-@eq-subg] with the same constant, and it implies [-@eq-subg] for a universal multiple of $X$. The other usual descriptions, the growth of the moments and the integrability of $e^{\langle v, X\rangle^2/K^2}$, are equivalent up to constants as well. The proofs, in dimension one, close a cycle of four implications.
+
+```{=html}
+<details class="unroll"><summary data-kind="Proof"><span class="t">Four descriptions of a sub-Gaussian variable, in dimension one</span><span class="credit">Chernoff's bound, after Vershynin (2018), Proposition 2.5.2</span></summary>
+```
+
+[The four properties.]{.runin} For a centred real random variable $Z$, consider
+
+$$
+\begin{aligned}
+&\text{(M)} \quad \mathbb{E}\,e^{\lambda Z} \;\le\; e^{\lambda^2/2} \quad\text{for all real } \lambda, \\
+&\text{(T)} \quad \mathbb{P}\big(|Z| > x\big) \;\le\; 2e^{-x^2/2} \quad\text{for all } x \ge 0, \\
+&\text{(P)} \quad \mathbb{E}|Z|^p \;\le\; 2^{p/2+1}\,\Gamma\big(p/2 + 1\big) \quad\text{for all } p > 0, \\
+&\text{(O)} \quad \mathbb{E}\,e^{Z^2/6} \;\le\; 2.
+\end{aligned}
+$$
+
+The moments in (P) grow like $\sqrt{p}$, as for a Gaussian variable. Each property implies the next, and (O) implies (M) with a larger constant.
+
+[(M) implies (T): Chernoff's bound.]{.runin} For $x \ge 0$ and $\lambda > 0$, Markov's inequality applied to $e^{\lambda Z}$ gives
+
+$$
+\mathbb{P}(Z > x) \;\le\; e^{-\lambda x}\,\mathbb{E}\,e^{\lambda Z} \;\le\; e^{-\lambda x + \lambda^2/2} \;=\; e^{-x^2/2} \qquad\text{for } \lambda = x.
+$$
+
+The variable $-Z$ satisfies (M) as well, so $\mathbb{P}(Z < -x) \le e^{-x^2/2}$, and the two bounds add up to (T).
+
+[(T) implies (P): integrating the tail.]{.runin} With the substitution $s = x^2/2$, which turns the integral into a Gamma integral,
+
+$$
+\mathbb{E}|Z|^p \;=\; \int_0^\infty p\,x^{p-1}\,\mathbb{P}(|Z| > x)\,dx \;\le\; 2p\int_0^\infty x^{p-1}e^{-x^2/2}\,dx \;=\; 2^{p/2+1}\,\Gamma\big(p/2 + 1\big).
+$$
+
+[(P) implies (O): summing the series.]{.runin} For $p = 2m$, (P) reads $\mathbb{E}\,Z^{2m} \le 2^{m+1}\,m!$, and
+
+$$
+\mathbb{E}\,e^{Z^2/6} \;=\; 1 + \sum_{m \ge 1}\frac{\mathbb{E}\,Z^{2m}}{6^m\,m!} \;\le\; 1 + 2\sum_{m \ge 1} 3^{-m} \;=\; 2.
+$$
+
+[(O) implies (M) with a larger constant.]{.runin} We use the elementary inequality $e^y \le y + e^{y^2}$, valid for every real $y$. For $y \le 1$, $e^y \le 1 + y + y^2$, because $(e^y - 1 - y)/y^2$ is increasing in $y$ with value $e - 2 < 1$ at $y = 1$, and $1 + y^2 \le e^{y^2}$. For $y > 1$, $e^y \le e^{y^2}$. Since $Z$ is centred, taking $y = \lambda Z$ gives
+
+$$
+\mathbb{E}\,e^{\lambda Z} \;\le\; \mathbb{E}\,e^{\lambda^2 Z^2}.
+$$
+
+For $|\lambda| \le 1/\sqrt{6}$, Jensen's inequality for the concave function $s \mapsto s^{6\lambda^2}$ gives
+
+$$
+\mathbb{E}\,e^{\lambda^2 Z^2} \;=\; \mathbb{E}\Big(e^{Z^2/6}\Big)^{6\lambda^2} \;\le\; \Big(\mathbb{E}\,e^{Z^2/6}\Big)^{6\lambda^2} \;\le\; 2^{6\lambda^2} \;\le\; e^{6\lambda^2}.
+$$
+
+For $|\lambda| > 1/\sqrt{6}$, the inequality $\lambda Z \le 3\lambda^2 + Z^2/12$ and Jensen's inequality with the exponent $1/2$ give
+
+$$
+\mathbb{E}\,e^{\lambda Z} \;\le\; e^{3\lambda^2}\,\mathbb{E}\,e^{Z^2/12} \;\le\; e^{3\lambda^2}\Big(\mathbb{E}\,e^{Z^2/6}\Big)^{1/2} \;\le\; e^{3\lambda^2}\sqrt{2} \;\le\; e^{6\lambda^2},
+$$
+
+since $\sqrt{2} \le e^{1/2} \le e^{3\lambda^2}$. Hence $\mathbb{E}\,e^{\lambda Z} \le e^{12\lambda^2/2}$ for every $\lambda$, which is (M) for $Z/\sqrt{12}$.
+
+[Vectors.]{.runin} For a vector $X$ and a unit vector $u$, apply the four properties to $Z = \langle u, X\rangle$. Every $\theta \in \mathbb{R}^d$ is a real multiple $\lambda u$ of a unit vector, and $\mathbb{E}\,e^{\langle \theta, X\rangle} = \mathbb{E}\,e^{\lambda \langle u, X\rangle}$. So the Gaussian tails for all unit vectors give $\mathbb{E}\,e^{\langle \theta, X\rangle} \le e^{12|\theta|^2/2}$, that is [-@eq-subg] for $X/\sqrt{12}$, while [-@eq-subg] gives the Gaussian tails with the same constant, by the first implication.
+
+```{=html}
+</details>
+```
+
+The vector $G$ is sub-Gaussian, with equality in [-@eq-subg], and every sub-Gaussian vector is centred, with projections no more spread than those of $G$:
 
 $$
 \mathbb{E}\langle \theta, X\rangle \;=\; 0, \qquad\qquad \operatorname{Var}\langle \theta, X\rangle \;\le\; |\theta|^2 \qquad\text{for all } \theta \in \mathbb{R}^d.
 $$
+
+```{=html}
+<details class="unroll"><summary data-kind="Proof"><span class="t">The Gaussian vector, and the first two moments</span><span class="credit">completing the square, Taylor expansion at zero</span></summary>
+```
+
+[The Gaussian.]{.runin} The variable $\langle \theta, G\rangle$ has the law $\mathcal{N}(0, |\theta|^2)$, and completing the square gives
+
+$$
+\mathbb{E}\,e^{\langle \theta, G\rangle} \;=\; \int_{-\infty}^{\infty} e^{|\theta| x}\,\frac{e^{-x^2/2}}{\sqrt{2\pi}}\,dx \;=\; e^{|\theta|^2/2}\int_{-\infty}^{\infty} \frac{e^{-(x - |\theta|)^2/2}}{\sqrt{2\pi}}\,dx \;=\; e^{|\theta|^2/2},
+$$
+
+so [-@eq-subg] holds with equality.
+
+[Expansion at zero.]{.runin} Let $X$ satisfy [-@eq-subg], fix $\theta$, and write $Z = \langle \theta, X\rangle$. The moment generating function of $Z$ is finite at every $\lambda$, so $Z$ has moments of every order and
+
+$$
+\mathbb{E}\,e^{\lambda Z} \;=\; 1 + \lambda\,\mathbb{E} Z + \frac{\lambda^2}{2}\,\mathbb{E} Z^2 + o(\lambda^2) \qquad (\lambda \to 0).
+$$
+
+Inequality [-@eq-subg] at $\lambda\theta$ then reads
+
+$$
+1 + \lambda\,\mathbb{E} Z + \frac{\lambda^2}{2}\,\mathbb{E} Z^2 + o(\lambda^2) \;\le\; 1 + \frac{\lambda^2}{2}\,|\theta|^2 .
+$$
+
+Dividing by $\lambda > 0$ and letting $\lambda \downarrow 0$ gives $\mathbb{E} Z \le 0$. Dividing by $\lambda < 0$, which reverses the inequality, and letting $\lambda \uparrow 0$ gives $\mathbb{E} Z \ge 0$. So $\mathbb{E} Z = 0$. Subtracting $1$ from both sides and dividing by $\lambda^2/2$ then leaves $\mathbb{E} Z^2 \le |\theta|^2 + o(1)$, whence $\mathbb{E} Z^2 \le |\theta|^2$ as $\lambda \to 0$. Since $Z$ is centred, this is $\operatorname{Var}\langle \theta, X\rangle \le |\theta|^2$.
+
+```{=html}
+</details>
+```
 
 ### Seminorms as suprema
 
@@ -703,19 +850,44 @@ $$
 \|x\|_T \;=\; \sup_{t \in T}\langle t, x\rangle.
 $$
 
-It is finite, and
+It is finite, *positively homogeneous* and subadditive, hence convex, and when $T = -T$ it is a *seminorm*, a norm allowed to vanish at nonzero points.
+
+```{=html}
+<details class="unroll"><summary data-kind="Proof"><span class="t">Why $\|\cdot\|_T$ is convex, and a seminorm when $T$ is symmetric</span></summary>
+```
+
+[Finite.]{.runin} Let $R$ be the supremum of $|t|$ over $T$, finite because $T$ is bounded. By the Cauchy--Schwarz inequality $|\langle t, x\rangle| \le R\,|x|$ for every $t \in T$, so $\|x\|_T$ is a real number, at most $R\,|x|$ in absolute value, and $\|0\|_T = 0$.
+
+[Homogeneity and subadditivity.]{.runin} For $\lambda \ge 0$ and for $x, y$ in $\mathbb{R}^d$,
 
 $$
 \begin{aligned}
-\|\lambda x\|_T &= \sup_{t \in T}\lambda\langle t, x\rangle \;=\; \lambda\,\|x\|_T \qquad (\lambda \ge 0), \\
-\|x + y\|_T &= \sup_{t \in T}\big(\langle t, x\rangle + \langle t, y\rangle\big) \;\overset{(a)}{\le}\; \|x\|_T + \|y\|_T, \\
-\|{-x}\|_T &= \sup_{t \in T}\langle -t, x\rangle \;\overset{(b)}{=}\; \|x\|_T \qquad (T = -T),
+\|\lambda x\|_T &= \sup_{t \in T}\lambda\langle t, x\rangle \;=\; \lambda\,\|x\|_T, \\
+\|x + y\|_T &= \sup_{t \in T}\big(\langle t, x\rangle + \langle t, y\rangle\big) \;\overset{(a)}{\le}\; \|x\|_T + \|y\|_T,
 \end{aligned}
 $$
 
-where (a) bounds each term by its supremum and (b) holds because $-t$ runs over $T$ as $t$ does. The first two lines make $\|\cdot\|_T$ *positively homogeneous* and subadditive, hence convex. With the third, when $T = -T$, it is a *seminorm*, a norm allowed to vanish at nonzero points.
+where (a) bounds each term by its supremum.
 
-Conversely, every seminorm $\|\cdot\|$ on $\mathbb{R}^d$ is of this form, with $T$ its *dual unit ball*
+[Convexity.]{.runin} The two properties give, for $s \in [0, 1]$,
+
+$$
+\big\|(1 - s)\,x + s\,y\big\|_T \;\le\; \big\|(1 - s)\,x\big\|_T + \|s\,y\|_T \;=\; (1 - s)\,\|x\|_T + s\,\|y\|_T.
+$$
+
+[Symmetric sets.]{.runin} When $T = -T$, the point $-t$ runs over $T$ as $t$ does, so
+
+$$
+\|{-x}\|_T \;=\; \sup_{t \in T}\langle -t, x\rangle \;=\; \sup_{t \in T}\langle t, x\rangle \;=\; \|x\|_T.
+$$
+
+For $\lambda < 0$ this gives $\|\lambda x\|_T = |\lambda|\,\|{-x}\|_T = |\lambda|\,\|x\|_T$, and subadditivity gives $2\,\|x\|_T \ge \|x\|_T + \|{-x}\|_T \ge \|0\|_T = 0$. So $\|\cdot\|_T$ is nonnegative, homogeneous for every real $\lambda$, and subadditive: a seminorm.
+
+```{=html}
+</details>
+```
+
+Conversely, every seminorm $\|\cdot\|$ on $\mathbb{R}^d$ is of this form, with $T$ its dual unit ball
 
 $$
 T \;=\; \big\{\, t \in \mathbb{R}^d \;:\; \langle t, y\rangle \le \|y\| \text{ for every } y \in \mathbb{R}^d \,\big\}.
