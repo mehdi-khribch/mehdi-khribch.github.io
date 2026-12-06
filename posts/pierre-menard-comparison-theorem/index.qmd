@@ -1961,7 +1961,7 @@ $$
 c_{\mathrm{mgf}}(d) \;\le\; c_G.
 $$
 
-The coin is sub-Gaussian by Hoeffding's lemma, so ([-@eq-sharp]) bounds $c_{\mathrm{mgf}}(1)$ from below by $\sqrt{\pi/2}$, and Zhang proved that the coin is the worst case [@zhang2026]. For van Handel's tail definition, Davis and Power found the corresponding best constant on the line, about $2.30952$ [@davispower2026].
+[Theorem 3](#theorem-comparison) gives a universal constant but not its value. On the line the value is known, and the simplest sub-Gaussian variable attains it: the coin is sub-Gaussian by Hoeffding's lemma, so ([-@eq-sharp]) bounds $c_{\mathrm{mgf}}(1)$ from below by $\sqrt{\pi/2}$, and Zhang proved that the coin is the worst case [@zhang2026]. For van Handel's tail definition, Davis and Power found the corresponding best constant on the line, about $2.30952$ [@davispower2026].
 
 ::: {#theorem-sharp .callout-note appearance="simple" icon=false}
 ## Theorem 5 (sharp constant in dimension one; Zhang, 2026)
@@ -1972,7 +1972,7 @@ $$
 and no smaller constant works.
 :::
 
-Zhang's proof fixes a threshold, moves $X$ down in convex order to a two-atom law, and compares two bounds on its upper atom: sub-Gaussianity caps it, and domination by a stretched Gaussian allows it up to a tangent. The best constant is the largest ratio of the two. We prove every step except Zhang's analytic inequality, [Lemma 6](#lemma-zhang), which we admit.
+Zhang's proof fixes a threshold, moves $X$ down in convex order to a two-atom law, and compares two bounds on its upper atom: sub-Gaussianity caps it, and domination by a stretched Gaussian allows it up to a tangent. The best constant is the largest ratio of the two. The idea is that a threshold measures only the mass above it and where that mass sits on average, so the worst case is a two-point law whose upper atom lies as far out as sub-Gaussianity allows; the stretched Gaussian has to cover that atom at every level of mass $p$, and Zhang's inequality says that the cover is tightest at $p = 1/2$, the level of the coin. We prove every step except Zhang's analytic inequality, [Lemma 6](#lemma-zhang), which we admit.
 
 On the line, convex order reduces to one family of tests, the hinges
 
@@ -1995,7 +1995,7 @@ $$ {#eq-stoploss}
 @fig-stoploss draws the stop-loss curve of the coin under that of $\sqrt{\pi/2}\,g$, as ([-@eq-coinorder]) and ([-@eq-stoploss]) require. The curves meet at $t = 0$, where
 
 $$
-S_\varepsilon(0) \;=\; \frac{1}{2} \;=\; S_{\sqrt{\pi/2}\,g}(0), \qquad\qquad S_g(0) \;=\; \phi(0) \;=\; \frac{1}{\sqrt{2\pi}} \;\approx\; 0.399 \;<\; \frac{1}{2},
+S_\varepsilon(0) \;=\; \frac{1}{2} \;=\; S_{\sqrt{\pi/2}\,g}(0), \qquad\qquad S_g(0) \;=\; \phi(0) \;=\; \frac{1}{\sqrt{2\pi}} \;\approx\; 0.399 \;<\; \frac{1}{2}.
 $$
 
 This is the test of ([-@eq-sharp]). For a centred $X$ the positive and negative parts have the same mean, $\mathbb{E}X_+ = \mathbb{E}X_-$, because their difference is $\mathbb{E}X = 0$, so $\mathbb{E}|X|$ is twice the stop-loss function at $0$, and the test at $0$ for the coin and for $c\,g$ reads
@@ -2010,7 +2010,7 @@ $$
 
 ![Stop-loss curves of the coin, of $g$ (dashed) and of $\sqrt{\pi/2}\,g$. The coin's curve touches the last at $t = 0$.](images/fig2_stoploss.png){#fig-stoploss width="62%" fig-align="center" fig-alt="Three decreasing stop-loss curves meeting at t equal to zero."}
 
-By ([-@eq-finmax]), maxima of finitely many tangents decide convex order, and such a maximum is an affine function plus a nonnegative combination of hinges (@fig-hinges). This is why the hinges suffice.
+By ([-@eq-finmax]), maxima of finitely many tangents decide convex order, and such a maximum is an affine function plus a nonnegative combination of hinges, one for each kink (@fig-hinges). This is why the hinges suffice.
 
 ![A convex $f$ (black) and the maximum of four of its tangents (blue), an affine function plus a hinge at each corner. The red chords over $t_0, \dots, t_4$ form a polygon above $f$, again an affine function plus hinges, but useful only between $t_0$ and $t_4$.](images/fig8_hinges.png){#fig-hinges width="62%" fig-align="center" fig-alt="A convex curve between chords above and tangents below."}
 
@@ -2127,7 +2127,7 @@ so the criterion compares integrated tails. The function $S_X$ is convex and non
 </details>
 ```
 
-[One threshold at a time.]{.runin} By the hinges, [Theorem 5](#theorem-sharp) is one scalar inequality per threshold. We keep the scale $c > 0$ free until the last step. Both $X$ and $cg$ are centred, the first because every sub-Gaussian variable has mean zero ([-@eq-moments]). By ([-@eq-stoploss]), [Theorem 5](#theorem-sharp) therefore follows from
+[One threshold at a time.]{.runin} By the hinges, [Theorem 5](#theorem-sharp) is one scalar inequality per threshold. We keep the scale $c > 0$ free until the last step, where $c = \sqrt{\pi/2}$. Both $X$ and $cg$ are centred, the first because every sub-Gaussian variable has mean zero ([-@eq-moments]). By ([-@eq-stoploss]), [Theorem 5](#theorem-sharp) therefore follows from
 
 $$
 S_X(t) \;\le\; S_{cg}(t) \qquad\text{for every sub-Gaussian } X \text{ and } t \in \mathbb{R}.
@@ -2233,7 +2233,7 @@ $$
 a \;\le\; a_{\max}(p) \;=\; (1-p)\sqrt{\frac{2\vartheta}{1-2p}}, \qquad \vartheta \;=\; \log\frac{1-p}{p}, \qquad a_{\max}\Big(\frac{1}{2}\Big) \;=\; 1.
 $$ {#eq-amax}
 
-The bound is attained: Kearns and Saul found the best sub-Gaussian coefficient of a centred Bernoulli variable [@kearnssaul1998; @berendkontorovich2013], so the two-point law with upper atom $a_{\max}(p)$ is sub-Gaussian. At $p = 1/2$ it is the coin.
+The bound is attained: Kearns and Saul found the best sub-Gaussian coefficient of a centred Bernoulli variable [@kearnssaul1998; @berendkontorovich2013], so the two-point law with upper atom $a_{\max}(p)$ is sub-Gaussian. At each level $p$ it is the sub-Gaussian two-point law with the longest upper atom of mass $p$, and at $p = 1/2$ it is the coin.
 
 ```{=html}
 <details class="unroll"><summary data-kind="Proof"><span class="t">Where the bound on the upper atom comes from</span><span class="credit">Kearns and Saul (1998)</span></summary>
@@ -2317,7 +2317,7 @@ $$
 Y \;\le_{\mathrm{cx}}\; cg \quad\Longleftrightarrow\quad a \;\le\; c\,e_g(p), \qquad\qquad e_g(p) \;=\; \frac{\phi(x_p)}{p}.
 $$ {#eq-tailmean}
 
-@fig-maxspread shows the test at $p = 1/4$.
+Picture the stop-loss curve of $cg$ as a convex curve and $S_Y$ as three segments, of slopes $-1$, $-p$ and $0$. The middle segment is as high as it can be when it touches the curve, and it touches it where the curve has slope $-p$: this is the tangent. @fig-maxspread shows the test at $p = 1/4$.
 
 ![Tangent test at $p = 1/4$, with $c = \sqrt{\pi/2}$. Blue: stop-loss curve of $c\,g$, with its tangent of slope $-1/4$ (dashed) at $c\,x_p \approx 0.85$. Red: stop-loss curve of the two-point law with the largest sub-Gaussian upper atom, $a_{\max}(1/4) \approx 1.57$; its middle piece runs just under the tangent. Dotted: a larger atom, whose middle piece crosses the blue curve.](images/fig7_maxspread.png){#fig-maxspread width="62%" fig-align="center" fig-alt="Tangent picture for the two-point law of maximal spread."}
 
@@ -2377,10 +2377,10 @@ $$
 In terms of the Gaussian isoperimetric function
 
 $$
-I(p) \;=\; \phi(\Phi^{-1}(p)),
+I(p) \;=\; \phi(\Phi^{-1}(p)) \;=\; \phi(x_p) \;=\; p\,e_g(p),
 $$
 
-this inequality is [Lemma 6](#lemma-zhang).
+the Gaussian perimeter of a half-line of mass $p$, which equals $\phi(x_p)$ because $\phi$ is even, this inequality is [Lemma 6](#lemma-zhang).
 
 ::: {#lemma-zhang .callout-note appearance="simple" icon=false}
 ## Lemma 6 (Zhang, 2026, Lemma 3)
@@ -2397,13 +2397,7 @@ with equality at $p = 1/2$, where the right side is read as its limit.
 
 [Why the supremum is the best constant.]{.runin} For $c$ at least the supremum every centred sub-Gaussian two-point law passes the test ([-@eq-tailmean]), and for $c$ below the ratio at some $p$ the extremal law at that $p$ is sub-Gaussian and fails it.
 
-The function
-
-$$
-I(p) \;=\; \phi(\Phi^{-1}(p))
-$$
-
-is the Gaussian perimeter of a half-line of mass $p$, and it equals $\phi(x_p)$ because $\phi$ is even. Inserting ([-@eq-amax]) and ([-@eq-tailmean]), multiplying by $p$ and dividing by $\sqrt{\pi/2}$,
+Inserting ([-@eq-amax]) and ([-@eq-tailmean]), with $p\,e_g(p) = I(p)$, multiplying by $p$ and dividing by $\sqrt{\pi/2}$,
 
 $$
 a_{\max}(p) \;\le\; \sqrt{\frac{\pi}{2}}\;e_g(p) \quad\Longleftrightarrow\quad I(p) \;\ge\; \frac{2}{\sqrt\pi}\; p\,(1-p)\sqrt{\frac{\vartheta}{1-2p}}.
