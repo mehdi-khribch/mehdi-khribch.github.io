@@ -55,7 +55,7 @@ f(b) &\ge f(a) + f'_+(a)\,(b - a) \qquad\text{for every } b.
 $$
 
 ```{=html}
-<details class="unroll"><summary>Why chords and slopes are equivalent, and the right derivative</summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">Why chords and slopes are equivalent, and the right derivative</span></summary>
 ```
 
 Let $A$, $B$, $C$ be the points of the graph above $a < b < c$, and let $m$ be the slope of the chord $AC$. Since $b = \lambda a + (1-\lambda)c$ with $\lambda = (c-b)/(c-a)$, the chord inequality at $b$ is
@@ -86,7 +86,7 @@ Convexity is also equivalent to each of the following:
 ![](images/fig11_characterizations.png){fig-align="center" width="80%" fig-alt="Four equivalent descriptions of a convex function f. Epigraph: the set of pairs (x, r) with f(x) at most r is convex. Tangents: f(x) is the supremum over q of f(q) plus the inner product of a slope s_q with x minus q. Jensen: f of the expectation of X is at most the expectation of f(X), for every integrable X. Curvature: the second derivative is nonnegative, the Hessian is positive semidefinite in dimension d, when f is twice differentiable."}
 
 ```{=html}
-<details class="unroll"><summary>Why these descriptions are equivalent</summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">Why these descriptions are equivalent</span></summary>
 ```
 
 Throughout, $f$ is finite on $\mathbb{R}^d$.
@@ -296,6 +296,12 @@ $$ {#eq-symm}
 
 with every expectation in $[\psi(0), +\infty]$.
 
+The three inequalities are conditional Jensen after symmetrisation, the triangle inequality with the convexity of $\psi$, and the coin comparison [-@eq-rademacher].
+
+```{=html}
+<details class="unroll"><summary data-kind="Proof"><span class="t">Proof of the symmetrisation chain</span><span class="credit">after Ledoux and Talagrand (1991), Lemma 6.3</span></summary>
+```
+
 [(a) Coupling and symmetry.]{.runin} The copies are centred and independent of the $X_i$, and the differences are symmetric and independent of the signs:
 
 $$
@@ -311,6 +317,11 @@ $$
 $$
 
 [(c) The coin, given the $X_i$.]{.runin} Given the $X_i$, apply [-@eq-rademacher] to the convex function $y \mapsto \psi(2\|y\|)$, with $2\sqrt{\pi/2} = \sqrt{2\pi}$.
+
+```{=html}
+</details>
+```
+
 
 With $\psi(r) = r^p$, $p \ge 1$, the moments of an independent sum are bounded by Gaussian moments:
 
@@ -375,7 +386,7 @@ $$
 $$ {#eq-dual}
 
 ```{=html}
-<details class="unroll"><summary>Why every seminorm is a supremum of linear functions</summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">Why every seminorm is a supremum of linear functions</span><span class="credit">Hahn--Banach</span></summary>
 ```
 
 This $T$ is symmetric, since $\|{-y}\| = \|y\|$, and bounded: the choices $y = \pm e_i$ on the standard basis $e_1, \dots, e_d$ give $|\langle t, e_i\rangle| \le \|e_i\|$, so that
@@ -414,7 +425,19 @@ We write $X_t = \langle t, X\rangle$, so that $\|X\|_T = \sup_{t \in T} X_t$. Ta
 
 ### From counting to weighting
 
-[A union bound.]{.runin} Let $T$ have $N \ge 2$ points of length at most one. Jensen's inequality, the bound of a maximum by a sum, and [-@eq-subg] give, for every $\lambda > 0$,
+[A union bound.]{.runin} For a set $T$ of $N \ge 2$ points of length at most one,
+
+$$
+\mathbb{E}\max_{t \in T} \langle t, X\rangle \;\le\; \sqrt{2\log N}.
+$$
+
+It is asymptotically sharp for $G$ and $N$ basis vectors, but it ignores the lengths of the points.
+
+```{=html}
+<details class="unroll"><summary data-kind="Proof"><span class="t">The union bound in detail</span></summary>
+```
+
+Let $T$ have $N \ge 2$ points of length at most one. Jensen's inequality, the bound of a maximum by a sum, and [-@eq-subg] give, for every $\lambda > 0$,
 
 $$
 e^{\lambda\,\mathbb{E}\max_{t \in T}\langle t, X\rangle} \;\le\; \mathbb{E}\,e^{\lambda \max_{t \in T}\langle t, X\rangle} \;\le\; \sum_{t \in T} \mathbb{E}\,e^{\langle \lambda t, X\rangle} \;\le\; N e^{\lambda^2/2},
@@ -426,7 +449,10 @@ $$
 \mathbb{E}\max_{t \in T} \langle t, X\rangle \;\le\; \frac{\log N}{\lambda} + \frac{\lambda}{2} \;=\; \sqrt{2\log N}.
 $$
 
-It is asymptotically sharp for $G$ and $N$ basis vectors, but it ignores the lengths of the points.
+```{=html}
+</details>
+```
+
 
 [Points that shrink.]{.runin} Counting gives too large a bound for the points
 
@@ -434,7 +460,19 @@ $$
 T \;=\; \Big\{\, t_i = \frac{e_i}{\sqrt{\log(i+1)}} \;:\; i \ge 1 \,\Big\} \subset \ell^2,
 $$
 
-in the space $\ell^2$ of square-summable sequences; for $X$ in $\mathbb{R}^d$ we keep the first $d$ points. Counting them costs a factor of order $\sqrt{\log d}$, yet the later points are short, so each gets a share of the failure probability that matches its length. Chernoff's bound, Markov's inequality for $e^{\lambda\langle u, X\rangle}$ followed by [-@eq-subg] and the choice $\lambda = s/|u|^2$,
+in the space $\ell^2$ of square-summable sequences; for $X$ in $\mathbb{R}^d$ we keep the first $d$ points. Counting them costs a factor of order $\sqrt{\log d}$, yet the later points are short, so each gets a share of the failure probability that matches its length.
+
+The first $d$ points then stay bounded, whatever $d$ is: for $x \ge 2$,
+
+$$
+\mathbb{P}\Big(\max_{1 \le i \le d} X_{t_i} > x\Big) \;\le\; 3\cdot 2^{-x^2/2}, \qquad\qquad \mathbb{E}\max_{1 \le i \le d} X_{t_i} \;<\; 2.5.
+$$
+
+```{=html}
+<details class="unroll"><summary data-kind="Proof"><span class="t">The shares of the shrinking points, in detail</span></summary>
+```
+
+Chernoff's bound, Markov's inequality for $e^{\lambda\langle u, X\rangle}$ followed by [-@eq-subg] and the choice $\lambda = s/|u|^2$,
 
 $$
 \mathbb{P}\big(\langle u, X\rangle > s\big) \;\le\; \inf_{\lambda > 0}\, e^{-\lambda s + \lambda^2 |u|^2/2} \;=\; e^{-s^2/(2|u|^2)},
@@ -462,19 +500,35 @@ $$
 \mathbb{E}\max_{1 \le i \le d} X_{t_i} \;\le\; 2 + 3\int_2^\infty 2^{-x^2/2}\,dx \;<\; 2.5.
 $$
 
+```{=html}
+</details>
+```
+
+
 [One covering per scale is not enough.]{.runin} Dudley's entropy bound (stated without proof) covers $T$ at every scale $\rho > 0$ by the least number $N(T,\rho)$ of Euclidean balls of radius $\rho$ and gives [@vershynin2018, Theorem 8.1.3]
 
 $$
 \mathbb{E}\sup_{t \in T}\langle t, X\rangle \;\le\; L\int_0^\infty \sqrt{\log N(T,\rho)}\,d\rho,
 $$
 
-where $L$, without index, is a universal constant whose value may change from line to line. For the shrinking points, those with $|t_i| \le \rho$ fit in the ball of radius $\rho$ around $0$, and two points longer than $2\rho$ never share a ball, since $|t_i - t_j|^2 = |t_i|^2 + |t_j|^2$. Hence, as $\rho \to 0$,
+where $L$, without index, is a universal constant whose value may change from line to line. For the shrinking points the entropy integral diverges; for the first $d$ points it is of order $\log\log d$, while the supremum stays below $2.5$. Dudley uses one covering per scale for all points at once; the shares adapt to each point.
+
+```{=html}
+<details class="unroll"><summary data-kind="Details"><span class="t">Why Dudley's integral diverges here</span></summary>
+```
+
+For the shrinking points, those with $|t_i| \le \rho$ fit in the ball of radius $\rho$ around $0$, and two points longer than $2\rho$ never share a ball, since $|t_i - t_j|^2 = |t_i|^2 + |t_j|^2$. Hence, as $\rho \to 0$,
 
 $$
 \log N(T,\rho) \;\asymp\; \frac{1}{\rho^2}, \qquad\qquad \int_0^1 \sqrt{\log N(T,\rho)}\,d\rho \;\asymp\; \int_0^1 \frac{d\rho}{\rho} \;=\; \infty,
 $$
 
-where $\asymp$ is equality up to constant factors. The entropy integral diverges, and for the first $d$ points it is of order $\log\log d$, while the supremum stays below $2.5$. Dudley uses one covering per scale for all points at once; the shares adapt to each point.
+where $\asymp$ is equality up to constant factors.
+
+```{=html}
+</details>
+```
+
 
 Fernique's *majorizing measures* [@fernique1975] make the shares a rule at every scale: a probability measure $\mu$ on $T$ gives $t$ the share $\mu(B(t,\rho))$ at scale $\rho$, with $B(t,\rho)$ the closed ball of radius $\rho$ around $t$, and the bound becomes
 
@@ -485,7 +539,7 @@ $$
 Talagrand wrote this functional in terms of partitions [@talagrand2021, Section 3.1].
 
 ```{=html}
-<details class="unroll"><summary>Where the partitions come from</summary>
+<details class="unroll"><summary data-kind="Details"><span class="t">Where the partitions come from</span><span class="credit">Talagrand (2021), Section 3.1</span></summary>
 ```
 
 Roughly, at most $2^{2^n}$ disjoint balls can have mass at least $2^{-2^n}$, each costs about $\sqrt{\log 2^{2^n}} \asymp 2^{n/2}$ in the integral, and these balls become the pieces of the $n$-th partition.
@@ -514,7 +568,7 @@ where the index $2$ is the exponent of the Gaussian tail $e^{-x^2/2}$: $\gamma_2
 [The shells.]{.runin} For the shrinking points, dyadic shells give an admissible sequence with $\gamma_2(T) < 17$, so that chaining [-@eq-chain] bounds the expected supremum by $85$ for every $d$: a poor constant next to $2.5$, but one that does not grow.
 
 ```{=html}
-<details class="unroll"><summary>The shells in full</summary>
+<details class="unroll"><summary data-kind="Details"><span class="t">The shells in full</span><span class="credit">an explicit admissible sequence</span></summary>
 ```
 
 For the shrinking points, an admissible sequence can be built by hand from dyadic shells,
@@ -580,7 +634,7 @@ $$
 $$ {#eq-incr}
 
 ```{=html}
-<details class="unroll"><summary>The union bound over the steps, and the integral of the tail</summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">The union bound over the steps, and the integral of the tail</span><span class="credit">after Talagrand (2021), Theorem 2.7.2</span></summary>
 ```
 
 A step at scale $n$ is determined by the pieces of $A_n$ and $A_{n-1}$ that contain it, so there are at most $\operatorname{card} A_n \cdot \operatorname{card} A_{n-1} \le 2^{2^{n+1}}$ of them. We ask each to stay below $u\,2^{n/2}$ times its length; by [-@eq-incr], some step at scale $n$ fails with probability at most
@@ -628,7 +682,7 @@ $$
 by comparison with $N$ independent Gaussian variables of variance $\eta^2/2$, whose increments are smaller: a centred Gaussian process with larger increments has a larger expected supremum, by the Sudakov--Fernique inequality [@vershynin2018, Theorems 7.2.11 and 7.4.1]. With $N = 2^{2^n}$ the gain is $\eta\,2^{n/2}$, up to a constant: the weight $2^{n/2}$ of [-@eq-gamma2] appears again, now as a gain. Talagrand's partitioning theorem combines the scales: Gaussian concentration lets the gains of successive scales add up, and a greedy admissible sequence makes their total comparable to the sum in [-@eq-gamma2] [@talagrand2021, Theorem 2.9.1 and Sections 2.8 to 2.10].
 
 ```{=html}
-<details class="unroll"><summary>Further reading on chaining</summary>
+<details class="unroll"><summary data-kind="Reading"><span class="t">Further reading on chaining</span></summary>
 ```
 
 Siva Balakrishnan's CMU lecture [Chaining and covering](https://www.stat.cmu.edu/~siva/teaching/738/lec8.pdf) proves Dudley's bound in four pages, and van Handel's [Probability in High Dimension](https://web.math.princeton.edu/~rvan/APC550.pdf) (chapters 5 and 6) and Tropp's [Caltech notes](https://tropp.caltech.edu/notes/Tro21-Probability-High-LN-corr.pdf) (lectures 12 to 14) go on to generic chaining and majorizing measures.
@@ -668,7 +722,7 @@ $$
 where (a) is the duality [-@eq-dual], (b) is chaining [-@eq-chain] for the sub-Gaussian $X$, and (c) is the lower bound in Theorem 2. This is [-@eq-seminorm] with $L_0 = 5L_2$, whatever the dependence among the coordinates of $X$.
 
 ```{=html}
-<details class="unroll"><summary>Example: the operator norm of a random matrix</summary>
+<details class="unroll"><summary data-kind="Example"><span class="t">Example: the operator norm of a random matrix</span><span class="credit">uses Vershynin (2018), Theorem 7.3.1</span></summary>
 ```
 
 For instance, the operator norm of $m \times m$ matrices, identified with $\mathbb{R}^{m^2}$ and the trace inner product, is $\|\cdot\|_T$ for the set $T$ of matrices $uv^\top$ with $|u| = |v| = 1$. A standard Gaussian matrix has operator norm of mean at most $2\sqrt m$ [@vershynin2018, Theorem 7.3.1], so every random $m \times m$ matrix $X$ that is sub-Gaussian in $\mathbb{R}^{m^2}$ has
@@ -778,7 +832,7 @@ $$
 lies below $f$, and $f = \sup_q a_q$ over $q \in \mathbb{Q}^d$.
 
 ```{=html}
-<details class="unroll"><summary>Why a convex function is the supremum of its tangents</summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">Why a convex function is the supremum of its tangents</span></summary>
 ```
 
 Fix $x$, let $\kappa$ be a Lipschitz constant of $f$ on the ball $B(x, 2)$, take $q \in \mathbb{Q}^d$ with $|q - x| \le 1$ and, if $s_q \ne 0$, let $y$ be the point at distance one from $q$ in the direction of $s_q$. Then
@@ -822,11 +876,22 @@ $$
 \bar X = \big(X^{(1)}, \dots, X^{(M)}\big), \qquad\qquad \bar G = \big(G^{(1)}, \dots, G^{(M)}\big) \qquad\text{in } \mathbb{R}^{dM}.
 $$
 
-Then $\bar G$ is a standard Gaussian vector, and $\bar X$ is sub-Gaussian: for $\bar\theta = (\theta^{(1)}, \dots, \theta^{(M)})$, independence and [-@eq-subg] give
+Then $\bar G$ is a standard Gaussian vector, and $\bar X$ is sub-Gaussian, because the moment generating function of independent blocks is the product of their moment generating functions.
+
+```{=html}
+<details class="unroll"><summary data-kind="Proof"><span class="t">Why the stacked vector is sub-Gaussian</span></summary>
+```
+
+For $\bar\theta = (\theta^{(1)}, \dots, \theta^{(M)})$, independence and [-@eq-subg] give
 
 $$
 \mathbb{E}\,e^{\langle \bar\theta, \bar X\rangle} \;=\; \prod_{i=1}^{M}\mathbb{E}\,e^{\langle \theta^{(i)}, X^{(i)}\rangle} \;\le\; \prod_{i=1}^{M} e^{|\theta^{(i)}|^2/2} \;=\; e^{|\bar\theta|^2/2}.
 $$
+
+```{=html}
+</details>
+```
+
 
 The average
 
@@ -891,7 +956,7 @@ $$
 $$
 
 ```{=html}
-<details class="unroll"><summary>Why the gauge is a seminorm</summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">Why the gauge is a seminorm</span></summary>
 ```
 
 *Finite.* A convex set with empty interior lies in a hyperplane, of Gaussian measure zero, so $C$ contains a ball $B(x_0, \rho)$, by symmetry also $B(-x_0, \rho)$, and by convexity their average,
@@ -925,7 +990,7 @@ $$
 $$
 
 ```{=html}
-<details class="unroll"><summary>Proof of Borell's lemma</summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">Proof of Borell's lemma</span><span class="credit">after Ledoux and Talagrand (1991), Lemma 3.1</span></summary>
 ```
 
 By [-@eq-dual], the Lipschitz constant of the seminorm is the largest length in its dual unit ball $T$,
@@ -1045,7 +1110,7 @@ A convex function is a limit of maxima of its tangents, and a maximum of tangent
 ![A convex function $f$ (black) and, below it, the maximum of four of its tangents (blue): an affine function plus a hinge at each corner. The red chords above $f$ are hinges too, but they approach $f$ only between $t_0$ and $t_4$.](images/fig8_hinges.png){#fig-hinges width="62%" fig-align="center" fig-alt="A convex curve between chords above and tangents below."}
 
 ```{=html}
-<details class="unroll"><summary>A formal proof of the stop-loss criterion</summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">A formal proof of the stop-loss criterion</span><span class="credit">criterion: Shaked and Shanthikumar (2007), Section 3.A.1</span></summary>
 ```
 
 *Necessity.* The functions $\pm x$ and $x \mapsto (x - t)_+$ are convex, so $X \le_{\mathrm{cx}} Y$ gives $\mathbb{E}X = \mathbb{E}Y$ and $S_X(t) \le S_Y(t)$ for every $t$.
@@ -1086,7 +1151,7 @@ $$
 where $\xi$ is a Bernoulli variable of parameter $p$ and $a$ and $b$ are the upper and the lower atom. This $Y$ is smaller than $X$ in convex order, hence sub-Gaussian, and $S_Y(t) = S_X(t)$. It remains to prove $S_Y(t) \le S_{cg}(t)$.
 
 ```{=html}
-<details class="unroll"><summary>The reduction to two points, in detail</summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">The reduction to two points, in detail</span><span class="credit">after Zhang (2026)</span></summary>
 ```
 
 [Reflection.]{.runin} The problem is symmetric under $x \mapsto -x$: $-X$ satisfies the hypothesis whenever $X$ does, and $-cg$ has the law of $cg$. For a centred variable $Z$, a hinge and its mirror image differ by an affine term,
@@ -1148,7 +1213,7 @@ $$ {#eq-amax}
 The bound is attained: Kearns and Saul found the best sub-Gaussian coefficient of a centred Bernoulli variable [@kearnssaul1998; @berendkontorovich2013], so the two-point law with upper atom $a_{\max}(p)$ is sub-Gaussian. At $p = 1/2$ it is the coin.
 
 ```{=html}
-<details class="unroll"><summary>Where the bound on the upper atom comes from</summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">Where the bound on the upper atom comes from</span><span class="credit">Kearns and Saul (1998)</span></summary>
 ```
 
 One frequency is enough to bound the spread: the frequency at which the law of $Y$ reweighted by $e^{\lambda Y}$ gives the upper atom the mass $1-p$ and the lower atom the mass $p$, so that the moment generating function has a closed form. For $p < 1/2$ this frequency and the log-odds are
@@ -1200,7 +1265,7 @@ $$ {#eq-tailmean}
 ![The tangent test at $p = 1/4$, with $c = \sqrt{\pi/2}$, as a function of the threshold $s$. Blue: the stop-loss curve of $c\,g$. Dashed: its tangent of slope $-1/4$, at the dot $c\,x_p \approx 0.85$. Red: the stop-loss curve of the two-point law with the largest sub-Gaussian upper atom, $a_{\max}(1/4) \approx 1.57$, whose middle piece runs just under the tangent. Dotted: a larger upper atom, whose middle piece crosses the blue curve.](images/fig7_maxspread.png){#fig-maxspread width="62%" fig-align="center" fig-alt="Tangent picture for the two-point law of maximal spread."}
 
 ```{=html}
-<details class="unroll"><summary>The test at one threshold, in detail</summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">The test at one threshold, in detail</span><span class="credit">after Zhang (2026)</span></summary>
 ```
 
 Domination by $cg$ bounds the upper atom, because the middle piece of $S_Y$ is a line of slope $-p$ and must stay below the convex curve $S_{cg}$. By [-@eq-stoploss], $Y \le_{\mathrm{cx}} cg$ exactly when $S_Y(s) \le S_{cg}(s)$ at every threshold $s$, and $S_Y$ is the maximum of three affine functions, its pieces on $s \le b$, on $b \le s \le a$ and on $s \ge a$:
@@ -1252,7 +1317,7 @@ with equality at $p = 1/2$, where the right side is read as its limit.
 :::
 
 ```{=html}
-<details class="unroll"><summary>From Lemma 6 to the best constant</summary>
+<details class="unroll"><summary data-kind="Proof"><span class="t">From Lemma 6 to the best constant</span><span class="credit">after Zhang (2026)</span></summary>
 ```
 
 *Why the supremum is the best constant.* For $c$ at least the supremum every two-point law passes the test [-@eq-tailmean], and for $c$ below the ratio at some $p$ the extremal law at that $p$ fails it.
