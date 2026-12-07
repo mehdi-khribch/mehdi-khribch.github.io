@@ -2437,7 +2437,7 @@ $$
 
 The proof uses two couplings. The first is built by hand: conditioning on the side of the threshold, a martingale coupling that moves $X$ down to two points and turns every convex test into one inequality between numbers. The second is the coupling just displayed, and it is not built at all; Theorem 1 provides it. For the coin it is the sign coupling ([-@eq-coin]).
 
-Two facts made the line tractable: hinges decide convex order, and two-point laws are the worst case at each threshold. Neither carries over to the plane. Along each ray from the origin, a convex function $f$ on $\mathbb{R}^d$ is an affine function plus hinges,
+Two facts made the line tractable: hinges decide convex order, and two-point laws are the worst case at each threshold. Neither extends to the plane. Along each ray from the origin, a convex function $f$ on $\mathbb{R}^d$ is an affine function plus hinges,
 
 $$
 f(\tau\xi) \;=\; f(0) + a_\xi\,\tau + \int_0^\infty (\tau - t)_+\,\mu_\xi(dt), \qquad \tau \ge 0, \quad \|\xi\| = 1,
