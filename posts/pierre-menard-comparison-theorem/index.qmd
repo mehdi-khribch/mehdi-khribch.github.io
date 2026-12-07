@@ -2437,13 +2437,33 @@ $$
 
 The proof uses two couplings. The first is built by hand: conditioning on the side of the threshold, a martingale coupling that moves $X$ down to two points and turns every convex test into one inequality between numbers. The second is the coupling just displayed, and it is not built at all; Theorem 1 provides it. For the coin it is the sign coupling ([-@eq-coin]).
 
-On the line two facts help: hinges decide convex order, and two-point laws are the worst case at each threshold. Zhang's method stops in the plane, where the constant changes. Zhang proved that $c_{\mathrm{mgf}}$ is strictly larger in the plane than on the line, and left its value in the plane open; it cannot decrease with $d$, since appending a zero coordinate sends sub-Gaussian vectors of $\mathbb{R}^d$ to sub-Gaussian vectors of $\mathbb{R}^{d+1}$ and a comparison with $cG$ restricts to the first $d$ coordinates:
+Two facts made the line tractable: hinges decide convex order, and two-point laws are the worst case at each threshold. Neither carries over to the plane. Along each ray from the origin, a convex function $f$ on $\mathbb{R}^d$ is an affine function plus hinges,
+
+$$
+f(\tau\xi) \;=\; f(0) + a_\xi\,\tau + \int_0^\infty (\tau - t)_+\,\mu_\xi(dt), \qquad \tau \ge 0, \quad \|\xi\| = 1,
+$$
+
+but the slope $a_\xi$ and the positive measure $\mu_\xi$ change with the direction $\xi$. A sum of radial hinges $(\|x\| - t)_+$ with weights that depend on the direction need not be convex, so this decomposition does not reduce convex order to simple convex tests, and the argument threshold by threshold stops.
+
+The value of the constant changes as well. Let $X$ be uniform on the three vertices $v_0, v_1, v_2$ of an equilateral triangle centred at the origin, with the largest circumradius for which $X$ is still sub-Gaussian ([-@eq-subg]), and let $f$ be the support function of the triangle,
+
+$$
+f(x) \;=\; \max_{0 \le i \le 2}\, \langle v_i, x\rangle.
+$$
+
+It is convex and positively homogeneous, so $X \le_{\mathrm{cx}} cG$ forces $\mathbb{E}f(X) \le c\,\mathbb{E}f(G)$, and Zhang computes the ratio of the two means:
 
 $$
 \begin{aligned}
-c_{\mathrm{mgf}}(1) \;&=\; \sqrt{\frac{\pi}{2}} \;\approx\; 1.2533 \;<\; \frac{8}{9}\sqrt{\pi\log 2} \;\approx\; 1.3117 \\
-&\le\; c_{\mathrm{mgf}}(2) \;\le\; \sup_{d \ge 1}\, c_{\mathrm{mgf}}(d) \;\le\; c_G.
+c_{\mathrm{mgf}}(2) \;&\ge\; \frac{\mathbb{E}f(X)}{\mathbb{E}f(G)} \;=\; \frac{8}{9}\sqrt{\pi\log 2} \;\approx\; 1.3117 \\
+&>\; \sqrt{\frac{\pi}{2}} \;\approx\; 1.2533 \;=\; c_{\mathrm{mgf}}(1).
 \end{aligned}
+$$
+
+Whether this is the value in the plane is open: Zhang finds neither a matching upper bound nor a better example. The constant cannot decrease with $d$, since appending a zero coordinate sends a sub-Gaussian vector of $\mathbb{R}^d$ to one of $\mathbb{R}^{d+1}$, and a comparison with $cG$ in $\mathbb{R}^{d+1}$ restricts to the first $d$ coordinates. Hence
+
+$$
+c_{\mathrm{mgf}}(1) \;\le\; c_{\mathrm{mgf}}(2) \;\le\; c_{\mathrm{mgf}}(3) \;\le\; \cdots \;\le\; c_G.
 $$
 
 On the line the method does not need the Gaussian: the tangent step uses $g$ only through the means of its upper tails, and any integrable symmetric law with a continuous distribution function can take its place. The Laplace law $\Lambda$ is symmetric with
