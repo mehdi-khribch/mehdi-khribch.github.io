@@ -69,10 +69,6 @@ mjx-container[display="true"] { font-size: 106% !important; }
 /* Run-in heads: blue italic. */
 .runin { color: #1a5276; font-style: italic; }
 
-/* Equation references read (n), parentheses in the link colour. */
-a.quarto-xref[href^="#eq-"]::before { content: "("; }
-a.quarto-xref[href^="#eq-"]::after { content: ")"; }
-
 /* Title block: everything centred, so the block is symmetric under the title. */
 #title-block-header .quarto-categories { justify-content: center; }
 #title-block-header .quarto-title-meta { display: flex; justify-content: center; }
@@ -148,3 +144,6 @@ details.unroll > p:last-child { margin-bottom: 0.7rem; }
   details.unroll > summary .credit { display: none; }
   details.unroll > :not(summary) { margin-left: 0.9rem; margin-right: 0.9rem; }
 }
+
+/* Figure 6 spans the page column, which also sets the page layout; its image stays centred on the text. */
+#fig-scheme img { display: block; justify-self: center; margin-left: auto !important; margin-right: auto !important; }
